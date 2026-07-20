@@ -1,0 +1,12 @@
+# Python / backend
+backend/venv/
+backend/__pycache__/
+*.pyc
+
+# Node / frontend
+frontend/node_modules/
+frontend/dist/
+
+# Ympäristömuuttujat / Salaisuudet (API keys)
+.env
+*.env
