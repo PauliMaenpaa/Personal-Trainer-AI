@@ -1,12 +1,10 @@
-import { Routes, Route } from 'react-router-dom'
-import { Box } from '@chakra-ui/react'
+import { SimpleGrid, Box } from "@chakra-ui/react";
 
 export default function App() {
-    return (
-        <Box minH="100vh">
-            <Routes>
-                <Route path="/" element={<div>Sivuston runko</div>} />
-            </Routes>
-        </Box>
-    )
+  return (
+    <SimpleGrid columns={2}>
+      <Box className="h-screen bg-white"></Box>
+      <Box className="h-screen bg-blue-950"></Box>
+    </SimpleGrid>
+  );
 }
