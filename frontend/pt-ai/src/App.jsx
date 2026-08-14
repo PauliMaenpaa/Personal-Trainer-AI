@@ -1,12 +1,6 @@
-import { Routes, Route } from 'react-router-dom'
-import { Box } from '@chakra-ui/react'
+import { ChakraProvider, Box } from "@chakra-ui/react";
+import AuthPage from "./pages/AuthPage.jsx";
 
 export default function App() {
-    return (
-        <Box minH="100vh">
-            <Routes>
-                <Route path="/" element={<div>Sivuston runko</div>} />
-            </Routes>
-        </Box>
-    )
+  return <AuthPage />;
 }

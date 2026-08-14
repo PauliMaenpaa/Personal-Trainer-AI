@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+@theme {
+    /* Taustat ja pinnat */
+    --color-onyx: #121212;
+    --color-charcoal: #1E1E24;
+    --color-slate-dark: #1A1C23; /* Uusi suositus valikon toiselle puolelle */
+
+    /* Typografia */
+    --color-text-primary: #FFFFFF;
+    --color-text-secondary: #A0A0AA;
+
+    /* Neon-tehostevärit */
+    --color-neon-cyan: #00F5D4;
+    --color-neon-magenta: #FF007F;
+    --color-neon-lime: #CCFF00;
+}
