@@ -1,17 +1,41 @@
 @import "tailwindcss";
+@import "./styles/tokens.css";
+@import "./styles/login-page.css";
+@import "./styles/dashboard.css";
 
-@theme {
-    /* Taustat ja pinnat */
-    --color-onyx: #121212;
-    --color-charcoal: #1E1E24;
-    --color-slate-dark: #1A1C23; /* Uusi suositus valikon toiselle puolelle */
+* {
+  box-sizing: border-box;
+}
 
-    /* Typografia */
-    --color-text-primary: #FFFFFF;
-    --color-text-secondary: #A0A0AA;
+html,
+body,
+#root {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
 
-    /* Neon-tehostevärit */
-    --color-neon-cyan: #00F5D4;
-    --color-neon-magenta: #FF007F;
-    --color-neon-lime: #CCFF00;
+body {
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-family: inherit;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgb(16 185 129 / 28%);
+  outline-offset: 2px;
 }

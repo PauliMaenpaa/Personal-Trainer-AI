@@ -1,0 +1,28 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+  --color-canvas: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-brand-wash: #eaf7f1;
+  --color-border: #e5e7eb;
+  --color-text-primary: #18181b;
+  --color-text-secondary: #71717a;
+  --color-accent: #10b981;
+  --color-accent-hover: #059669;
+  --color-accent-soft: #e8f8f1;
+  --color-error: #b42318;
+  --radius-card: 16px;
+  --radius-control: 8px;
+  --shadow-card: 0 1px 2px rgb(24 24 27 / 3%);
+}
+
+@theme {
+  --color-canvas: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-brand-wash: #eaf7f1;
+  --color-border: #e5e7eb;
+  --color-text-primary: #18181b;
+  --color-text-secondary: #71717a;
+  --color-accent: #10b981;
+}

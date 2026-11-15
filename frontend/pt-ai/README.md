@@ -1,16 +1,38 @@
-# React + Vite
+# PulseAI frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+PulseAI is a React + Vite frontend. The UI is being migrated to TypeScript and
+uses React Router for client-side navigation. Authentication is currently a
+local mock flow; no backend requests are made.
 
-Currently, two official plugins are available:
+## Development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```sh
+pnpm install
+pnpm dev
+```
 
-## React Compiler
+Useful checks:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```sh
+pnpm typecheck
+pnpm build
+pnpm lint
+```
 
-## Expanding the ESLint configuration
+## Source layout
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- `src/pages/` contains route-level screens (`LoginPage` and the dashboard
+  page).
+- `src/components/dashboard/` contains the dashboard shell and reusable
+  progress, workout, coaching, chart, and schedule widgets.
+- `src/types/` contains shared TypeScript contracts.
+- `src/data/` contains isolated mock data and behavior that can later be
+  replaced by API adapters.
+- `src/styles/tokens.css` defines the shared visual tokens; page styles live in
+  `src/styles/`.
+
+The sign-in and create-account forms validate locally and redirect to
+`/dashboard` using mock user data. The dashboard uses mock metrics, workout,
+coaching, activity, and schedule data; checklist actions and AI responses are
+simulated locally. API integration is intentionally out of scope for this
+frontend scaffold.
