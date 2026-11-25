@@ -56,7 +56,7 @@ We are building the user interface for an AI Personal Trainer web application (*
 
 ## 4. Frontend Coding Standards & Architecture
 
-- **Workspace Root:** Work exclusively inside `frontend/` (specifically `frontend/pt-ai/`).
+- **Workspace Root:** Work exclusively inside `frontend/app/`.
 - **Stack:** React with TypeScript (`.tsx`). Build modular, reusable UI components (e.g., `Sidebar`, `Header`, `KpiCard`, `WorkoutCard`, `AiCoachWidget`).
 - **Styling:** Use clean, maintainable CSS (Tailwind CSS or CSS Modules matching the Figma tokens). Avoid inline styles.
 - **Workflow:** Implement incrementally—verify routing, layout shell, and design tokens first, then build Login and Dashboard views using mock data.
