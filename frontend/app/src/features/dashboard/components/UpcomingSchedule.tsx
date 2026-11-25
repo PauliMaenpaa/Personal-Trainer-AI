@@ -1,5 +1,5 @@
 import { LuChevronRight } from "react-icons/lu";
-import type { ScheduleItem } from "../../types/dashboard";
+import type { ScheduleItem } from "../../../types/dashboard";
 
 interface UpcomingScheduleProps {
   items: ScheduleItem[];

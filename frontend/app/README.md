@@ -1,8 +1,8 @@
 # PulseAI frontend
 
-PulseAI is a React + Vite frontend. The UI is being migrated to TypeScript and
-uses React Router for client-side navigation. Authentication is currently a
-local mock flow; no backend requests are made.
+PulseAI is a React + Vite frontend written in TypeScript with React Router for
+client-side navigation. Authentication is currently a local mock flow; no
+backend requests are made.
 
 ## Development
 
@@ -21,10 +21,8 @@ pnpm lint
 
 ## Source layout
 
-- `src/pages/` contains route-level screens (`LoginPage` and the dashboard
-  page).
-- `src/components/dashboard/` contains the dashboard shell and reusable
-  progress, workout, coaching, chart, and schedule widgets.
+- `src/features/auth/` contains the sign-in and create-account screen.
+- `src/features/dashboard/` contains the dashboard screen and its components.
 - `src/types/` contains shared TypeScript contracts.
 - `src/data/` contains isolated mock data and behavior that can later be
   replaced by API adapters.

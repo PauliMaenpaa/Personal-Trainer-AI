@@ -5,8 +5,8 @@ import {
   LuSparkles,
   LuTrendingUp,
 } from "react-icons/lu";
-import { getMockCoachReply } from "../../data/dashboard.mock";
-import type { CoachInsight } from "../../types/dashboard";
+import { getMockCoachReply } from "../../../data/dashboard.mock";
+import type { CoachInsight } from "../../../types/dashboard";
 
 export default function AiTrainerCard({
   insights,

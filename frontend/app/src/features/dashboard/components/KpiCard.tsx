@@ -5,7 +5,7 @@ import {
   LuHeartPulse,
 } from "react-icons/lu";
 import type { IconType } from "react-icons";
-import type { DashboardMetric } from "../../types/dashboard";
+import type { DashboardMetric } from "../../../types/dashboard";
 
 const metricIcons: Record<DashboardMetric["icon"], IconType> = {
   workouts: LuDumbbell,

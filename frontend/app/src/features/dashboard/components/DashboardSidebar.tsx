@@ -14,7 +14,7 @@ import {
   LuUtensils,
 } from "react-icons/lu";
 import type { IconType } from "react-icons";
-import type { DashboardData } from "../../types/dashboard";
+import type { DashboardData } from "../../../types/dashboard";
 
 interface DashboardSidebarProps {
   collapsed: boolean;

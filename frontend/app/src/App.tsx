@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import DashboardPage from "./pages/DashboardPage";
-import LoginPage from "./pages/LoginPage";
+import DashboardPage from "./features/dashboard/DashboardPage";
+import LoginPage from "./features/auth/LoginPage";
 
 export default function App() {
   return (

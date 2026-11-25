@@ -1,5 +1,5 @@
 import { LuMenu, LuPlus } from "react-icons/lu";
-import type { AuthUser } from "../../types/auth";
+import type { AuthUser } from "../../../types/auth";
 
 interface DashboardHeaderProps {
   user: AuthUser;

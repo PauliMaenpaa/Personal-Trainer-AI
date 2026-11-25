@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { LuCheck, LuClock3, LuSparkles } from "react-icons/lu";
-import type { WorkoutExercise, WorkoutPlan } from "../../types/dashboard";
+import type { WorkoutExercise, WorkoutPlan } from "../../../types/dashboard";
 
 interface WorkoutCardProps {
   workout: WorkoutPlan;

@@ -9,8 +9,8 @@ import {
   LuSparkles,
 } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
-import { authenticateWithMock } from "../data/auth.mock";
-import type { AuthFieldErrors, AuthFormValues, AuthMode } from "../types/auth";
+import { authenticateWithMock } from "../../data/auth.mock";
+import type { AuthFieldErrors, AuthFormValues, AuthMode } from "../../types/auth";
 
 const initialForm: AuthFormValues = {
   name: "",

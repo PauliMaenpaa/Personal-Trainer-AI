@@ -1,5 +1,5 @@
 import { LuTrendingUp } from "react-icons/lu";
-import type { DashboardData } from "../../types/dashboard";
+import type { DashboardData } from "../../../types/dashboard";
 
 interface ActivityChartProps {
   activity: DashboardData["activity"];

@@ -1,14 +1,14 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import ActivityChart from "../components/dashboard/ActivityChart";
-import AiTrainerCard from "../components/dashboard/AiTrainerCard";
-import DashboardHeader from "../components/dashboard/DashboardHeader";
-import DashboardSidebar from "../components/dashboard/DashboardSidebar";
-import KpiCard from "../components/dashboard/KpiCard";
-import UpcomingSchedule from "../components/dashboard/UpcomingSchedule";
-import WorkoutCard from "../components/dashboard/WorkoutCard";
-import { dashboardMockData } from "../data/dashboard.mock";
-import type { WorkoutExercise } from "../types/dashboard";
+import ActivityChart from "./components/ActivityChart";
+import AiTrainerCard from "./components/AiTrainerCard";
+import DashboardHeader from "./components/DashboardHeader";
+import DashboardSidebar from "./components/DashboardSidebar";
+import KpiCard from "./components/KpiCard";
+import UpcomingSchedule from "./components/UpcomingSchedule";
+import WorkoutCard from "./components/WorkoutCard";
+import { dashboardMockData } from "../../data/dashboard.mock";
+import type { WorkoutExercise } from "../../types/dashboard";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
