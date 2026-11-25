@@ -1,22 +1,35 @@
 import os
-import firebase_admin
-from firebase_admin import credentials, firestore
+from functools import lru_cache
+from pathlib import Path
 from datetime import datetime, timezone
 
-# Alustetaan Firebase Admin vain kerran
-cred_path = os.getenv("FIREBASE_CREDENTIALS_PATH", "firebase-service-account.json")
 
-if not firebase_admin._apps:
-    cred = credentials.Certificate(cred_path)
-    firebase_admin.initialize_app(cred)
+@lru_cache(maxsize=1)
+def _get_firestore_client():
+    import firebase_admin
+    from firebase_admin import credentials, firestore
 
-db_firestore = firestore.client()
+    credential_path = Path(
+        os.getenv(
+            "FIREBASE_CREDENTIALS_PATH",
+            Path(__file__).resolve().parents[2] / "firebase-service-account.json",
+        )
+    ).expanduser()
+    if not credential_path.is_absolute():
+        credential_path = Path(__file__).resolve().parents[2] / credential_path
+
+    if not firebase_admin._apps:
+        firebase_admin.initialize_app(
+            credentials.Certificate(str(credential_path))
+        )
+    return firestore.client()
 
 
 # --- Harjoitukset (Workouts / Logs) ---
 
 def save_workout_log(user_id: int, workout_data: dict) -> dict:
     """Tallentaa käyttäjän treenisuorituksen Firestoreen."""
+    db_firestore = _get_firestore_client()
     doc_ref = db_firestore.collection("workouts").document()
     
     payload = {
@@ -36,6 +49,7 @@ def save_workout_log(user_id: int, workout_data: dict) -> dict:
 
 def get_user_workouts(user_id: int, limit: int = 20) -> list:
     """Hakee käyttäjän aiemmat treenit Firestoresta."""
+    db_firestore = _get_firestore_client()
     query = (
         db_firestore.collection("workouts")
         .where("user_id", "==", user_id)
@@ -49,6 +63,7 @@ def get_user_workouts(user_id: int, limit: int = 20) -> list:
 
 def save_nutrition_log(user_id: int, nutrition_data: dict) -> dict:
     """Tallentaa käyttäjän ravintokirjauksen Firestoreen."""
+    db_firestore = _get_firestore_client()
     doc_ref = db_firestore.collection("nutrition").document()
     
     payload = {
@@ -67,6 +82,7 @@ def save_nutrition_log(user_id: int, nutrition_data: dict) -> dict:
 
 def get_user_nutrition(user_id: int, limit: int = 20) -> list:
     """Hakee käyttäjän ravintomerkinnät Firestoresta."""
+    db_firestore = _get_firestore_client()
     query = (
         db_firestore.collection("nutrition")
         .where("user_id", "==", user_id)
@@ -81,6 +97,7 @@ def get_user_nutrition(user_id: int, limit: int = 20) -> list:
 
 def save_workout_plan(user_id: int, plan_data: dict) -> dict:
     """Tallentaa generoidun treeniohjelman Firestoreen."""
+    db_firestore = _get_firestore_client()
     doc_ref = db_firestore.collection("workout_plans").document()
     
     payload = {
@@ -95,6 +112,7 @@ def save_workout_plan(user_id: int, plan_data: dict) -> dict:
 
 def get_user_workout_plans(user_id: int) -> list:
     """Hakee käyttäjän aiemmin generoidut treeniohjelmat Firestoresta."""
+    db_firestore = _get_firestore_client()
     query = (
         db_firestore.collection("workout_plans")
         .where("user_id", "==", user_id)

@@ -332,6 +332,23 @@
   padding: 32px 24px 0;
 }
 
+.dashboard-demo-banner {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 10px 14px;
+  border: 1px solid #eadfb8;
+  border-radius: 9px;
+  background: #fffaf0;
+  color: #765b17;
+  font-size: 11px;
+}
+
+.dashboard-demo-banner strong {
+  flex: 0 0 auto;
+  font-weight: 700;
+}
+
 .dashboard-page-header {
   display: flex;
   min-height: 68px;

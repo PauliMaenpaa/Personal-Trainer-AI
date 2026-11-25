@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 import ActivityChart from "./components/ActivityChart";
 import AiTrainerCard from "./components/AiTrainerCard";
 import DashboardHeader from "./components/DashboardHeader";
@@ -9,6 +9,7 @@ import UpcomingSchedule from "./components/UpcomingSchedule";
 import WorkoutCard from "./components/WorkoutCard";
 import { dashboardMockData } from "../../data/dashboard.mock";
 import type { WorkoutExercise } from "../../types/dashboard";
+import { clearAuthSession, getAuthUser } from "../auth/session";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
@@ -25,6 +26,11 @@ export default function DashboardPage() {
   const [exercises, setExercises] = useState(dashboardMockData.workout.exercises);
   const [workoutNotice, setWorkoutNotice] = useState("");
   const [pageNotice, setPageNotice] = useState("");
+  const user = getAuthUser();
+
+  if (!user) {
+    return <Navigate to="/" replace />;
+  }
 
   function toggleExercise(exerciseId: string) {
     setExercises((current) =>
@@ -49,7 +55,7 @@ export default function DashboardPage() {
   }
 
   function handleSignOut() {
-    sessionStorage.removeItem("pulseai.user");
+    clearAuthSession();
     navigate("/", { replace: true });
   }
 
@@ -77,15 +83,22 @@ export default function DashboardPage() {
         onSelectNav={handleNavigation}
         onSignOut={handleSignOut}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
-        user={dashboardMockData.user}
+        user={user}
       />
 
       <main className="dashboard-main">
+        <aside className="dashboard-demo-banner" aria-label="Demo dashboard data">
+          <strong>Demo data</strong>
+          <span>
+            Progress, workouts, coaching, schedule, and integrations below are
+            examples, not information saved to your account.
+          </span>
+        </aside>
         <DashboardHeader
           date={today}
           onMenuClick={() => setMobileMenuOpen(true)}
           onStartWorkout={handleStartWorkout}
-          user={dashboardMockData.user}
+          user={user}
         />
 
         {pageNotice && (

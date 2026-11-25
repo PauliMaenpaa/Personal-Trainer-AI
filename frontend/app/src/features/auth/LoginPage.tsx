@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import {
   LuArrowRight,
   LuCheck,
@@ -9,7 +9,9 @@ import {
   LuSparkles,
 } from "react-icons/lu";
 import { useNavigate } from "react-router-dom";
-import { authenticateWithMock } from "../../data/auth.mock";
+import { loginAccount, registerAccount } from "../../api/auth";
+import { checkBackendHealth } from "../../api/health";
+import { saveAuthSession } from "./session";
 import type { AuthFieldErrors, AuthFormValues, AuthMode } from "../../types/auth";
 
 const initialForm: AuthFormValues = {
@@ -62,6 +64,36 @@ export default function LoginPage() {
   const [errors, setErrors] = useState<AuthFieldErrors>({});
   const [showPassword, setShowPassword] = useState(false);
   const [message, setMessage] = useState("");
+  const [messageType, setMessageType] = useState<"status" | "error">("status");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [backendStatus, setBackendStatus] = useState<{
+    state: "checking" | "connected" | "unavailable";
+    detail?: string;
+  }>({ state: "checking" });
+
+  useEffect(() => {
+    let active = true;
+
+    checkBackendHealth()
+      .then(() => {
+        if (active) {
+          setBackendStatus({ state: "connected" });
+        }
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setBackendStatus({
+            state: "unavailable",
+            detail:
+              error instanceof Error ? error.message : "Unknown connection error.",
+          });
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   function updateForm<K extends keyof AuthFormValues>(
     key: K,
@@ -70,27 +102,47 @@ export default function LoginPage() {
     setForm((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: undefined }));
     setMessage("");
+    setMessageType("status");
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const nextErrors = validateForm(form, mode);
     setErrors(nextErrors);
     setMessage("");
+    setMessageType("status");
 
     if (Object.keys(nextErrors).length > 0) {
       return;
     }
 
-    const user = authenticateWithMock(form);
-    sessionStorage.setItem("pulseai.user", JSON.stringify(user));
-    navigate("/dashboard");
+    setIsSubmitting(true);
+    try {
+      const session =
+        mode === "create-account"
+          ? await registerAccount(form)
+          : await loginAccount(form.email, form.password);
+      saveAuthSession(session);
+      navigate("/dashboard");
+    } catch (error) {
+      setMessage(
+        error instanceof Error
+          ? error.message
+          : isCreateAccount
+            ? "Could not create account."
+            : "Could not sign in.",
+      );
+      setMessageType("error");
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   function changeMode(nextMode: AuthMode) {
     setMode(nextMode);
     setErrors({});
     setMessage("");
+    setMessageType("status");
   }
 
   const isCreateAccount = mode === "create-account";
@@ -285,8 +337,14 @@ export default function LoginPage() {
               </div>
             )}
 
-            <button className="primary-button" type="submit">
-              {isCreateAccount ? "Create account" : "Sign In"}
+            <button className="primary-button" type="submit" disabled={isSubmitting}>
+              {isSubmitting
+                ? isCreateAccount
+                  ? "Creating account..."
+                  : "Signing in..."
+                : isCreateAccount
+                  ? "Create account"
+                  : "Sign In"}
               <LuArrowRight size={15} aria-hidden="true" />
             </button>
 
@@ -311,7 +369,10 @@ export default function LoginPage() {
             )}
 
             {message && (
-              <p className="auth-message" role="status">
+              <p
+                className={`auth-message${messageType === "error" ? " auth-message-error" : ""}`}
+                role={messageType === "error" ? "alert" : "status"}
+              >
                 {message}
               </p>
             )}
@@ -335,6 +396,18 @@ export default function LoginPage() {
           <LuLockKeyhole size={12} aria-hidden="true" />
           Your health data stays private and secure.
         </div>
+        <p
+          className={`api-status api-status-${backendStatus.state}`}
+          role="status"
+          aria-live="polite"
+        >
+          Backend:{" "}
+          {backendStatus.state === "checking"
+            ? "checking connection..."
+            : backendStatus.state === "connected"
+              ? "connected"
+              : `unavailable${backendStatus.detail ? ` - ${backendStatus.detail}` : ""}`}
+        </p>
       </section>
     </main>
   );

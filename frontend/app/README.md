@@ -1,8 +1,7 @@
 # PulseAI frontend
 
 PulseAI is a React + Vite frontend written in TypeScript with React Router for
-client-side navigation. Authentication is currently a local mock flow; no
-backend requests are made.
+client-side navigation. Account creation and sign-in use the Flask API.
 
 ## Development
 
@@ -29,8 +28,17 @@ pnpm lint
 - `src/styles/tokens.css` defines the shared visual tokens; page styles live in
   `src/styles/`.
 
-The sign-in and create-account forms validate locally and redirect to
-`/dashboard` using mock user data. The dashboard uses mock metrics, workout,
-coaching, activity, and schedule data; checklist actions and AI responses are
-simulated locally. API integration is intentionally out of scope for this
-frontend scaffold.
+Account creation sends the first name, last name, email, and password to
+`POST /api/auth/register`; the backend saves the account in SQLite and returns
+a session token. Sign-in uses `POST /api/auth/login`. The dashboard displays
+the signed-in account's saved name and email. Its workout, progress, coaching,
+and integration sections remain sample data and are labeled as such. On page
+load, the auth screen calls `GET /api/health` through the modular client in
+`src/api/`; the connection status is shown below the form.
+
+Set `VITE_API_URL` in `.env` to the backend base URL. The default is
+`http://127.0.0.1:5000`. Copy `.env.example` to `.env` to set it explicitly.
+The backend allows the local Vite origins on port 5173 by default.
+
+The dashboard still uses mock metrics, workout, coaching, activity, and
+schedule data; checklist actions and AI responses are simulated locally.

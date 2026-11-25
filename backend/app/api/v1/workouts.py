@@ -1,5 +1,6 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, jsonify
 from app.api.v1.deps import token_required
+from app.api.v1.json_utils import get_json_object
 from app.services.ai_service import generate_workout_plan
 from app.services.firestore_service import save_workout_plan, get_user_workout_plans
 
@@ -9,7 +10,7 @@ workouts_bp = Blueprint("workouts", __name__)
 @token_required
 def generate_plan(current_user):
     """Generoi uuden treeniohjelman käyttäjän toiveiden pohjalta ja tallentaa sen."""
-    data = request.get_json() or {}
+    data = get_json_object()
     
     goal = data.get("goal")
     fitness_level = data.get("fitness_level", "keskitaso")

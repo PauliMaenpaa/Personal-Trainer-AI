@@ -1,12 +1,6 @@
 import type { DashboardData } from "../types/dashboard";
 
 export const dashboardMockData: DashboardData = {
-  user: {
-    id: "demo-user",
-    name: "Alex Morgan",
-    email: "alex@example.com",
-    plan: "Pro Plan",
-  },
   metrics: [
     {
       id: "weekly-workouts",

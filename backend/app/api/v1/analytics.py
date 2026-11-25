@@ -1,4 +1,5 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, jsonify
+from app.api.v1.json_utils import get_json_object
 from app.services.analytics_service import (
     calculate_1rm,
     get_recommended_workload,
@@ -9,7 +10,7 @@ analytics_bp = Blueprint("analytics", __name__)
 
 @analytics_bp.route("/calculate-1rm", methods=["POST"])
 def calculate():
-    data = request.get_json() or {}
+    data = get_json_object()
     weight = data.get("weight")
     reps = data.get("reps")
     previous_1rm = data.get("previous_1rm")  # Valinnainen kenttä historiavertailuun

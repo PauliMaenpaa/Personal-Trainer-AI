@@ -1,11 +1,13 @@
-from flask import Blueprint, request, jsonify
-from app.services.auth_service import register_user, authenticate_user
+from flask import Blueprint, jsonify
+
+from app.api.v1.json_utils import get_json_object
+from app.services.auth_service import authenticate_user, register_user
 
 auth_bp = Blueprint("auth", __name__)
 
 @auth_bp.route("/register", methods=["POST"])
 def register():
-    data = request.get_json() or {}
+    data = get_json_object()
     email = data.get("email")
     password = data.get("password")
     first_name = data.get("first_name")
@@ -14,15 +16,19 @@ def register():
     if not email or not password:
         return jsonify({"error": "Sähköposti ja salasana vaaditaan."}), 400
 
-    user, error = register_user(email, password, first_name, last_name)
+    _, error = register_user(email, password, first_name, last_name)
     if error:
         return jsonify({"error": error}), 400
 
-    return jsonify({"message": "Käyttäjä luotu onnistuneesti!", "user": user.to_dict()}), 201
+    session, error = authenticate_user(email, password)
+    if error:
+        return jsonify({"error": error}), 500
+
+    return jsonify({"message": "Käyttäjä luotu onnistuneesti!", **session}), 201
 
 @auth_bp.route("/login", methods=["POST"])
 def login():
-    data = request.get_json() or {}
+    data = get_json_object()
     email = data.get("email")
     password = data.get("password")
 

@@ -1,14 +1,8 @@
-import os
 from functools import wraps
-from flask import request, jsonify
+from flask import current_app, request, jsonify
 import jwt
 from app.models.user import User
-from dotenv import load_dotenv
-from app.core.config import SECRET_KEY
 from app.db.session import db
-load_dotenv()
-
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "oletusavain_kehitykseen")
 
 def token_required(f):
     """Dekoraattori, joka tarkistaa JWT-tokenin pyynnön Authorization-otsikosta."""
@@ -26,7 +20,9 @@ def token_required(f):
         token = parts[1].strip()
 
         try:
-            payload = jwt.decode(token, SECRET_KEY, algorithms=["HS256"])
+            payload = jwt.decode(
+                token, current_app.config["SECRET_KEY"], algorithms=["HS256"]
+            )
             user_id = int(payload.get("sub"))
             current_user = db.session.get(User, user_id)
 

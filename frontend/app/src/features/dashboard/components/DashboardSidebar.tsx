@@ -14,13 +14,16 @@ import {
   LuUtensils,
 } from "react-icons/lu";
 import type { IconType } from "react-icons";
-import type { DashboardData } from "../../../types/dashboard";
+import type { AuthUser } from "../../../types/auth";
 
 interface DashboardSidebarProps {
   collapsed: boolean;
   mobileOpen: boolean;
-  integrations: DashboardData["integrations"];
-  user: DashboardData["user"];
+  integrations: {
+    providers: string[];
+    syncStatus: string;
+  };
+  user: AuthUser;
   onCloseMobile: () => void;
   onSelectNav: (label: string) => void;
   onSignOut: () => void;
@@ -142,10 +145,10 @@ export default function DashboardSidebar({
           )}
           <button
             aria-expanded={profileMenuOpen}
-            aria-label={`${user.name}, ${user.plan}`}
+            aria-label={`${user.name}, ${user.email}`}
             className="profile-button"
             onClick={() => setProfileMenuOpen((open) => !open)}
-            title={collapsed ? `${user.name} · ${user.plan}` : undefined}
+            title={collapsed ? `${user.name} · ${user.email}` : undefined}
             type="button"
           >
             <span className="profile-avatar" aria-hidden="true">
@@ -156,7 +159,7 @@ export default function DashboardSidebar({
             </span>
             <span className="profile-details">
               <strong>{user.name}</strong>
-              <span>{user.plan}</span>
+              <span>{user.email}</span>
             </span>
             <LuChevronRight className="profile-chevron" size={16} aria-hidden="true" />
           </button>

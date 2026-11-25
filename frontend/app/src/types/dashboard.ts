@@ -1,5 +1,3 @@
-import type { AuthUser } from "./auth";
-
 export type DashboardMetricIcon =
   | "workouts"
   | "steps"
@@ -59,7 +57,6 @@ export interface ScheduleItem {
 }
 
 export interface DashboardData {
-  user: AuthUser;
   metrics: DashboardMetric[];
   workout: WorkoutPlan;
   insights: CoachInsight[];

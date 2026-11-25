@@ -1,72 +1,54 @@
-# Backend (Python)
+# Backend
 
-# Teknologiat
+The backend is a Flask JSON API. SQLAlchemy stores user accounts in a local
+SQLite database by default; the database file is created on first startup and
+is ignored by Git.
 
-- Flask (https://pypi.org/project/Flask/)
-- Python (https://www.python.org/)
+## Run locally (PowerShell)
 
-# Projektirakenne (Backend)
-
-# Personal-Trainer-AI – Backend API
-
-Tämä hakemisto sisältää Personal-Trainer-AI -sovelluksen taustajärjestelmän (Flask REST API). Backend vastaa käyttäjien hallinnasta, autentikaatiosta, suorituskykylaskennasta (1RM), treeni- ja ravintotietojen tallennuksesta sekä AI-treeniohjelmien generoinnista.
-
-## Teknologiat
-
-- **Kieli & Framework**: Python 3, Flask, Flask-CORS
-- **Relaatiotietokanta**: PostgreSQL + SQLAlchemy (käyttäjätiedot & profiilit)
-- **Dokumenttitietokanta**: Google Firebase Firestore (treenit, ravinto & AI-ohjelmat)
-- **Tunnistautuminen**: JWT (JSON Web Tokens) & Werkzeug Password Hashing
-- **Laskenta**: Epleyn kaava suorituskyvyn arviointiin ja kuormitussuosituksiin (60–80 % 1RM)
-
----
-
-## Kansiorakenne /backend
-
-## Kansiorakenne
-
-```text
-backend/
-├── app/
-│   ├── api/
-│   │   └── v1/                  # API-reitit ja päätepisteet (Blueprints)
-│   │       ├── analytics.py     # 1RM- ja kuormalaskentareitit
-│   │       ├── auth.py          # Rekisteröinti- ja kirjautumisreitit
-│   │       ├── deps.py          # JWT-tunnistautumisen dekoraattori (@token_required)
-│   │       ├── tracking.py      # Treenien ja ravinnon kirjausreitit (Firestore)
-│   │       ├── users.py         # Käyttäjäprofiilin hallintareitit
-│   │       └── workouts.py      # Treeniohjelmien generointi- ja hakureitit
-│   ├── core/
-│   │   └── config.py            # Ympäristömuuttujat ja sovellusasetukset
-│   ├── db/
-│   │   └── session.py           # SQLAlchemy-tietokantayhteyden alustus
-│   ├── models/
-│   │   └── user.py              # PostgreSQL-tietokantamalli (käyttäjät)
-│   ├── schemas/
-│   │   └── user.py              # Datan validointi- ja serialisointirakenteet
-│   ├── services/                # Liiketoimintalogiikka ja integraatiot
-│   │   ├── ai_service.py        # Treeniohjelmien generointilogiikka
-│   │   ├── analytics_service.py # Epleyn kaava ja suorituskykylaskenta
-│   │   ├── auth_service.py      # Käyttäjän todennus ja salasanahajautus
-│   │   └── firestore_service.py # Firebase Firestore -tietokantaoperaatiot
-│   ├── __init__.py
-│   └── main.py                  # Flask-sovelluksen pääohjelma ja konfiguraatio
-├── .env                         # Ympäristömuuttujat (ei versionhallintaan)
-├── .gitignore                   # Git-ohitettavat tiedostot
-├── firebase-service-account.json # Firebasen hallintatunniste (ei versionhallintaan)
-├── README.md                    # Projektin ohjeet ja API-dokumentaatio
-└── requirements.txt             # Python-riippuvuudet
-```
-
-## Asennus ja käyttöönotto
-
-### 1. Virtuaaliympäristö ja riippuvuudet
-
-Siirry `backend`-kansioon, aktivoi virtuaaliympäristö ja asenna tarvittavat paketit:
+From the repository root:
 
 ```powershell
 cd backend
 python -m venv venv
 .\venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+Copy-Item .env.example .env
+python -m app.main
 ```
+
+The API listens on `http://127.0.0.1:5000`. Copying `.env.example` is optional;
+without it, the same local defaults are used.
+
+## Configuration
+
+Set these values in `backend/.env` or in the process environment:
+
+| Variable | Default | Description |
+| --- | --- | --- |
+| `DATABASE_PATH` | `instance/personal_trainer.db` | SQLite file path; relative paths resolve from `backend/`. |
+| `JWT_SECRET_KEY` | Development-only value | Secret used to sign auth tokens. Set a private value for local use. |
+| `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated allowed browser origins. |
+| `FLASK_DEBUG` | `true` | Enables Flask debug mode when true. |
+
+## Check the API
+
+In another PowerShell terminal:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:5000/api/health
+```
+
+The response is JSON: `{"status":"ok"}`. JSON endpoints return JSON errors for
+invalid JSON or unsupported content types as well.
+
+Run the backend tests from `backend/`:
+
+```powershell
+python -m unittest discover -s tests
+```
+
+Account registration and login use SQLite. Existing workout, nutrition, and
+workout-plan routes still use the project's Firestore service and require its
+credentials when those routes are called; they are not needed for the local
+health check or account API.

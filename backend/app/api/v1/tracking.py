@@ -1,5 +1,6 @@
-from flask import Blueprint, request, jsonify
+from flask import Blueprint, jsonify
 from app.api.v1.deps import token_required
+from app.api.v1.json_utils import get_json_object
 from app.services.firestore_service import (
     save_workout_log,
     get_user_workouts,
@@ -15,7 +16,7 @@ tracking_bp = Blueprint("tracking", __name__)
 @tracking_bp.route("/workouts", methods=["POST"])
 @token_required
 def add_workout(current_user):
-    data = request.get_json() or {}
+    data = get_json_object()
     if not data.get("exercise") or data.get("weight") is None or data.get("reps") is None:
         return jsonify({"error": "Kentät 'exercise', 'weight' ja 'reps' ovat pakollisia."}), 400
 
@@ -41,7 +42,7 @@ def list_workouts(current_user):
 @tracking_bp.route("/nutrition", methods=["POST"])
 @token_required
 def add_nutrition(current_user):
-    data = request.get_json() or {}
+    data = get_json_object()
     if not data.get("meal_name") or data.get("calories") is None:
         return jsonify({"error": "Kentät 'meal_name' ja 'calories' ovat pakollisia."}), 400
 

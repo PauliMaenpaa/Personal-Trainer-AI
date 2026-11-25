@@ -1,16 +1,10 @@
-import os
 import datetime
 import jwt
+from flask import current_app
 from werkzeug.security import generate_password_hash, check_password_hash
 from app.db.session import db
 from app.models.user import User
 
-from app.core.config import SECRET_KEY
-
-from dotenv import load_dotenv
-load_dotenv()
-
-SECRET_KEY = os.getenv("JWT_SECRET_KEY", "oletusavain_kehitykseen")
 
 def register_user(email, password, first_name=None, last_name=None):
     # Tarkistetaan, onko sähköposti jo käytössä
@@ -43,7 +37,7 @@ def authenticate_user(email, password):
             "email": user.email,
             "exp": datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(days=7)
         },
-        SECRET_KEY,
+        current_app.config["SECRET_KEY"],
         algorithm="HS256"
     )
 
