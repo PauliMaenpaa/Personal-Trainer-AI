@@ -1,14 +1,16 @@
 export type AuthMode = "sign-in" | "create-account";
 
 export interface AuthFormValues {
-  name: string;
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
   rememberMe: boolean;
 }
 
 export interface AuthFieldErrors {
-  name?: string;
+  firstName?: string;
+  lastName?: string;
   email?: string;
   password?: string;
 }

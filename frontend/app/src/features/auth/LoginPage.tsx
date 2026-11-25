@@ -13,7 +13,8 @@ import { authenticateWithMock } from "../../data/auth.mock";
 import type { AuthFieldErrors, AuthFormValues, AuthMode } from "../../types/auth";
 
 const initialForm: AuthFormValues = {
-  name: "",
+  firstName: "",
+  lastName: "",
   email: "",
   password: "",
   rememberMe: true,
@@ -34,8 +35,11 @@ function validateForm(values: AuthFormValues, mode: AuthMode): AuthFieldErrors {
   const errors: AuthFieldErrors = {};
   const email = values.email.trim();
 
-  if (mode === "create-account" && !values.name.trim()) {
-    errors.name = "Enter your name.";
+  if (mode === "create-account" && !values.firstName.trim()) {
+    errors.firstName = "Enter your first name.";
+  }
+  if (mode === "create-account" && !values.lastName.trim()) {
+    errors.lastName = "Enter your last name.";
   }
   if (!email) {
     errors.email = "Enter your email address.";
@@ -150,24 +154,52 @@ export default function LoginPage() {
 
           <form className="auth-form" onSubmit={handleSubmit} noValidate>
             {isCreateAccount && (
-              <div className="field">
-                <label htmlFor="name">Name</label>
-                <input
-                  autoComplete="name"
-                  id="name"
-                  name="name"
-                  value={form.name}
-                  onChange={(event) => updateForm("name", event.target.value)}
-                  aria-invalid={Boolean(errors.name)}
-                  aria-describedby={errors.name ? "name-error" : undefined}
-                  placeholder="Alex Morgan"
-                />
-                {errors.name && (
-                  <p className="field-error" id="name-error" role="alert">
-                    {errors.name}
-                  </p>
-                )}
-              </div>
+              <>
+                <div className="field">
+                  <label htmlFor="first-name">First name</label>
+                  <input
+                    autoComplete="given-name"
+                    id="first-name"
+                    name="first_name"
+                    value={form.firstName}
+                    onChange={(event) =>
+                      updateForm("firstName", event.target.value)
+                    }
+                    aria-invalid={Boolean(errors.firstName)}
+                    aria-describedby={
+                      errors.firstName ? "first-name-error" : undefined
+                    }
+                    placeholder="Alex"
+                  />
+                  {errors.firstName && (
+                    <p className="field-error" id="first-name-error" role="alert">
+                      {errors.firstName}
+                    </p>
+                  )}
+                </div>
+                <div className="field">
+                  <label htmlFor="last-name">Last name</label>
+                  <input
+                    autoComplete="family-name"
+                    id="last-name"
+                    name="last_name"
+                    value={form.lastName}
+                    onChange={(event) =>
+                      updateForm("lastName", event.target.value)
+                    }
+                    aria-invalid={Boolean(errors.lastName)}
+                    aria-describedby={
+                      errors.lastName ? "last-name-error" : undefined
+                    }
+                    placeholder="Morgan"
+                  />
+                  {errors.lastName && (
+                    <p className="field-error" id="last-name-error" role="alert">
+                      {errors.lastName}
+                    </p>
+                  )}
+                </div>
+              </>
             )}
 
             <div className="field">

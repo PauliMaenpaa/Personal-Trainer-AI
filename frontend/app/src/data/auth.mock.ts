@@ -8,9 +8,13 @@ const demoUser: AuthUser = {
 };
 
 export function authenticateWithMock(values: AuthFormValues): AuthUser {
+  const name = [values.firstName.trim(), values.lastName.trim()]
+    .filter(Boolean)
+    .join(" ");
+
   return {
     ...demoUser,
-    name: values.name.trim() || demoUser.name,
+    name: name || demoUser.name,
     email: values.email.trim(),
   };
 }
