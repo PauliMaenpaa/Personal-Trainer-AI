@@ -115,7 +115,6 @@ export default function DashboardPage() {
     <div className={`dashboard-shell${sidebarCollapsed ? " is-sidebar-collapsed" : ""}`}>
       <DashboardSidebar
         collapsed={sidebarCollapsed}
-        integrations={dashboardMockData.integrations}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         onSelectNav={handleNavigation}
@@ -127,7 +126,7 @@ export default function DashboardPage() {
         <aside className="dashboard-demo-banner" aria-label="Demo dashboard data">
           <strong>Demo data</strong>
           <span>
-            Progress, workouts, coaching, schedule, and integrations below are
+            The progress, workouts, coaching, and schedule shown here are demo
             examples, not information saved to your account.
           </span>
         </aside>

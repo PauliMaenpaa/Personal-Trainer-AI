@@ -12,15 +12,6 @@ export const dashboardMockData: DashboardData = {
       icon: "workouts",
     },
     {
-      id: "daily-steps",
-      label: "Daily steps",
-      value: "8,420",
-      detail: "/ 10,000",
-      progressPercent: 84,
-      note: "1,580 steps to your daily goal",
-      icon: "steps",
-    },
-    {
       id: "calories-macros",
       label: "Calories & macros",
       value: "1,850",
@@ -137,8 +128,4 @@ export const dashboardMockData: DashboardData = {
       description: "Strength & cardio",
     },
   ],
-  integrations: {
-    providers: ["Apple Health", "Garmin"],
-    syncStatus: "Synced 2 min ago",
-  },
 };

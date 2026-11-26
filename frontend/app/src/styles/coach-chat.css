@@ -14,7 +14,7 @@
 
 .coach-chat-title h1 {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--font-size-page-title);
   font-weight: 680;
   letter-spacing: -0.035em;
 }
@@ -22,7 +22,7 @@
 .coach-chat-title p {
   margin: 4px 0 0;
   color: var(--color-text-secondary);
-  font-size: 11px;
+  font-size: var(--font-size-base);
 }
 
 .coach-chat-title .mobile-menu-button {
@@ -31,16 +31,16 @@
 
 .coach-new-conversation {
   display: inline-flex;
-  min-height: 38px;
+  min-height: var(--control-height);
   align-items: center;
   justify-content: center;
   gap: 7px;
   padding: 0 14px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: var(--color-accent);
   color: #fff;
-  font-size: 11px;
+  font-size: var(--font-size-base);
   font-weight: 650;
   cursor: pointer;
 }
@@ -62,7 +62,7 @@
 .coach-context-card,
 .coach-recent-card {
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
@@ -103,14 +103,14 @@
 }
 
 .coach-panel-identity h2 {
-  font-size: 12px;
+  font-size: var(--font-size-base);
   font-weight: 680;
 }
 
 .coach-panel-identity p {
   margin-top: 3px;
   color: var(--color-text-secondary);
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .coach-availability {
@@ -122,7 +122,7 @@
   border-radius: 20px;
   background: #eaf8f1;
   color: #07875d;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
 }
 
@@ -146,7 +146,7 @@
 .coach-date-divider {
   margin: 0;
   color: #737782;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   text-align: center;
 }
 
@@ -161,7 +161,7 @@
 .coach-user-message p {
   margin: 0;
   color: #20252a;
-  font-size: 11px;
+  font-size: var(--font-size-base);
   line-height: 1.55;
 }
 
@@ -169,7 +169,7 @@
   display: block;
   margin-top: 6px;
   color: #777e82;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .coach-response {
@@ -193,14 +193,14 @@
 .coach-response-content > strong {
   display: block;
   margin-bottom: 8px;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 680;
 }
 
 .coach-response-content > p,
 .coach-response-content li {
   color: #4f535b;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   line-height: 1.55;
 }
 
@@ -224,7 +224,7 @@
 .coach-message-time {
   display: block;
   color: #858991;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .coach-empty-state {
@@ -245,13 +245,13 @@
 
 .coach-empty-state h2 {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--font-size-base);
 }
 
 .coach-empty-state p {
   margin: 7px 0 0;
   color: var(--color-text-secondary);
-  font-size: 11px;
+  font-size: var(--font-size-base);
 }
 
 .coach-chat-actions {
@@ -266,13 +266,13 @@
 }
 
 .coach-suggestions button {
-  min-height: 31px;
+  min-height: var(--control-height-compact);
   padding: 0 11px;
   border: 1px solid #e6e9eb;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: #25282d;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 550;
   cursor: pointer;
 }
@@ -289,7 +289,7 @@
   gap: 8px;
   padding: 4px 5px 4px 12px;
   border: 1px solid #e2e5e8;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
 }
 
 .coach-chat-input:focus-within {
@@ -304,7 +304,7 @@
   outline: 0;
   background: transparent;
   color: var(--color-text-primary);
-  font-size: 10px;
+  font-size: var(--font-size-base);
 }
 
 .coach-chat-input input::placeholder {
@@ -313,12 +313,12 @@
 
 .coach-chat-input button {
   display: grid;
-  width: 29px;
-  height: 29px;
+  width: var(--control-height-compact);
+  height: var(--control-height-compact);
   flex: 0 0 auto;
   place-items: center;
   border: 0;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: var(--color-accent);
   color: #fff;
   cursor: pointer;
@@ -332,14 +332,14 @@
 .coach-disclaimer {
   margin: 8px 0 0;
   color: #898d94;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   text-align: center;
 }
 
 .coach-loading {
   margin: 7px 0 0;
   color: #07875d;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   text-align: center;
 }
 
@@ -358,14 +358,14 @@
 .coach-context-card h2,
 .coach-recent-card h2 {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--font-size-base);
   font-weight: 680;
 }
 
 .coach-context-intro {
   margin: 6px 0 15px;
   color: var(--color-text-secondary);
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .coach-context-card dl {
@@ -377,13 +377,13 @@
 .coach-context-card dt {
   margin-bottom: 4px;
   color: #858991;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .coach-context-card dd {
   margin: 0;
   color: #25282d;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   line-height: 1.4;
 }
 
@@ -402,12 +402,12 @@
 .coach-recent-card button {
   display: flex;
   width: 100%;
-  min-height: 39px;
+  min-height: var(--control-height);
   align-items: flex-start;
   gap: 8px;
   padding: 6px 4px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: #777c84;
   text-align: left;
@@ -431,13 +431,13 @@
 
 .coach-recent-card button strong {
   color: #32363b;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 550;
 }
 
 .coach-recent-card button small {
   color: #07875d;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .coach-progress-card {
@@ -445,7 +445,7 @@
   overflow: hidden;
   min-height: 94px;
   padding: 14px 15px;
-  border-radius: 11px;
+  border-radius: var(--radius-card);
   background: #eaf8f1;
   color: #07875d;
 }
@@ -458,7 +458,7 @@
 
 .coach-progress-card h2 {
   margin: 0;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 700;
 }
 
@@ -466,7 +466,7 @@
   position: relative;
   z-index: 1;
   margin: 9px 0 0;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   line-height: 1.4;
 }
 
@@ -501,15 +501,15 @@
   }
 
   .coach-chat-title h1 {
-    font-size: 16px;
+    font-size: var(--font-size-base);
   }
 
   .coach-chat-title p {
-    font-size: 9px;
+    font-size: var(--font-size-sm);
   }
 
   .coach-new-conversation {
-    min-height: 36px;
+    min-height: var(--control-height-compact);
     padding: 0 9px;
     font-size: 0;
   }

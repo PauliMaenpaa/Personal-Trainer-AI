@@ -181,7 +181,6 @@ export default function NutritionMacrosPage() {
     <div className={`dashboard-shell${sidebarCollapsed ? " is-sidebar-collapsed" : ""}`}>
       <DashboardSidebar
         collapsed={sidebarCollapsed}
-        integrations={dashboardMockData.integrations}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         onSelectNav={handleNavigation}

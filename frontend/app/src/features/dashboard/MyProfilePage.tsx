@@ -101,7 +101,6 @@ export default function MyProfilePage() {
     <div className={`dashboard-shell${sidebarCollapsed ? " is-sidebar-collapsed" : ""}`}>
       <DashboardSidebar
         collapsed={sidebarCollapsed}
-        integrations={dashboardMockData.integrations}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         onSelectNav={handleNavigation}
@@ -152,10 +151,8 @@ export default function MyProfilePage() {
           <div className="profile-summary-identity">
             <h2>{`${profile.firstName} ${profile.lastName}`.trim()}</h2>
             <p>{profile.email}</p>
-            <span>Pro Plan</span>
           </div>
           <div className="profile-summary-actions">
-            <p>Your goals. Your pace.</p>
             <input
               accept="image/*"
               className="visually-hidden"

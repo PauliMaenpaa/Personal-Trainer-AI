@@ -13,7 +13,7 @@
 
 .workout-plan-title h1 {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--font-size-page-title);
   font-weight: 680;
   letter-spacing: -0.035em;
 }
@@ -21,7 +21,7 @@
 .workout-plan-title p {
   margin: 4px 0 0;
   color: var(--color-text-secondary);
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .workout-plan-title .mobile-menu-button {
@@ -31,15 +31,15 @@
 .workout-preferences-button,
 .workout-continue-button {
   display: inline-flex;
-  min-height: 36px;
+  min-height: var(--control-height);
   align-items: center;
   justify-content: center;
   padding: 0 15px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--color-accent);
   color: white;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 650;
   cursor: pointer;
 }
@@ -54,7 +54,7 @@
 .program-summary-card,
 .next-week-card {
   border: 1px solid var(--color-border);
-  border-radius: 11px;
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
@@ -74,13 +74,13 @@
 .training-week-heading h2,
 .next-week-card h2 {
   margin: 0;
-  font-size: 11px;
+  font-size: var(--font-size-base);
   font-weight: 680;
 }
 
 .training-week-heading > span {
   color: var(--color-text-secondary);
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .training-week-days {
@@ -98,7 +98,7 @@
   gap: 4px;
   padding: 7px 9px;
   border: 1px solid transparent;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: #f6f7f8;
 }
 
@@ -110,7 +110,7 @@
 .training-day-date {
   overflow: hidden;
   color: #777d84;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -118,7 +118,7 @@
 .training-day strong {
   overflow: hidden;
   color: #202329;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -126,7 +126,7 @@
 
 .training-day-status {
   color: #8b9097;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .training-day-status.is-complete,
@@ -168,14 +168,14 @@
 
 .today-workout-heading h2 {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--font-size-base);
   font-weight: 680;
 }
 
 .today-workout-heading p {
   margin: 4px 0 0;
   color: var(--color-text-secondary);
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .plan-personalized-badge {
@@ -185,10 +185,10 @@
   gap: 4px;
   margin-left: auto;
   padding: 0 8px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #eaf8f1;
   color: #07875d;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -200,9 +200,9 @@
   gap: 24px;
   margin-bottom: 10px;
   padding: 0 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #f6f7f8;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .workout-warmup strong {
@@ -225,7 +225,7 @@
   column-gap: 7px;
   border-bottom: 1px solid #f0f1f2;
   color: #383d43;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .plan-exercise-table-heading {
@@ -233,7 +233,7 @@
   border-radius: 5px;
   background: #f7f8f9;
   color: #737982;
-  font-size: 6px;
+  font-size: var(--font-size-xs);
   font-weight: 650;
   text-transform: uppercase;
 }
@@ -266,7 +266,7 @@
 .workout-plan-card-footer > p {
   margin: 0;
   color: #858991;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .workout-plan-card-footer > div {
@@ -275,13 +275,13 @@
 }
 
 .workout-modify-button {
-  min-height: 30px;
+  min-height: var(--control-height-compact);
   padding: 0 12px;
   border: 1px solid #e3e6e8;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: #25282d;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   font-weight: 550;
   cursor: pointer;
 }
@@ -298,7 +298,7 @@
 .workout-ai-disclosure {
   margin: 8px 0 0;
   color: #858991;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   line-height: 1.4;
 }
 
@@ -315,20 +315,20 @@
 
 .program-summary-card h2 {
   margin: 0 0 9px;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 680;
 }
 
 .program-summary-card > strong {
   display: block;
   color: #07875d;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .program-summary-card > p {
   margin: 5px 0 13px;
   color: #777d84;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .program-goal-heading {
@@ -337,7 +337,7 @@
   justify-content: space-between;
   gap: 8px;
   color: #777d84;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .program-goal-heading strong {
@@ -363,17 +363,17 @@
 .program-summary-card > .program-goal-note {
   margin: 7px 0 10px;
   color: #07875d;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .program-summary-card > button {
   width: 100%;
   min-height: 28px;
   border: 1px solid #e5e8ea;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: #25282d;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   font-weight: 550;
   cursor: pointer;
 }
@@ -385,7 +385,7 @@
 .readiness-card {
   flex: 1;
   padding: 14px;
-  border-radius: 11px;
+  border-radius: var(--radius-card);
   background: #eaf8f1;
   color: #07875d;
 }
@@ -398,20 +398,20 @@
 
 .readiness-card-heading h2 {
   margin: 0;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 680;
 }
 
 .readiness-card > p {
   margin: 12px 0 10px;
   color: #178260;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   line-height: 1.55;
 }
 
 .readiness-card > span {
   color: #4a9b7c;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .next-week-card {
@@ -437,14 +437,14 @@
 
 .next-week-list article > span {
   color: #07875d;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   font-weight: 650;
 }
 
 .next-week-list article strong {
   overflow: hidden;
   color: #282c31;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -453,7 +453,7 @@
 .next-week-list article small {
   overflow: hidden;
   color: #777d84;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -481,32 +481,32 @@
 
 .preferences-dialog h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--font-size-lg);
 }
 
 .preferences-dialog > p {
   margin: -4px 0 6px;
   color: var(--color-text-secondary);
-  font-size: 11px;
+  font-size: var(--font-size-base);
 }
 
 .preferences-dialog label {
   margin-top: 4px;
   color: #484d53;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
 }
 
 .preferences-dialog select,
 .preferences-dialog input {
   width: 100%;
-  min-height: 38px;
+  min-height: var(--control-height);
   padding: 0 10px;
   border: 1px solid var(--color-border);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: var(--color-text-primary);
-  font-size: 11px;
+  font-size: var(--font-size-base);
 }
 
 .preferences-dialog-actions {
@@ -517,13 +517,13 @@
 }
 
 .preferences-dialog-actions button {
-  min-height: 34px;
+  min-height: var(--control-height-compact);
   padding: 0 12px;
   border: 1px solid var(--color-border);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: var(--color-text-primary);
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   cursor: pointer;
 }
@@ -562,17 +562,17 @@
   }
 
   .workout-plan-title h1 {
-    font-size: 16px;
+    font-size: var(--font-size-base);
   }
 
   .workout-plan-title p {
-    font-size: 9px;
+    font-size: var(--font-size-sm);
   }
 
   .workout-preferences-button {
-    min-height: 34px;
+    min-height: var(--control-height-compact);
     padding: 0 10px;
-    font-size: 8px;
+    font-size: var(--font-size-xs);
   }
 
   .training-week-days {
@@ -614,18 +614,18 @@
 
   .workout-preferences-button {
     max-width: 92px;
-    min-height: 32px;
+    min-height: var(--control-height-compact);
     padding: 0 8px;
-    font-size: 7px;
+    font-size: var(--font-size-xs);
   }
 
   .training-week-heading h2,
   .next-week-card h2 {
-    font-size: 10px;
+    font-size: var(--font-size-sm);
   }
 
   .training-week-heading > span {
-    font-size: 7px;
+    font-size: var(--font-size-xs);
   }
 
   .workout-plan-aside {
@@ -652,7 +652,7 @@
   .workout-plan-card-footer > div button {
     flex: 1;
     padding: 0 6px;
-    font-size: 7px;
+    font-size: var(--font-size-xs);
   }
 
   .next-week-list {

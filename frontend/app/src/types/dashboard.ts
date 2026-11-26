@@ -1,6 +1,5 @@
 export type DashboardMetricIcon =
   | "workouts"
-  | "steps"
   | "nutrition"
   | "recovery";
 
@@ -67,8 +66,4 @@ export interface DashboardData {
     days: ActivityDay[];
   };
   schedule: ScheduleItem[];
-  integrations: {
-    providers: string[];
-    syncStatus: string;
-  };
 }

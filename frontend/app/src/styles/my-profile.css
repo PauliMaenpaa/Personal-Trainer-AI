@@ -13,7 +13,7 @@
 
 .profile-page-title h1 {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--font-size-page-title);
   font-weight: 680;
   letter-spacing: -0.035em;
 }
@@ -21,7 +21,7 @@
 .profile-page-title p {
   margin: 4px 0 0;
   color: var(--color-text-secondary);
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .profile-page-title .mobile-menu-button {
@@ -35,13 +35,13 @@
 }
 
 .profile-save-button {
-  min-height: 36px;
+  min-height: var(--control-height);
   padding: 0 15px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--color-accent);
   color: #fff;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 650;
   cursor: pointer;
 }
@@ -51,12 +51,12 @@
 }
 
 .profile-sign-out {
-  min-height: 32px;
+  min-height: var(--control-height-compact);
   padding: 0 8px;
   border: 0;
   background: transparent;
   color: #747a82;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   cursor: pointer;
 }
 
@@ -68,14 +68,14 @@
 .profile-save-message {
   margin: -4px 0 0;
   color: #07875d;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .profile-summary-card,
 .profile-information-card,
 .profile-goals-card {
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
@@ -102,7 +102,7 @@
 .profile-large-avatar-fallback {
   background: #d3eee2;
   color: #087c58;
-  font-size: 15px;
+  font-size: var(--font-size-base);
   font-weight: 700;
 }
 
@@ -114,7 +114,7 @@
   overflow: hidden;
   margin: 0;
   color: #22272c;
-  font-size: 12px;
+  font-size: var(--font-size-base);
   font-weight: 680;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -122,23 +122,11 @@
 
 .profile-summary-identity p {
   overflow: hidden;
-  margin: 4px 0 6px;
+  margin: 4px 0 0;
   color: #7d838a;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
-}
-
-.profile-summary-identity > span {
-  display: inline-flex;
-  min-height: 18px;
-  align-items: center;
-  padding: 0 9px;
-  border-radius: 5px;
-  background: #eaf8f1;
-  color: #07875d;
-  font-size: 7px;
-  font-weight: 650;
 }
 
 .profile-summary-actions {
@@ -148,24 +136,18 @@
   margin-left: auto;
 }
 
-.profile-summary-actions p {
-  margin: 0;
-  color: #777d84;
-  font-size: 8px;
-}
-
 .profile-summary-actions button {
   display: inline-flex;
-  min-height: 29px;
+  min-height: var(--control-height-compact);
   align-items: center;
   justify-content: center;
   gap: 6px;
   padding: 0 12px;
   border: 1px solid #e4e7e9;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: #343940;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   font-weight: 550;
   cursor: pointer;
 }
@@ -181,14 +163,14 @@
 .profile-information-card > header h2 {
   margin: 0;
   color: #25292e;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 680;
 }
 
 .profile-information-card > header p {
   margin: 4px 0 10px;
   color: #858991;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .profile-fields-grid {
@@ -206,20 +188,20 @@
 
 .profile-fields-grid label > span {
   color: #747a82;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .profile-fields-grid input,
 .profile-fields-grid select {
   width: 100%;
   min-width: 0;
-  min-height: 29px;
+  min-height: var(--control-height);
   padding: 0 8px;
   border: 1px solid #e2e5e8;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: #30353a;
-  font-size: 8px;
+  font-size: var(--font-size-base);
 }
 
 .profile-fields-grid input:focus,
@@ -243,7 +225,7 @@
 .profile-goals-card > header h2 {
   margin: 0;
   color: #25292e;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 680;
 }
 
@@ -260,28 +242,28 @@
   align-content: center;
   gap: 4px;
   padding: 7px 9px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #f6f7f8;
 }
 
 .profile-goal-grid strong {
   color: #25292e;
-  font-size: 12px;
+  font-size: var(--font-size-base);
   font-weight: 680;
 }
 
 .profile-goal-grid span {
   color: #858991;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .profile-goals-card > p {
   margin: 9px 0 0;
   padding: 8px 9px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #eaf8f1;
   color: #07875d;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 @media (max-width: 760px) {
@@ -302,11 +284,11 @@
   }
 
   .profile-page-title h1 {
-    font-size: 16px;
+    font-size: var(--font-size-base);
   }
 
   .profile-page-title p {
-    font-size: 9px;
+    font-size: var(--font-size-sm);
   }
 }
 
@@ -320,14 +302,14 @@
   }
 
   .profile-save-button {
-    min-height: 32px;
+    min-height: var(--control-height-compact);
     padding: 0 9px;
-    font-size: 8px;
+    font-size: var(--font-size-xs);
   }
 
   .profile-sign-out {
     padding: 0 5px;
-    font-size: 7px;
+    font-size: var(--font-size-xs);
   }
 
   .profile-summary-card {
@@ -340,13 +322,9 @@
     height: 48px;
   }
 
-  .profile-summary-actions p {
-    display: none;
-  }
-
   .profile-summary-actions button {
     padding: 0 7px;
-    font-size: 6px;
+    font-size: var(--font-size-xs);
   }
 
   .profile-fields-grid {

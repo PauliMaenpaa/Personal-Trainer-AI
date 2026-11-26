@@ -13,7 +13,7 @@
 
 .exercise-library-title h1 {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--font-size-page-title);
   font-weight: 680;
   letter-spacing: -0.035em;
 }
@@ -21,7 +21,7 @@
 .exercise-library-title p {
   margin: 4px 0 0;
   color: var(--color-text-secondary);
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .exercise-library-title .mobile-menu-button {
@@ -29,13 +29,13 @@
 }
 
 .saved-exercises-button {
-  min-height: 34px;
+  min-height: var(--control-height);
   padding: 0 14px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--color-accent);
   color: white;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 650;
   cursor: pointer;
 }
@@ -60,12 +60,12 @@
 .exercise-filter-select {
   display: flex;
   min-width: 0;
-  min-height: 34px;
+  min-height: var(--control-height);
   align-items: center;
   gap: 8px;
   padding: 0 11px;
   border: 1px solid #e3e6e8;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: #777d84;
 }
@@ -83,7 +83,7 @@
   outline: 0;
   background: transparent;
   color: var(--color-text-primary);
-  font-size: 9px;
+  font-size: var(--font-size-base);
 }
 
 .exercise-search input::placeholder {
@@ -100,7 +100,7 @@
   outline: 0;
   background: transparent;
   color: #33383e;
-  font-size: 8px;
+  font-size: var(--font-size-base);
   cursor: pointer;
 }
 
@@ -111,13 +111,13 @@
 }
 
 .exercise-category-tabs button {
-  min-height: 29px;
+  min-height: var(--control-height-compact);
   padding: 0 13px;
   border: 1px solid #e4e7e9;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: #343940;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   font-weight: 550;
   cursor: pointer;
 }
@@ -146,7 +146,7 @@
 .exercise-detail-card {
   min-width: 0;
   border: 1px solid var(--color-border);
-  border-radius: 11px;
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
@@ -168,13 +168,13 @@
 
 .exercise-results-header h2 {
   margin: 0;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 680;
 }
 
 .exercise-results-header span {
   color: #777d84;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .exercise-results-table {
@@ -193,12 +193,12 @@
   border-bottom: 1px solid #eff1f2;
   background: transparent;
   color: #535960;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   text-align: left;
 }
 
 button.exercise-library-row {
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   cursor: pointer;
 }
 
@@ -218,7 +218,7 @@ button.exercise-library-row.is-selected {
   border-radius: 5px;
   background: #f6f7f8;
   color: #70767e;
-  font-size: 6px;
+  font-size: var(--font-size-xs);
   font-weight: 650;
   text-transform: uppercase;
 }
@@ -250,7 +250,7 @@ button.exercise-library-row.is-selected {
 .exercise-result-name strong {
   overflow: hidden;
   color: #282d32;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   text-overflow: ellipsis;
 }
@@ -258,13 +258,13 @@ button.exercise-library-row.is-selected {
 .exercise-result-name small {
   overflow: hidden;
   color: #7f858c;
-  font-size: 6px;
+  font-size: var(--font-size-xs);
   text-overflow: ellipsis;
 }
 
 .exercise-result-chevron {
   color: #07875d;
-  font-size: 17px;
+  font-size: var(--font-size-lg);
   line-height: 1;
   text-align: center;
 }
@@ -275,7 +275,7 @@ button.exercise-library-row.is-selected {
   margin: 0;
   place-items: center;
   color: #777d84;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   text-align: center;
 }
 
@@ -286,7 +286,7 @@ button.exercise-library-row.is-selected {
   margin-top: auto;
   padding-top: 9px;
   color: #777d84;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .exercise-results-footer span:last-child {
@@ -316,7 +316,7 @@ button.exercise-library-row.is-selected {
   border-radius: 5px;
   background: #eaf8f1;
   color: #07875d;
-  font-size: 6px;
+  font-size: var(--font-size-xs);
   font-weight: 650;
   text-transform: uppercase;
 }
@@ -324,41 +324,41 @@ button.exercise-library-row.is-selected {
 .exercise-detail-card > h2 {
   margin: 9px 0 4px;
   color: #25292e;
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 680;
 }
 
 .exercise-detail-muscles {
   margin: 0 0 10px;
   color: #777d84;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .exercise-workout-details {
   display: grid;
   gap: 5px;
   padding: 9px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #f6f7f8;
 }
 
 .exercise-workout-details span {
   color: #858991;
-  font-size: 6px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   text-transform: uppercase;
 }
 
 .exercise-workout-details strong {
   color: #33383e;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
 }
 
 .exercise-detail-card > h3 {
   margin: 11px 0 3px;
   color: #292e33;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 680;
 }
 
@@ -377,7 +377,7 @@ button.exercise-library-row.is-selected {
   grid-template-columns: 17px minmax(0, 1fr);
   gap: 6px;
   color: #70767e;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   line-height: 1.45;
   counter-increment: exercise-step;
 }
@@ -391,7 +391,7 @@ button.exercise-library-row.is-selected {
   background: #eaf8f1;
   color: #07875d;
   content: counter(exercise-step);
-  font-size: 6px;
+  font-size: var(--font-size-xs);
   font-weight: 650;
 }
 
@@ -402,9 +402,9 @@ button.exercise-library-row.is-selected {
 }
 
 .exercise-detail-actions button {
-  min-height: 29px;
-  border-radius: 6px;
-  font-size: 7px;
+  min-height: var(--control-height-compact);
+  border-radius: var(--radius-control);
+  font-size: var(--font-size-xs);
   font-weight: 600;
   cursor: pointer;
 }
@@ -443,18 +443,18 @@ button.exercise-library-row.is-selected {
 
 .exercise-empty-detail h2 {
   margin: 10px 0 4px;
-  font-size: 12px;
+  font-size: var(--font-size-base);
 }
 
 .exercise-empty-detail p {
   margin: 0;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .exercise-technique-tip {
   min-height: 98px;
   padding: 13px;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: #eaf8f1;
   color: #07875d;
 }
@@ -467,14 +467,14 @@ button.exercise-library-row.is-selected {
 
 .exercise-technique-tip h2 {
   margin: 0;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 700;
 }
 
 .exercise-technique-tip p {
   margin: 9px 0 0;
   color: #178260;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   line-height: 1.5;
 }
 
@@ -507,11 +507,11 @@ button.exercise-library-row.is-selected {
   }
 
   .exercise-library-title h1 {
-    font-size: 16px;
+    font-size: var(--font-size-base);
   }
 
   .exercise-library-title p {
-    font-size: 9px;
+    font-size: var(--font-size-sm);
   }
 
   .exercise-library-filters {
@@ -544,9 +544,9 @@ button.exercise-library-row.is-selected {
 
   .saved-exercises-button {
     max-width: 108px;
-    min-height: 32px;
+    min-height: var(--control-height-compact);
     padding: 0 8px;
-    font-size: 7px;
+    font-size: var(--font-size-xs);
   }
 
   .exercise-category-tabs {
