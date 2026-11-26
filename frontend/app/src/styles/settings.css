@@ -13,7 +13,7 @@
 
 .settings-page-title h1 {
   margin: 0;
-  font-size: 19px;
+  font-size: var(--font-size-page-title);
   font-weight: 680;
   letter-spacing: -0.035em;
 }
@@ -21,7 +21,7 @@
 .settings-page-title p {
   margin: 4px 0 0;
   color: var(--color-text-secondary);
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .settings-page-title .mobile-menu-button {
@@ -30,13 +30,13 @@
 
 .settings-save-button,
 .settings-password-button {
-  min-height: 36px;
+  min-height: var(--control-height);
   padding: 0 15px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--color-accent);
   color: #fff;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 650;
   cursor: pointer;
 }
@@ -49,13 +49,13 @@
 .settings-information-message {
   margin: -4px 0 0;
   color: #765b17;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .settings-card {
   padding: 14px;
   border: 1px solid var(--color-border);
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--color-surface);
   box-shadow: var(--shadow-card);
 }
@@ -63,14 +63,14 @@
 .settings-card-heading h2 {
   margin: 0;
   color: #25292e;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 680;
 }
 
 .settings-card-heading p {
   margin: 4px 0 12px;
   color: #858991;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .settings-basic-grid,
@@ -91,20 +91,20 @@
 .settings-basic-grid label > span,
 .settings-password-grid label > span {
   color: #747a82;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .settings-basic-grid input,
 .settings-password-grid input {
   width: 100%;
   min-width: 0;
-  min-height: 32px;
+  min-height: var(--control-height);
   padding: 0 9px;
   border: 1px solid #e2e5e8;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: #30353a;
-  font-size: 8px;
+  font-size: var(--font-size-base);
 }
 
 .settings-basic-grid input:focus,
@@ -122,7 +122,7 @@
 .settings-measurement-note {
   margin: 10px 0 0;
   color: #858991;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .password-settings-card {
@@ -132,13 +132,13 @@
 .settings-password-hint {
   margin: 9px 0 0;
   color: #858991;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
 }
 
 .settings-password-message {
   margin: 9px 0 0;
   color: var(--color-error);
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .settings-password-actions {
@@ -148,7 +148,7 @@
 }
 
 .settings-password-button {
-  min-height: 32px;
+  min-height: var(--control-height-compact);
   padding: 0 12px;
 }
 
@@ -170,11 +170,11 @@
   }
 
   .settings-page-title h1 {
-    font-size: 16px;
+    font-size: var(--font-size-base);
   }
 
   .settings-page-title p {
-    font-size: 9px;
+    font-size: var(--font-size-sm);
   }
 }
 
@@ -184,9 +184,9 @@
   }
 
   .settings-save-button {
-    min-height: 32px;
+    min-height: var(--control-height-compact);
     padding: 0 9px;
-    font-size: 8px;
+    font-size: var(--font-size-xs);
   }
 
   .settings-basic-grid,

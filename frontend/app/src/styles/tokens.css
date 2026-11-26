@@ -12,8 +12,16 @@
   --color-accent-hover: #059669;
   --color-accent-soft: #e8f8f1;
   --color-error: #b42318;
-  --radius-card: 16px;
+  --radius-card: 12px;
   --radius-control: 8px;
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-page-title: clamp(1.5rem, 1.35rem + 0.4vw, 1.75rem);
+  --control-height-compact: 36px;
+  --control-height: 40px;
+  --control-height-touch: 44px;
   --shadow-card: 0 1px 2px rgb(24 24 27 / 3%);
 }
 

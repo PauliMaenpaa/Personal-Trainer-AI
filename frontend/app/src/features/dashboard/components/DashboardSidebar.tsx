@@ -6,7 +6,6 @@ import {
   LuChevronRight,
   LuDumbbell,
   LuLayoutDashboard,
-  LuLink2,
   LuMessageCircle,
   LuPanelLeftClose,
   LuPanelLeftOpen,
@@ -19,10 +18,6 @@ import type { AuthUser } from "../../../types/auth";
 interface DashboardSidebarProps {
   collapsed: boolean;
   mobileOpen: boolean;
-  integrations: {
-    providers: string[];
-    syncStatus: string;
-  };
   user: AuthUser;
   onCloseMobile: () => void;
   onSelectNav: (label: string) => void;
@@ -41,7 +36,6 @@ const navigationItems: Array<{ label: string; icon: IconType }> = [
 export default function DashboardSidebar({
   collapsed,
   mobileOpen,
-  integrations,
   user,
   onCloseMobile,
   onSelectNav,
@@ -120,18 +114,6 @@ export default function DashboardSidebar({
         </nav>
 
         <div className="sidebar-utilities">
-          <section className="integration-card" aria-label="Connected integrations">
-            <div className="integration-heading">
-              <LuLink2 size={16} aria-hidden="true" />
-              <span>Integrations</span>
-            </div>
-            <p>{integrations.providers.join(" · ")}</p>
-            <div className="integration-status">
-              <span aria-hidden="true" />
-              {integrations.syncStatus}
-            </div>
-          </section>
-
           <button
             aria-label="Settings"
             aria-current={pathname === "/dashboard/settings" ? "page" : undefined}

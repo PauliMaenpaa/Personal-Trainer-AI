@@ -34,7 +34,7 @@
   height: 34px;
   flex: 0 0 auto;
   place-items: center;
-  border-radius: 10px;
+  border-radius: var(--radius-card);
   background: var(--color-accent);
   color: #fff;
 }
@@ -42,7 +42,7 @@
 .sidebar-brand-name {
   overflow: hidden;
   color: var(--color-text-primary);
-  font-size: 17px;
+  font-size: var(--font-size-lg);
   font-weight: 720;
   letter-spacing: -0.045em;
   white-space: nowrap;
@@ -58,7 +58,7 @@
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--color-text-secondary);
   cursor: pointer;
@@ -84,7 +84,7 @@
 .sidebar-section-label {
   margin: 0 0 3px 1px;
   color: #7d8188;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 650;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -98,10 +98,10 @@
   gap: 12px;
   padding: 0 12px;
   border: 0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: #62656e;
-  font-size: 11px;
+  font-size: var(--font-size-base);
   font-weight: 500;
   text-align: left;
   white-space: nowrap;
@@ -131,46 +131,6 @@
   padding-top: 20px;
 }
 
-.integration-card {
-  min-height: 91px;
-  padding: 13px 12px 10px;
-  border-radius: 10px;
-  background: #f7f8f9;
-}
-
-.integration-heading {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  color: var(--color-text-primary);
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.integration-card p {
-  overflow: hidden;
-  margin: 10px 0 7px;
-  color: var(--color-text-secondary);
-  font-size: 9px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.integration-status {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: #07875d;
-  font-size: 9px;
-}
-
-.integration-status span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-accent);
-}
-
 .settings-link {
   min-height: 36px;
 }
@@ -196,7 +156,7 @@
 
 .profile-button:hover,
 .profile-button.is-active {
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: #e9f8f2;
 }
 
@@ -215,7 +175,7 @@
   border-radius: 50%;
   background: #d3eee2;
   color: #087c58;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 700;
 }
 
@@ -230,7 +190,7 @@
 .profile-details strong {
   overflow: hidden;
   color: var(--color-text-primary);
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 650;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -238,7 +198,7 @@
 
 .profile-details span {
   color: #07875d;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .profile-chevron {
@@ -259,9 +219,6 @@
 .is-collapsed .sidebar-brand-name,
 .is-collapsed .sidebar-section-label,
 .is-collapsed .dashboard-nav-item span,
-.is-collapsed .integration-card p,
-.is-collapsed .integration-status,
-.is-collapsed .integration-heading span,
 .is-collapsed .profile-details,
 .is-collapsed .profile-chevron {
   display: none;
@@ -276,6 +233,30 @@
   background: var(--color-surface);
 }
 
+@media (min-width: 1201px) {
+  .dashboard-sidebar.is-collapsed .sidebar-brand {
+    justify-content: center;
+  }
+
+  .dashboard-sidebar.is-collapsed .sidebar-brand-mark {
+    display: none;
+  }
+
+  .dashboard-sidebar.is-collapsed .sidebar-collapse-button {
+    position: static;
+    width: 34px;
+    height: 34px;
+    margin-left: 0;
+    border-radius: var(--radius-card);
+    background: var(--color-accent);
+    color: #fff;
+  }
+
+  .dashboard-sidebar.is-collapsed .sidebar-collapse-button:hover {
+    opacity: 0.9;
+  }
+}
+
 .is-collapsed .dashboard-navigation {
   margin-top: 49px;
 }
@@ -283,13 +264,6 @@
 .is-collapsed .dashboard-nav-item {
   justify-content: center;
   padding: 0;
-}
-
-.is-collapsed .integration-card {
-  display: grid;
-  min-height: 42px;
-  padding: 0;
-  place-items: center;
 }
 
 .is-collapsed .settings-link {
@@ -320,10 +294,10 @@
   gap: 8px;
   padding: 10px 14px;
   border: 1px solid #eadfb8;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: #fffaf0;
   color: #765b17;
-  font-size: 11px;
+  font-size: var(--font-size-base);
 }
 
 .dashboard-demo-banner strong {
@@ -351,7 +325,7 @@
 .dashboard-greeting p {
   margin: 5px 0 0;
   color: var(--color-text-secondary);
-  font-size: 10px;
+  font-size: var(--font-size-sm);
 }
 
 .dashboard-greeting p span {
@@ -360,16 +334,16 @@
 
 .start-workout-button {
   display: inline-flex;
-  min-height: 44px;
+  min-height: var(--control-height-touch);
   align-items: center;
   justify-content: center;
   gap: 8px;
   padding: 0 19px;
   border: 1px solid var(--color-accent);
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: var(--color-accent);
   color: white;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 650;
   white-space: nowrap;
   cursor: pointer;
@@ -392,10 +366,10 @@
   gap: 12px;
   padding: 10px 14px;
   border: 1px solid #ccefe0;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: #f0fbf6;
   color: #087c58;
-  font-size: 11px;
+  font-size: var(--font-size-base);
 }
 
 .dashboard-notice.is-error {
@@ -415,7 +389,7 @@
   border-radius: 5px;
   background: transparent;
   color: inherit;
-  font-size: 18px;
+  font-size: var(--font-size-lg);
   cursor: pointer;
 }
 
@@ -429,7 +403,7 @@
 
 .kpi-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
@@ -438,7 +412,7 @@
   min-height: 136px;
   padding: 16px 18px 13px;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--color-surface);
 }
 
@@ -454,7 +428,7 @@
   overflow: hidden;
   margin: 0;
   color: #676a73;
-  font-size: 10px;
+  font-size: var(--font-size-sm);
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -478,7 +452,7 @@
 .kpi-value span {
   overflow: hidden;
   color: var(--color-text-secondary);
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   text-overflow: ellipsis;
 }
 
@@ -516,7 +490,7 @@
   overflow: hidden;
   margin: 8px 0 0;
   color: #858891;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -546,7 +520,7 @@
   position: relative;
   min-width: 0;
   border: 1px solid var(--color-border);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   background: var(--color-surface);
 }
 
@@ -571,7 +545,7 @@
 .schedule-heading h2 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: 13px;
+  font-size: var(--font-size-base);
   font-weight: 650;
   letter-spacing: -0.015em;
 }
@@ -582,7 +556,7 @@
   gap: 6px;
   margin: 5px 0 0;
   color: var(--color-text-secondary);
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .personalized-badge {
@@ -591,10 +565,10 @@
   align-items: center;
   gap: 5px;
   padding: 0 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #ecfaf4;
   color: #07875d;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
   white-space: nowrap;
 }
@@ -611,7 +585,7 @@
   column-gap: 8px;
   border-bottom: 1px solid #eef0f1;
   color: var(--color-text-primary);
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .exercise-table-heading {
@@ -619,7 +593,7 @@
   border-bottom: 0;
   background: #f7f8f9;
   color: #757983;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
   letter-spacing: 0.015em;
   text-transform: uppercase;
@@ -682,7 +656,7 @@
   overflow: hidden;
   margin: 0;
   color: #858891;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -693,16 +667,16 @@
 
 .modify-workout-button {
   display: inline-flex;
-  min-height: 32px;
+  min-height: var(--control-height-compact);
   align-items: center;
   justify-content: center;
   gap: 7px;
   padding: 0 11px;
   border: 1px solid var(--color-border);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: white;
   color: var(--color-text-primary);
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 550;
   white-space: nowrap;
   cursor: pointer;
@@ -732,7 +706,7 @@
 .ai-trainer-heading h2 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 650;
   letter-spacing: -0.02em;
 }
@@ -740,7 +714,7 @@
 .ai-trainer-subtitle {
   margin: 10px 0 0;
   color: #858891;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .insight-list {
@@ -761,7 +735,7 @@
   width: 28px;
   height: 28px;
   place-items: center;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: #eef9f4;
   color: #07875d;
 }
@@ -769,38 +743,38 @@
 .insight-item h3 {
   margin: 0;
   color: var(--color-text-primary);
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 650;
 }
 
 .insight-item p {
   margin: 5px 0 0;
   color: #858891;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   line-height: 1.45;
 }
 
 .coach-reply {
   margin: 11px 0 0;
   padding: 8px 10px;
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: #f0fbf6;
   color: #087c58;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   line-height: 1.45;
 }
 
 .ai-request-error {
   margin: 8px 0 0;
   color: var(--color-error);
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   line-height: 1.45;
 }
 
 .ai-privacy-note {
   margin: 7px 0 0;
   color: #858891;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   line-height: 1.4;
 }
 
@@ -812,7 +786,7 @@
   margin-top: 16px;
   padding: 5px 7px 5px 12px;
   border: 1px solid #e7e9eb;
-  border-radius: 9px;
+  border-radius: var(--radius-control);
   background: #f9fafb;
 }
 
@@ -828,7 +802,7 @@
   outline: 0;
   background: transparent;
   color: var(--color-text-primary);
-  font-size: 9px;
+  font-size: var(--font-size-base);
 }
 
 .coach-prompt input::placeholder {
@@ -843,7 +817,7 @@
   padding: 0;
   place-items: center;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: var(--color-accent);
   color: white;
   cursor: pointer;
@@ -870,13 +844,13 @@
 
 .activity-header h2,
 .schedule-heading h2 {
-  font-size: 13px;
+  font-size: var(--font-size-base);
 }
 
 .activity-header p {
   margin: 5px 0 0;
   color: #858891;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
 }
 
 .activity-header p span {
@@ -889,10 +863,10 @@
   align-items: center;
   padding: 0 11px;
   border: 1px solid var(--color-border);
-  border-radius: 7px;
+  border-radius: var(--radius-control);
   background: #fff;
   color: #656972;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
   white-space: nowrap;
 }
 
@@ -909,7 +883,7 @@
   flex-direction: column;
   justify-content: space-between;
   color: #9699a0;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .activity-days {
@@ -926,7 +900,7 @@
   justify-content: flex-end;
   gap: 6px;
   color: #868991;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .activity-bar {
@@ -964,7 +938,7 @@
   gap: 6px;
   margin: 11px 0 0;
   color: #858891;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .volume-comparison svg,
@@ -985,7 +959,7 @@
   border: 0;
   background: transparent;
   color: #07875d;
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   cursor: pointer;
 }
 
@@ -1016,20 +990,20 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   background: #f5f6f7;
 }
 
 .schedule-date span {
   color: #858891;
-  font-size: 7px;
+  font-size: var(--font-size-xs);
   font-weight: 600;
 }
 
 .schedule-date strong {
   margin-top: 2px;
   color: var(--color-text-primary);
-  font-size: 14px;
+  font-size: var(--font-size-base);
   font-weight: 650;
 }
 
@@ -1049,13 +1023,13 @@
 
 .schedule-description strong {
   color: var(--color-text-primary);
-  font-size: 9px;
+  font-size: var(--font-size-sm);
   font-weight: 600;
 }
 
 .schedule-description > span {
   color: #858891;
-  font-size: 8px;
+  font-size: var(--font-size-xs);
 }
 
 .schedule-chevron {
@@ -1087,21 +1061,13 @@
   .dashboard-sidebar:not(.is-mobile-open) .sidebar-brand-name,
   .dashboard-sidebar:not(.is-mobile-open) .sidebar-section-label,
   .dashboard-sidebar:not(.is-mobile-open) .dashboard-nav-item span,
-  .dashboard-sidebar:not(.is-mobile-open) .integration-card p,
-  .dashboard-sidebar:not(.is-mobile-open) .integration-status,
-  .dashboard-sidebar:not(.is-mobile-open) .integration-heading span,
   .dashboard-sidebar:not(.is-mobile-open) .profile-details,
   .dashboard-sidebar:not(.is-mobile-open) .profile-chevron {
     display: none;
   }
 
   .dashboard-sidebar:not(.is-mobile-open) .sidebar-collapse-button {
-    position: absolute;
-    top: 39px;
-    right: 11px;
-    width: 24px;
-    height: 24px;
-    background: var(--color-surface);
+    display: none;
   }
 
   .dashboard-sidebar:not(.is-mobile-open) .dashboard-navigation {
@@ -1111,13 +1077,6 @@
   .dashboard-sidebar:not(.is-mobile-open) .dashboard-nav-item {
     justify-content: center;
     padding: 0;
-  }
-
-  .dashboard-sidebar:not(.is-mobile-open) .integration-card {
-    display: grid;
-    min-height: 42px;
-    padding: 0;
-    place-items: center;
   }
 
   .dashboard-sidebar:not(.is-mobile-open) .profile-button {
@@ -1170,17 +1129,11 @@
   .dashboard-sidebar.is-collapsed .sidebar-brand-name,
   .dashboard-sidebar.is-collapsed .sidebar-section-label,
   .dashboard-sidebar.is-collapsed .dashboard-nav-item span,
-  .dashboard-sidebar.is-collapsed .integration-card p,
-  .dashboard-sidebar.is-collapsed .integration-status,
-  .dashboard-sidebar.is-collapsed .integration-heading span,
   .dashboard-sidebar.is-collapsed .profile-details,
   .dashboard-sidebar.is-collapsed .profile-chevron,
   .dashboard-sidebar:not(.is-mobile-open) .sidebar-brand-name,
   .dashboard-sidebar:not(.is-mobile-open) .sidebar-section-label,
   .dashboard-sidebar:not(.is-mobile-open) .dashboard-nav-item span,
-  .dashboard-sidebar:not(.is-mobile-open) .integration-card p,
-  .dashboard-sidebar:not(.is-mobile-open) .integration-status,
-  .dashboard-sidebar:not(.is-mobile-open) .integration-heading span,
   .dashboard-sidebar:not(.is-mobile-open) .profile-details,
   .dashboard-sidebar:not(.is-mobile-open) .profile-chevron {
     display: initial;
@@ -1189,9 +1142,6 @@
   .dashboard-sidebar.is-mobile-open .sidebar-brand-name,
   .dashboard-sidebar.is-mobile-open .sidebar-section-label,
   .dashboard-sidebar.is-mobile-open .dashboard-nav-item span,
-  .dashboard-sidebar.is-mobile-open .integration-card p,
-  .dashboard-sidebar.is-mobile-open .integration-status,
-  .dashboard-sidebar.is-mobile-open .integration-heading span,
   .dashboard-sidebar.is-mobile-open .profile-details,
   .dashboard-sidebar.is-mobile-open .profile-chevron {
     display: initial;
@@ -1216,12 +1166,6 @@
   .dashboard-sidebar.is-mobile-open .dashboard-nav-item {
     justify-content: flex-start;
     padding: 0 12px;
-  }
-
-  .dashboard-sidebar.is-mobile-open .integration-card {
-    display: block;
-    min-height: 91px;
-    padding: 13px 12px 10px;
   }
 
   .dashboard-sidebar.is-mobile-open .profile-button {
@@ -1249,13 +1193,13 @@
 
   .mobile-menu-button {
     display: grid;
-    width: 36px;
-    height: 36px;
+    width: var(--control-height-compact);
+    height: var(--control-height-compact);
     flex: 0 0 auto;
     padding: 0;
     place-items: center;
     border: 1px solid var(--color-border);
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     background: white;
     color: var(--color-text-primary);
     cursor: pointer;
@@ -1268,21 +1212,21 @@
 
   .dashboard-greeting h1 {
     overflow: hidden;
-    font-size: 16px;
+    font-size: var(--font-size-base);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .dashboard-greeting p {
     overflow: hidden;
-    font-size: 8px;
+    font-size: var(--font-size-xs);
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .start-workout-button {
-    width: 38px;
-    min-height: 38px;
+    width: var(--control-height-touch);
+    min-height: var(--control-height-touch);
     flex: 0 0 auto;
     padding: 0;
     font-size: 0;
@@ -1323,21 +1267,21 @@
   .exercise-row {
     grid-template-columns: minmax(0, 1fr) 66px 76px 22px;
     column-gap: 4px;
-    font-size: 8px;
+    font-size: var(--font-size-xs);
   }
 
   .exercise-table-heading {
-    font-size: 7px;
+    font-size: var(--font-size-xs);
   }
 
   .workout-card-header h2 {
-    font-size: 11px;
+    font-size: var(--font-size-base);
   }
 
   .personalized-badge {
     gap: 4px;
     padding: 0 6px;
-    font-size: 8px;
+    font-size: var(--font-size-xs);
   }
 
   .workout-card-footer {
@@ -1350,7 +1294,7 @@
 
   .modify-workout-button {
     padding: 0 7px;
-    font-size: 8px;
+    font-size: var(--font-size-xs);
   }
 
   .activity-header {
@@ -1359,16 +1303,16 @@
 
   .activity-header h2,
   .schedule-heading h2 {
-    font-size: 11px;
+    font-size: var(--font-size-base);
   }
 
   .activity-header p {
-    font-size: 8px;
+    font-size: var(--font-size-xs);
   }
 
   .date-range-label {
     padding: 0 7px;
-    font-size: 7px;
+    font-size: var(--font-size-xs);
   }
 
   .activity-chart {
