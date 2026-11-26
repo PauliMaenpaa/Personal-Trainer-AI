@@ -22,6 +22,10 @@ export function saveAuthSession(session: AuthSession): void {
   sessionStorage.setItem(TOKEN_KEY, session.token);
 }
 
+export function getAuthToken(): string | null {
+  return sessionStorage.getItem(TOKEN_KEY);
+}
+
 export function getAuthUser(): AuthUser | null {
   const storedUser = sessionStorage.getItem(USER_KEY);
   if (!storedUser || !sessionStorage.getItem(TOKEN_KEY)) {

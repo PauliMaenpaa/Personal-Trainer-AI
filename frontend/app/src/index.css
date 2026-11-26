@@ -2,6 +2,13 @@
 @import "./styles/tokens.css";
 @import "./styles/login-page.css";
 @import "./styles/dashboard.css";
+@import "./styles/coach-chat.css";
+@import "./styles/workout-plan.css";
+@import "./styles/nutrition-macros.css";
+@import "./styles/exercise-library.css";
+@import "./styles/my-profile.css";
+@import "./styles/settings.css";
+@import "./styles/progress-analytics.css";
 
 * {
   box-sizing: border-box;

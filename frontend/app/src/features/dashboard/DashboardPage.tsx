@@ -7,9 +7,9 @@ import DashboardSidebar from "./components/DashboardSidebar";
 import KpiCard from "./components/KpiCard";
 import UpcomingSchedule from "./components/UpcomingSchedule";
 import WorkoutCard from "./components/WorkoutCard";
+import { askAiCoach } from "../../api/ai";
 import { dashboardMockData } from "../../data/dashboard.mock";
-import type { WorkoutExercise } from "../../types/dashboard";
-import { clearAuthSession, getAuthUser } from "../auth/session";
+import { getAuthUser } from "../auth/session";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
@@ -25,6 +25,7 @@ export default function DashboardPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [exercises, setExercises] = useState(dashboardMockData.workout.exercises);
   const [workoutNotice, setWorkoutNotice] = useState("");
+  const [isWorkoutModifying, setIsWorkoutModifying] = useState(false);
   const [pageNotice, setPageNotice] = useState("");
   const user = getAuthUser();
 
@@ -43,20 +44,27 @@ export default function DashboardPage() {
     setWorkoutNotice("");
   }
 
-  function modifyWorkout() {
-    setExercises((current) =>
-      current.map((exercise): WorkoutExercise =>
-        exercise.id === "bench-press"
-          ? { ...exercise, target: "62.5 kg" }
-          : exercise,
-      ),
-    );
-    setWorkoutNotice("AI suggested 62.5 kg for your final bench set.");
-  }
-
-  function handleSignOut() {
-    clearAuthSession();
-    navigate("/", { replace: true });
+  async function modifyWorkout() {
+    if (isWorkoutModifying) return;
+    setIsWorkoutModifying(true);
+    setWorkoutNotice("");
+    try {
+      const response = await askAiCoach({
+        prompt:
+          "Review this workout and suggest one safe, practical adjustment. Explain the reason briefly, and do not claim to know recovery or medical data that is not provided.",
+        context: JSON.stringify({
+          workout: dashboardMockData.workout,
+          exercises,
+        }),
+      });
+      setWorkoutNotice(response);
+    } catch (error) {
+      setWorkoutNotice(
+        error instanceof Error ? error.message : "The AI request could not be completed.",
+      );
+    } finally {
+      setIsWorkoutModifying(false);
+    }
   }
 
   function handleStartWorkout() {
@@ -65,9 +73,39 @@ export default function DashboardPage() {
   }
 
   function handleNavigation(label: string) {
-    if (label !== "Dashboard") {
-      setPageNotice(`${label} will be available in a future update.`);
+    if (label === "AI Coach Chat") {
+      navigate("/dashboard/chat");
+      return;
     }
+    if (label === "Workout Plan") {
+      navigate("/dashboard/workout-plan");
+      return;
+    }
+    if (label === "Nutrition & Macros") {
+      navigate("/dashboard/nutrition");
+      return;
+    }
+    if (label === "Exercise Library") {
+      navigate("/dashboard/exercise-library");
+      return;
+    }
+    if (label === "My Profile") {
+      navigate("/dashboard/profile");
+      return;
+    }
+    if (label === "Settings") {
+      navigate("/dashboard/settings");
+      return;
+    }
+    if (label === "Progress Analytics") {
+      navigate("/dashboard/analytics");
+      return;
+    }
+    if (label === "Dashboard") {
+      navigate("/dashboard");
+      return;
+    }
+    setPageNotice(`${label} will be available in a future update.`);
   }
 
   const today = dateFormatter.format(new Date());
@@ -81,7 +119,6 @@ export default function DashboardPage() {
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
         onSelectNav={handleNavigation}
-        onSignOut={handleSignOut}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         user={user}
       />
@@ -124,6 +161,7 @@ export default function DashboardPage() {
           <div ref={workoutRef}>
             <WorkoutCard
               exercises={exercises}
+              isModifying={isWorkoutModifying}
               notice={workoutNotice}
               onModify={modifyWorkout}
               onToggleExercise={toggleExercise}

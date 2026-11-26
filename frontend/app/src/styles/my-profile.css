@@ -1,0 +1,360 @@
+.profile-page-main {
+  gap: 14px;
+  padding: 24px 24px 22px;
+}
+
+.profile-page-header {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.profile-page-title h1 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 680;
+  letter-spacing: -0.035em;
+}
+
+.profile-page-title p {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 10px;
+}
+
+.profile-page-title .mobile-menu-button {
+  display: none;
+}
+
+.profile-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-save-button {
+  min-height: 36px;
+  padding: 0 15px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: #fff;
+  font-size: 9px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.profile-save-button:hover {
+  background: var(--color-accent-hover);
+}
+
+.profile-sign-out {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 0;
+  background: transparent;
+  color: #747a82;
+  font-size: 8px;
+  cursor: pointer;
+}
+
+.profile-sign-out:hover {
+  color: var(--color-error);
+  text-decoration: underline;
+}
+
+.profile-save-message {
+  margin: -4px 0 0;
+  color: #07875d;
+  font-size: 9px;
+}
+
+.profile-summary-card,
+.profile-information-card,
+.profile-goals-card {
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.profile-summary-card {
+  display: flex;
+  min-height: 86px;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+}
+
+.profile-large-avatar {
+  display: grid;
+  width: 58px;
+  height: 58px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 2px solid #e6f4ee;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.profile-large-avatar-fallback {
+  background: #d3eee2;
+  color: #087c58;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.profile-summary-identity {
+  min-width: 0;
+}
+
+.profile-summary-identity h2 {
+  overflow: hidden;
+  margin: 0;
+  color: #22272c;
+  font-size: 12px;
+  font-weight: 680;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-summary-identity p {
+  overflow: hidden;
+  margin: 4px 0 6px;
+  color: #7d838a;
+  font-size: 8px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.profile-summary-identity > span {
+  display: inline-flex;
+  min-height: 18px;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 5px;
+  background: #eaf8f1;
+  color: #07875d;
+  font-size: 7px;
+  font-weight: 650;
+}
+
+.profile-summary-actions {
+  display: grid;
+  justify-items: end;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.profile-summary-actions p {
+  margin: 0;
+  color: #777d84;
+  font-size: 8px;
+}
+
+.profile-summary-actions button {
+  display: inline-flex;
+  min-height: 29px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 12px;
+  border: 1px solid #e4e7e9;
+  border-radius: 6px;
+  background: #fff;
+  color: #343940;
+  font-size: 7px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.profile-summary-actions button:hover {
+  background: #f7f9f8;
+}
+
+.profile-information-card {
+  padding: 13px 14px 14px;
+}
+
+.profile-information-card > header h2 {
+  margin: 0;
+  color: #25292e;
+  font-size: 10px;
+  font-weight: 680;
+}
+
+.profile-information-card > header p {
+  margin: 4px 0 10px;
+  color: #858991;
+  font-size: 7px;
+}
+
+.profile-fields-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 14px;
+  row-gap: 8px;
+}
+
+.profile-fields-grid label {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.profile-fields-grid label > span {
+  color: #747a82;
+  font-size: 7px;
+}
+
+.profile-fields-grid input,
+.profile-fields-grid select {
+  width: 100%;
+  min-width: 0;
+  min-height: 29px;
+  padding: 0 8px;
+  border: 1px solid #e2e5e8;
+  border-radius: 6px;
+  background: #fff;
+  color: #30353a;
+  font-size: 8px;
+}
+
+.profile-fields-grid input:focus,
+.profile-fields-grid select:focus {
+  border-color: #74c9a7;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(16 185 129 / 9%);
+}
+
+.profile-goals-card {
+  padding: 13px 14px 12px;
+}
+
+.profile-goals-card > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #07875d;
+}
+
+.profile-goals-card > header h2 {
+  margin: 0;
+  color: #25292e;
+  font-size: 10px;
+  font-weight: 680;
+}
+
+.profile-goal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 11px;
+}
+
+.profile-goal-grid article {
+  display: grid;
+  min-height: 43px;
+  align-content: center;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: 6px;
+  background: #f6f7f8;
+}
+
+.profile-goal-grid strong {
+  color: #25292e;
+  font-size: 12px;
+  font-weight: 680;
+}
+
+.profile-goal-grid span {
+  color: #858991;
+  font-size: 7px;
+}
+
+.profile-goals-card > p {
+  margin: 9px 0 0;
+  padding: 8px 9px;
+  border-radius: 6px;
+  background: #eaf8f1;
+  color: #07875d;
+  font-size: 7px;
+}
+
+@media (max-width: 760px) {
+  .profile-page-main {
+    gap: 12px;
+    padding: 18px 16px 24px;
+  }
+
+  .profile-page-title {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .profile-page-title .mobile-menu-button {
+    display: grid;
+  }
+
+  .profile-page-title h1 {
+    font-size: 16px;
+  }
+
+  .profile-page-title p {
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 520px) {
+  .profile-page-header {
+    gap: 8px;
+  }
+
+  .profile-page-actions {
+    gap: 2px;
+  }
+
+  .profile-save-button {
+    min-height: 32px;
+    padding: 0 9px;
+    font-size: 8px;
+  }
+
+  .profile-sign-out {
+    padding: 0 5px;
+    font-size: 7px;
+  }
+
+  .profile-summary-card {
+    gap: 9px;
+    padding: 10px;
+  }
+
+  .profile-large-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .profile-summary-actions p {
+    display: none;
+  }
+
+  .profile-summary-actions button {
+    padding: 0 7px;
+    font-size: 6px;
+  }
+
+  .profile-fields-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .profile-goal-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+}
