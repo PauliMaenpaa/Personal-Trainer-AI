@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useLocation } from "react-router-dom";
 import {
   LuBookOpen,
   LuChartNoAxesCombined,
@@ -26,7 +26,6 @@ interface DashboardSidebarProps {
   user: AuthUser;
   onCloseMobile: () => void;
   onSelectNav: (label: string) => void;
-  onSignOut: () => void;
   onToggleCollapsed: () => void;
 }
 
@@ -46,10 +45,20 @@ export default function DashboardSidebar({
   user,
   onCloseMobile,
   onSelectNav,
-  onSignOut,
   onToggleCollapsed,
 }: DashboardSidebarProps) {
-  const [profileMenuOpen, setProfileMenuOpen] = useState(false);
+  const { pathname } = useLocation();
+  const activeNavigationItems: Record<string, string> = {
+    "/dashboard": "Dashboard",
+    "/dashboard/chat": "AI Coach Chat",
+    "/dashboard/workout-plan": "Workout Plan",
+    "/dashboard/nutrition": "Nutrition & Macros",
+    "/dashboard/exercise-library": "Exercise Library",
+    "/dashboard/profile": "My Profile",
+    "/dashboard/settings": "Settings",
+    "/dashboard/analytics": "Progress Analytics",
+  };
+  const activeNavigationItem = activeNavigationItems[pathname] ?? "Dashboard";
 
   return (
     <>
@@ -93,9 +102,9 @@ export default function DashboardSidebar({
           <p className="sidebar-section-label">Workspace</p>
           {navigationItems.map(({ label, icon: Icon }) => (
             <button
-              aria-current={label === "Dashboard" ? "page" : undefined}
+              aria-current={label === activeNavigationItem ? "page" : undefined}
               aria-label={label}
-              className={`dashboard-nav-item${label === "Dashboard" ? " is-active" : ""}`}
+              className={`dashboard-nav-item${label === activeNavigationItem ? " is-active" : ""}`}
               key={label}
               onClick={() => {
                 onSelectNav(label);
@@ -125,8 +134,12 @@ export default function DashboardSidebar({
 
           <button
             aria-label="Settings"
-            className="dashboard-nav-item settings-link"
-            onClick={() => onSelectNav("Settings")}
+            aria-current={pathname === "/dashboard/settings" ? "page" : undefined}
+            className={`dashboard-nav-item settings-link${pathname === "/dashboard/settings" ? " is-active" : ""}`}
+            onClick={() => {
+              onSelectNav("Settings");
+              onCloseMobile();
+            }}
             title={collapsed ? "Settings" : undefined}
             type="button"
           >
@@ -136,18 +149,14 @@ export default function DashboardSidebar({
         </div>
 
         <div className="sidebar-profile">
-          {profileMenuOpen && (
-            <div className="profile-menu">
-              <button onClick={onSignOut} type="button">
-                Sign out
-              </button>
-            </div>
-          )}
           <button
-            aria-expanded={profileMenuOpen}
+            aria-current={pathname === "/dashboard/profile" ? "page" : undefined}
             aria-label={`${user.name}, ${user.email}`}
-            className="profile-button"
-            onClick={() => setProfileMenuOpen((open) => !open)}
+            className={`profile-button${pathname === "/dashboard/profile" ? " is-active" : ""}`}
+            onClick={() => {
+              onSelectNav("My Profile");
+              onCloseMobile();
+            }}
             title={collapsed ? `${user.name} · ${user.email}` : undefined}
             type="button"
           >

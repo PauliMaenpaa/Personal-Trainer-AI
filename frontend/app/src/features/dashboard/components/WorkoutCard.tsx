@@ -6,6 +6,7 @@ interface WorkoutCardProps {
   workout: WorkoutPlan;
   exercises: WorkoutExercise[];
   notice: string;
+  isModifying: boolean;
   onModify: () => void;
   onToggleExercise: (exerciseId: string) => void;
 }
@@ -14,6 +15,7 @@ export default function WorkoutCard({
   workout,
   exercises,
   notice,
+  isModifying,
   onModify,
   onToggleExercise,
 }: WorkoutCardProps) {
@@ -79,9 +81,14 @@ export default function WorkoutCard({
           {completedCount} of {exercises.length} exercises completed
           {notice && <span className="workout-notice"> · {notice}</span>}
         </p>
-        <button className="modify-workout-button" onClick={onModify} type="button">
+        <button
+          className="modify-workout-button"
+          disabled={isModifying}
+          onClick={onModify}
+          type="button"
+        >
           <LuSparkles size={14} aria-hidden="true" />
-          Modify with AI
+          {isModifying ? "Asking Gemini…" : "Modify with AI"}
         </button>
       </div>
     </section>

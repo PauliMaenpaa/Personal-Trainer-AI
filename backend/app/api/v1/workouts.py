@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify
 from app.api.v1.deps import token_required
 from app.api.v1.json_utils import get_json_object
-from app.services.ai_service import generate_workout_plan
+from app.services.ai_service import AIServiceError, generate_workout_plan
 from app.services.firestore_service import save_workout_plan, get_user_workout_plans
 
 workouts_bp = Blueprint("workouts", __name__)
@@ -42,6 +42,8 @@ def generate_plan(current_user):
             "plan_record": saved_plan
         }), 201
 
+    except AIServiceError as e:
+        return jsonify({"error": str(e)}), e.status_code
     except Exception as e:
         return jsonify({"error": f"Generointivirhe: {str(e)}"}), 500
 

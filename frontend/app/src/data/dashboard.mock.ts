@@ -142,19 +142,3 @@ export const dashboardMockData: DashboardData = {
     syncStatus: "Synced 2 min ago",
   },
 };
-
-export function getMockCoachReply(prompt: string): string {
-  const normalizedPrompt = prompt.toLowerCase();
-
-  if (normalizedPrompt.includes("recover") || normalizedPrompt.includes("rest")) {
-    return "Your readiness is strong today. Keep your warm-up controlled and take a rest day if soreness changes your form.";
-  }
-  if (normalizedPrompt.includes("food") || normalizedPrompt.includes("eat")) {
-    return "You have about 350 kcal left in today's target. A protein-rich snack can help you finish close to your macro goals.";
-  }
-  if (normalizedPrompt.includes("workout") || normalizedPrompt.includes("exercise")) {
-    return "Your upper-body session is ready. Start with the bench press, and check off each exercise as you complete it.";
-  }
-
-  return "Good question. Based on today's plan, focus on steady effort, good technique, and enough water around your workout.";
-}

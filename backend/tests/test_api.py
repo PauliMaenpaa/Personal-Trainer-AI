@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from app import create_app
 from app.core import config
@@ -87,6 +88,79 @@ class ApiTests(unittest.TestCase):
 
         self.assertEqual(login_response.status_code, 200)
         self.assertTrue(login_response.get_json()["token"])
+
+    def create_auth_headers(self):
+        response = self.client.post(
+            "/api/auth/register",
+            json={
+                "email": "ai-user@example.com",
+                "password": "test-password",
+                "first_name": "AI",
+                "last_name": "User",
+            },
+        )
+        return {"Authorization": f"Bearer {response.get_json()['token']}"}
+
+    def test_ai_chat_requires_authentication(self):
+        response = self.client.post("/api/ai/chat", json={"prompt": "Hello"})
+
+        self.assertEqual(response.status_code, 401)
+
+    def test_ai_chat_returns_generated_reply(self):
+        headers = self.create_auth_headers()
+        history = [{"role": "user", "text": "I want to improve my squat."}]
+        with patch("app.api.v1.ai.generate_text", return_value="Start with a light warm-up.") as generate:
+            response = self.client.post(
+                "/api/ai/chat",
+                headers=headers,
+                json={"prompt": "What should I do next?", "history": history},
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json(), {"reply": "Start with a light warm-up."})
+        generate.assert_called_once_with(
+            "What should I do next?",
+            history=history,
+            context="",
+        )
+
+    def test_ai_chat_rejects_oversized_prompt(self):
+        headers = self.create_auth_headers()
+
+        response = self.client.post(
+            "/api/ai/chat",
+            headers=headers,
+            json={"prompt": "x" * 1001},
+        )
+
+        self.assertEqual(response.status_code, 400)
+        self.assertIn("1,000 characters", response.get_json()["error"])
+
+    def test_ai_workout_plan_returns_generated_plan(self):
+        headers = self.create_auth_headers()
+        plan = {
+            "title": "Strength plan",
+            "schedule": [{"day": "Day 1", "focus": "Full body", "exercises": []}],
+        }
+        with patch("app.api.v1.ai.generate_workout_plan", return_value=plan) as generate:
+            response = self.client.post(
+                "/api/ai/workout-plan",
+                headers=headers,
+                json={
+                    "goal": "Build strength",
+                    "fitness_level": "beginner",
+                    "days_per_week": 1,
+                },
+            )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.get_json(), {"plan": plan})
+        generate.assert_called_once_with(
+            goal="Build strength",
+            fitness_level="beginner",
+            days_per_week=1,
+            limitations="",
+        )
 
 
 if __name__ == "__main__":

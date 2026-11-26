@@ -18,6 +18,7 @@ def create_app(test_config=None):
     db.init_app(app)
 
     from app.api.v1.analytics import analytics_bp
+    from app.api.v1.ai import ai_bp
     from app.api.v1.auth import auth_bp
     from app.api.v1.health import health_bp
     from app.api.v1.tracking import tracking_bp
@@ -25,6 +26,7 @@ def create_app(test_config=None):
     from app.api.v1.workouts import workouts_bp
 
     app.register_blueprint(health_bp, url_prefix="/api")
+    app.register_blueprint(ai_bp, url_prefix="/api/ai")
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
     app.register_blueprint(analytics_bp, url_prefix="/api/analytics")
     app.register_blueprint(users_bp, url_prefix="/api/users")
