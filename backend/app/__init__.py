@@ -14,7 +14,7 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     Path(app.config["DATABASE_PATH"]).parent.mkdir(parents=True, exist_ok=True)
-    CORS(app, resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}})
+    CORS(app, resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}}, allow_headers=["Content-Type", "Authorization"], methods=["GET", "POST", "OPTIONS"])
     db.init_app(app)
 
     from app.api.v1.analytics import analytics_bp
