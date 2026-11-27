@@ -17,6 +17,11 @@ def create_app(test_config=None):
     CORS(app, resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}}, allow_headers=["Content-Type", "Authorization"], methods=["GET", "POST", "OPTIONS"])
     db.init_app(app)
 
+    from app import models
+
+    with app.app_context():
+        db.create_all()
+
     from app.api.v1.analytics import analytics_bp
     from app.api.v1.ai import ai_bp
     from app.api.v1.auth import auth_bp

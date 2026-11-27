@@ -1,6 +1,8 @@
 import unittest
 from unittest.mock import patch
 
+from sqlalchemy import inspect
+
 from app import create_app
 from app.core import config
 from app.db.session import db
@@ -20,12 +22,14 @@ class ApiTests(unittest.TestCase):
         )
         self.client = self.app.test_client()
         with self.app.app_context():
+            self.assertIn("users", inspect(db.engine).get_table_names())
             db.create_all()
 
     def tearDown(self):
         with self.app.app_context():
             db.session.remove()
             db.drop_all()
+            db.engine.dispose()
 
     def test_health_is_json_and_allows_local_frontend_origin(self):
         response = self.client.get(
