@@ -40,6 +40,31 @@ class ApiTests(unittest.TestCase):
             "http://localhost:5173",
         )
 
+    def test_auth_preflight_allows_json_and_authorization_headers(self):
+        response = self.client.options(
+            "/api/auth/login",
+            headers={
+                "Origin": "http://localhost:5173",
+                "Access-Control-Request-Method": "POST",
+                "Access-Control-Request-Headers": "content-type,authorization",
+            },
+        )
+
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(
+            response.headers["Access-Control-Allow-Origin"],
+            "http://localhost:5173",
+        )
+        self.assertIn(
+            "POST",
+            response.headers["Access-Control-Allow-Methods"].split(", "),
+        )
+        allowed_headers = {
+            header.strip().lower()
+            for header in response.headers["Access-Control-Allow-Headers"].split(",")
+        }
+        self.assertTrue({"content-type", "authorization"}.issubset(allowed_headers))
+
     def test_auth_requires_json_object(self):
         response = self.client.post(
             "/api/auth/register",

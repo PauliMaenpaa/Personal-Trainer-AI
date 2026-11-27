@@ -1,6 +1,13 @@
-const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || "http://127.0.0.1:5000"
-).replace(/\/+$/, "");
+const configuredApiUrl = import.meta.env.VITE_API_URL?.trim();
+const apiUrl =
+  configuredApiUrl ||
+  (import.meta.env.DEV ? "http://127.0.0.1:5000" : undefined);
+
+if (!apiUrl) {
+  throw new Error("VITE_API_URL must be set for production builds.");
+}
+
+const API_BASE_URL = apiUrl.replace(/\/+$/, "");
 
 export class ApiError extends Error {
   constructor(
@@ -30,7 +37,9 @@ export async function requestJson<T>(
     });
   } catch (error) {
     const detail = error instanceof Error ? `: ${error.message}` : "";
-    throw new Error(`Could not connect to the API at ${API_BASE_URL}${detail}`);
+    throw new Error(
+      `The API request could not be completed. Check the API URL, network connectivity, and CORS configuration at ${API_BASE_URL}${detail}`,
+    );
   }
 
   let payload: unknown;

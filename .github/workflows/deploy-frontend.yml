@@ -2,10 +2,10 @@ name: Deploy React Frontend to Azure Storage
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
     paths:
-      - 'frontend/app/**'
-      - '.github/workflows/deploy-frontend.yml'
+      - "frontend/app/**"
+      - ".github/workflows/deploy-frontend.yml"
 
 jobs:
   build-and-deploy:
@@ -22,14 +22,14 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
-          cache: 'pnpm'
+          node-version: "20"
+          cache: "pnpm"
           cache-dependency-path: frontend/app/pnpm-lock.yaml
 
       - name: Install dependencies and build
         working-directory: ./frontend/app
         env:
-          VITE_API_URL: ${{ vars.VITE_API_URL }}
+          VITE_API_URL: https://pulse-ai-gmh3a6c7h7bth7ay.swedencentral-01.azurewebsites.net
         run: |
           pnpm install --frozen-lockfile
           pnpm run build
