@@ -1,0 +1,48 @@
+name: Deploy React Frontend to Azure Storage
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - 'frontend/app/**'
+      - '.github/workflows/deploy-frontend.yml'
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+          cache-dependency-path: frontend/app/pnpm-lock.yaml
+
+      - name: Install dependencies and build
+        working-directory: ./frontend/app
+        env:
+          VITE_API_URL: ${{ vars.VITE_API_URL }}
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm run build
+
+      - name: Login to Azure
+        uses: azure/login@v2
+        with:
+          creds: ${{ secrets.AZURE_CREDENTIALS }}
+
+      - name: Upload dist to $web
+        run: |
+          az storage blob upload-batch \
+            --account-name "${{ vars.AZURE_STORAGE_ACCOUNT }}" \
+            --source "./frontend/app/dist" \
+            --destination '$web' \
+            --overwrite true
