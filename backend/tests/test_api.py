@@ -1,3 +1,4 @@
+import os
 import unittest
 from unittest.mock import patch
 
@@ -6,6 +7,7 @@ from sqlalchemy import inspect
 from app import create_app
 from app.core import config
 from app.db.session import db
+from app.models.user import User
 
 
 class ApiTests(unittest.TestCase):
@@ -21,6 +23,12 @@ class ApiTests(unittest.TestCase):
             }
         )
         self.client = self.app.test_client()
+        registration_code_patch = patch.dict(
+            os.environ,
+            {"REGISTRATION_CODE": "test-team-code"},
+        )
+        registration_code_patch.start()
+        self.addCleanup(registration_code_patch.stop)
         with self.app.app_context():
             self.assertIn("users", inspect(db.engine).get_table_names())
             db.create_all()
@@ -97,6 +105,7 @@ class ApiTests(unittest.TestCase):
                 "password": "test-password",
                 "first_name": "Alex",
                 "last_name": "Morgan",
+                "inviteCode": "test-team-code",
             },
         )
 
@@ -118,6 +127,52 @@ class ApiTests(unittest.TestCase):
         self.assertEqual(login_response.status_code, 200)
         self.assertTrue(login_response.get_json()["token"])
 
+    def test_register_rejects_an_incorrect_code_without_creating_a_user(self):
+        response = self.client.post(
+            "/api/auth/register",
+            json={
+                "email": "wrong-code@example.com",
+                "password": "test-password",
+                "inviteCode": "wrong-code",
+            },
+        )
+
+        self.assertEqual(response.status_code, 403)
+        self.assertEqual(
+            response.get_json(),
+            {"error": "Virheellinen rekisteröintikoodi"},
+        )
+        with self.app.app_context():
+            self.assertEqual(User.query.count(), 0)
+
+    def test_register_requires_a_nonempty_configured_code(self):
+        payload = {
+            "email": "unconfigured@example.com",
+            "password": "test-password",
+            "inviteCode": "test-team-code",
+        }
+
+        for configured_code in (None, ""):
+            with self.subTest(configured_code=configured_code):
+                with patch.dict(os.environ, {}, clear=False):
+                    if configured_code is None:
+                        os.environ.pop("REGISTRATION_CODE", None)
+                    else:
+                        os.environ["REGISTRATION_CODE"] = configured_code
+
+                    response = self.client.post(
+                        "/api/auth/register",
+                        json=payload,
+                    )
+
+                self.assertEqual(response.status_code, 403)
+                self.assertEqual(
+                    response.get_json(),
+                    {"error": "Virheellinen rekisteröintikoodi"},
+                )
+                with self.app.app_context():
+                    self.assertEqual(User.query.count(), 0)
+
     def create_auth_headers(self):
         response = self.client.post(
             "/api/auth/register",
@@ -126,6 +181,7 @@ class ApiTests(unittest.TestCase):
                 "password": "test-password",
                 "first_name": "AI",
                 "last_name": "User",
+                "inviteCode": "test-team-code",
             },
         )
         return {"Authorization": f"Bearer {response.get_json()['token']}"}

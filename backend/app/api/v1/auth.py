@@ -1,3 +1,5 @@
+import os
+
 from flask import Blueprint, jsonify
 
 from app.api.v1.json_utils import get_json_object
@@ -8,6 +10,10 @@ auth_bp = Blueprint("auth", __name__)
 @auth_bp.route("/register", methods=["POST"])
 def register():
     data = get_json_object()
+    registration_code = os.getenv("REGISTRATION_CODE")
+    if not registration_code or data.get("inviteCode") != registration_code:
+        return jsonify({"error": "Virheellinen rekisteröintikoodi"}), 403
+
     email = data.get("email")
     password = data.get("password")
     first_name = data.get("first_name")

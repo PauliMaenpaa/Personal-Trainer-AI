@@ -5,6 +5,7 @@ export interface AuthFormValues {
   lastName: string;
   email: string;
   password: string;
+  inviteCode: string;
   rememberMe: boolean;
 }
 
@@ -13,6 +14,7 @@ export interface AuthFieldErrors {
   lastName?: string;
   email?: string;
   password?: string;
+  inviteCode?: string;
 }
 
 export interface AuthUser {

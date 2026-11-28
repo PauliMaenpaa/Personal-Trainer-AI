@@ -19,6 +19,7 @@ const initialForm: AuthFormValues = {
   lastName: "",
   email: "",
   password: "",
+  inviteCode: "",
   rememberMe: true,
 };
 
@@ -42,6 +43,9 @@ function validateForm(values: AuthFormValues, mode: AuthMode): AuthFieldErrors {
   }
   if (mode === "create-account" && !values.lastName.trim()) {
     errors.lastName = "Enter your last name.";
+  }
+  if (mode === "create-account" && !values.inviteCode.trim()) {
+    errors.inviteCode = "Enter your team code.";
   }
   if (!email) {
     errors.email = "Enter your email address.";
@@ -248,6 +252,28 @@ export default function LoginPage() {
                   {errors.lastName && (
                     <p className="field-error" id="last-name-error" role="alert">
                       {errors.lastName}
+                    </p>
+                  )}
+                </div>
+                <div className="field">
+                  <label htmlFor="invite-code">Team code</label>
+                  <input
+                    autoComplete="off"
+                    id="invite-code"
+                    name="inviteCode"
+                    value={form.inviteCode}
+                    onChange={(event) =>
+                      updateForm("inviteCode", event.target.value)
+                    }
+                    aria-invalid={Boolean(errors.inviteCode)}
+                    aria-describedby={
+                      errors.inviteCode ? "invite-code-error" : undefined
+                    }
+                    placeholder="Enter your team code"
+                  />
+                  {errors.inviteCode && (
+                    <p className="field-error" id="invite-code-error" role="alert">
+                      {errors.inviteCode}
                     </p>
                   )}
                 </div>

@@ -28,10 +28,15 @@ Set these values in `backend/.env` or in the process environment:
 | --- | --- | --- |
 | `DATABASE_PATH` | `instance/personal_trainer.db` | SQLite file path; relative paths resolve from `backend/`. |
 | `JWT_SECRET_KEY` | Development-only value | Secret used to sign auth tokens. Set a private value for local use. |
+| `REGISTRATION_CODE` | — | Required server-side team code for new account registrations. Set a private value in `backend/.env` or the process environment; never expose it in frontend configuration. |
 | `CORS_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | Comma-separated allowed browser origins. |
 | `FLASK_DEBUG` | `true` | Enables Flask debug mode when true. |
 | `GEMINI_API_KEY` | — | Secret API key for server-side Gemini requests. |
 | `GEMINI_MODEL` | `gemini-3.5-flash-lite` | Gemini model used for chat and workout generation. |
+
+Registration requests to `POST /api/auth/register` must include the team code
+as the JSON field `inviteCode`. The backend rejects registration with HTTP 403
+when `REGISTRATION_CODE` is unset, empty, or does not match.
 
 AI requests are sent to Google Gemini from the backend; the key is never
 exposed to the frontend. The default model is listed with free-tier pricing,

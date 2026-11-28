@@ -39,6 +39,7 @@ export async function registerAccount(input: {
   password: string;
   firstName: string;
   lastName: string;
+  inviteCode: string;
 }): Promise<AuthSession> {
   const response = await requestJson<AuthApiResponse>(
     "/api/auth/register",
@@ -49,6 +50,7 @@ export async function registerAccount(input: {
         password: input.password,
         first_name: input.firstName.trim(),
         last_name: input.lastName.trim(),
+        inviteCode: input.inviteCode,
       }),
     },
   );
