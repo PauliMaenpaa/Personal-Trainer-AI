@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   LuActivity,
   LuCalendarDays,
@@ -11,8 +11,7 @@ import {
 } from "react-icons/lu";
 import DashboardSidebar from "./components/DashboardSidebar";
 import { askAiCoach } from "../../api/ai";
-import { dashboardMockData } from "../../data/dashboard.mock";
-import { getAuthUser } from "../auth/session";
+import { useAuthUser } from "../auth/RequireAuth";
 
 type ChatMessage = {
   id: number;
@@ -51,7 +50,7 @@ export default function AiCoachChatPage() {
   const [pageNotice, setPageNotice] = useState("");
   const [aiError, setAiError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const user = getAuthUser();
+  const user = useAuthUser();
   const navigationState: unknown = location.state;
   const suggestedPrompt =
     typeof navigationState === "object" &&
@@ -67,30 +66,6 @@ export default function AiCoachChatPage() {
     navigate(location.pathname, { replace: true, state: null });
     inputRef.current?.focus();
   }, [location.pathname, navigate, suggestedPrompt]);
-
-  if (!user) {
-    return <Navigate to="/" replace />;
-  }
-
-  function handleNavigation(label: string) {
-    if (label === "Dashboard") {
-      navigate("/dashboard");
-    } else if (label === "Workout Plan") {
-      navigate("/dashboard/workout-plan");
-    } else if (label === "Nutrition & Macros") {
-      navigate("/dashboard/nutrition");
-    } else if (label === "Exercise Library") {
-      navigate("/dashboard/exercise-library");
-    } else if (label === "My Profile") {
-      navigate("/dashboard/profile");
-    } else if (label === "Settings") {
-      navigate("/dashboard/settings");
-    } else if (label === "Progress Analytics") {
-      navigate("/dashboard/analytics");
-    } else if (label !== "AI Coach Chat") {
-      setPageNotice(`${label} will be available in a future update.`);
-    }
-  }
 
   async function sendMessage(
     text: string,
@@ -164,7 +139,6 @@ export default function AiCoachChatPage() {
         collapsed={sidebarCollapsed}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        onSelectNav={handleNavigation}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         user={user}
       />

@@ -1,9 +1,7 @@
 import { useState, type FormEvent } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
 import { LuMenu } from "react-icons/lu";
 import DashboardSidebar from "./components/DashboardSidebar";
-import { dashboardMockData } from "../../data/dashboard.mock";
-import { getAuthUser } from "../auth/session";
+import { useAuthUser } from "../auth/RequireAuth";
 
 type BasicInformation = {
   firstName: string;
@@ -27,15 +25,14 @@ const emptyPasswordFields: PasswordFields = {
 };
 
 export default function SettingsPage() {
-  const navigate = useNavigate();
-  const user = getAuthUser();
-  const nameParts = user?.name.trim().split(/\s+/) ?? [];
+  const user = useAuthUser();
+  const nameParts = user.name.trim().split(/\s+/);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [information, setInformation] = useState<BasicInformation>({
     firstName: nameParts[0] ?? "",
     lastName: nameParts.slice(1).join(" "),
-    email: user?.email ?? "",
+    email: user.email,
     age: "28 years",
     height: "178 cm",
     weight: "78 kg",
@@ -43,24 +40,6 @@ export default function SettingsPage() {
   const [passwordFields, setPasswordFields] = useState(emptyPasswordFields);
   const [informationMessage, setInformationMessage] = useState("");
   const [passwordMessage, setPasswordMessage] = useState("");
-
-  if (!user) {
-    return <Navigate to="/" replace />;
-  }
-
-  function handleNavigation(label: string) {
-    const destinations: Record<string, string> = {
-      Dashboard: "/dashboard",
-      "AI Coach Chat": "/dashboard/chat",
-      "Workout Plan": "/dashboard/workout-plan",
-      "Nutrition & Macros": "/dashboard/nutrition",
-      "Exercise Library": "/dashboard/exercise-library",
-      "My Profile": "/dashboard/profile",
-      "Progress Analytics": "/dashboard/analytics",
-    };
-    const destination = destinations[label];
-    if (destination) navigate(destination);
-  }
 
   function updateInformation<K extends keyof BasicInformation>(
     key: K,
@@ -114,7 +93,6 @@ export default function SettingsPage() {
         collapsed={sidebarCollapsed}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        onSelectNav={handleNavigation}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         user={user}
       />

@@ -1,5 +1,4 @@
 import { useRef, useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
 import ActivityChart from "./components/ActivityChart";
 import AiTrainerCard from "./components/AiTrainerCard";
 import DashboardHeader from "./components/DashboardHeader";
@@ -9,7 +8,7 @@ import UpcomingSchedule from "./components/UpcomingSchedule";
 import WorkoutCard from "./components/WorkoutCard";
 import { askAiCoach } from "../../api/ai";
 import { dashboardMockData } from "../../data/dashboard.mock";
-import { getAuthUser } from "../auth/session";
+import { useAuthUser } from "../auth/RequireAuth";
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", {
   weekday: "long",
@@ -19,7 +18,6 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 });
 
 export default function DashboardPage() {
-  const navigate = useNavigate();
   const workoutRef = useRef<HTMLDivElement>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -27,11 +25,7 @@ export default function DashboardPage() {
   const [workoutNotice, setWorkoutNotice] = useState("");
   const [isWorkoutModifying, setIsWorkoutModifying] = useState(false);
   const [pageNotice, setPageNotice] = useState("");
-  const user = getAuthUser();
-
-  if (!user) {
-    return <Navigate to="/" replace />;
-  }
+  const user = useAuthUser();
 
   function toggleExercise(exerciseId: string) {
     setExercises((current) =>
@@ -72,42 +66,6 @@ export default function DashboardPage() {
     setPageNotice("Your workout is ready. Check off each exercise as you go.");
   }
 
-  function handleNavigation(label: string) {
-    if (label === "AI Coach Chat") {
-      navigate("/dashboard/chat");
-      return;
-    }
-    if (label === "Workout Plan") {
-      navigate("/dashboard/workout-plan");
-      return;
-    }
-    if (label === "Nutrition & Macros") {
-      navigate("/dashboard/nutrition");
-      return;
-    }
-    if (label === "Exercise Library") {
-      navigate("/dashboard/exercise-library");
-      return;
-    }
-    if (label === "My Profile") {
-      navigate("/dashboard/profile");
-      return;
-    }
-    if (label === "Settings") {
-      navigate("/dashboard/settings");
-      return;
-    }
-    if (label === "Progress Analytics") {
-      navigate("/dashboard/analytics");
-      return;
-    }
-    if (label === "Dashboard") {
-      navigate("/dashboard");
-      return;
-    }
-    setPageNotice(`${label} will be available in a future update.`);
-  }
-
   const today = dateFormatter.format(new Date());
   const dateRange = "Nov 9 – 15";
 
@@ -117,7 +75,6 @@ export default function DashboardPage() {
         collapsed={sidebarCollapsed}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        onSelectNav={handleNavigation}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         user={user}
       />

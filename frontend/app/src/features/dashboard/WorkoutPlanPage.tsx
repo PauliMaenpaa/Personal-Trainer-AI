@@ -1,9 +1,8 @@
 import { useRef, useState } from "react";
-import { Navigate, useLocation, useNavigate } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import {
   LuActivity,
   LuCheck,
-  LuClock3,
   LuDumbbell,
   LuMenu,
   LuSparkles,
@@ -13,7 +12,7 @@ import DashboardSidebar from "./components/DashboardSidebar";
 import { dashboardMockData } from "../../data/dashboard.mock";
 import { generateAiWorkoutPlan } from "../../api/ai";
 import type { WorkoutExercise } from "../../types/dashboard";
-import { getAuthUser } from "../auth/session";
+import { useAuthUser } from "../auth/RequireAuth";
 
 const trainingWeek = [
   { day: "MON", date: "9", title: "Upper body", status: "Completed" },
@@ -51,7 +50,6 @@ function isWorkoutExercise(value: unknown): value is WorkoutExercise {
 }
 
 export default function WorkoutPlanPage() {
-  const navigate = useNavigate();
   const location = useLocation();
   const workoutRef = useRef<HTMLElement>(null);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
@@ -89,35 +87,11 @@ export default function WorkoutPlanPage() {
   const [draftFocus, setDraftFocus] = useState(focus);
   const [draftSessionsPerWeek, setDraftSessionsPerWeek] = useState(sessionsPerWeek);
   const [isGeneratingAiPlan, setIsGeneratingAiPlan] = useState(false);
-  const user = getAuthUser();
-
-  if (!user) {
-    return <Navigate to="/" replace />;
-  }
+  const user = useAuthUser();
 
   function updateNotice(message: string, isError = false) {
     setNotice(message);
     setNoticeIsError(isError);
-  }
-
-  function handleNavigation(label: string) {
-    if (label === "Dashboard") {
-      navigate("/dashboard");
-    } else if (label === "AI Coach Chat") {
-      navigate("/dashboard/chat");
-    } else if (label === "Nutrition & Macros") {
-      navigate("/dashboard/nutrition");
-    } else if (label === "Exercise Library") {
-      navigate("/dashboard/exercise-library");
-    } else if (label === "My Profile") {
-      navigate("/dashboard/profile");
-    } else if (label === "Settings") {
-      navigate("/dashboard/settings");
-    } else if (label === "Progress Analytics") {
-      navigate("/dashboard/analytics");
-    } else if (label !== "Workout Plan") {
-      updateNotice(`${label} will be available in a future update.`);
-    }
   }
 
   function toggleExercise(exerciseId: string) {
@@ -197,7 +171,6 @@ export default function WorkoutPlanPage() {
         collapsed={sidebarCollapsed}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        onSelectNav={handleNavigation}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         user={user}
       />

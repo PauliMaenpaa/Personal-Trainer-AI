@@ -1,4 +1,4 @@
-import { useLocation } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import {
   LuBookOpen,
   LuChartNoAxesCombined,
@@ -20,7 +20,6 @@ interface DashboardSidebarProps {
   mobileOpen: boolean;
   user: AuthUser;
   onCloseMobile: () => void;
-  onSelectNav: (label: string) => void;
   onToggleCollapsed: () => void;
 }
 
@@ -33,26 +32,37 @@ const navigationItems: Array<{ label: string; icon: IconType }> = [
   { label: "Progress Analytics", icon: LuChartNoAxesCombined },
 ];
 
+const navigationRoutes: Record<string, string> = {
+  Dashboard: "/dashboard",
+  "AI Coach Chat": "/dashboard/chat",
+  "Workout Plan": "/dashboard/workout-plan",
+  "Nutrition & Macros": "/dashboard/nutrition",
+  "Exercise Library": "/dashboard/exercise-library",
+  "My Profile": "/dashboard/profile",
+  Settings: "/dashboard/settings",
+  "Progress Analytics": "/dashboard/analytics",
+};
+
 export default function DashboardSidebar({
   collapsed,
   mobileOpen,
   user,
   onCloseMobile,
-  onSelectNav,
   onToggleCollapsed,
 }: DashboardSidebarProps) {
   const { pathname } = useLocation();
-  const activeNavigationItems: Record<string, string> = {
-    "/dashboard": "Dashboard",
-    "/dashboard/chat": "AI Coach Chat",
-    "/dashboard/workout-plan": "Workout Plan",
-    "/dashboard/nutrition": "Nutrition & Macros",
-    "/dashboard/exercise-library": "Exercise Library",
-    "/dashboard/profile": "My Profile",
-    "/dashboard/settings": "Settings",
-    "/dashboard/analytics": "Progress Analytics",
-  };
-  const activeNavigationItem = activeNavigationItems[pathname] ?? "Dashboard";
+  const navigate = useNavigate();
+  const activeNavigationItem =
+    Object.entries(navigationRoutes).find(([, route]) => route === pathname)?.[0] ??
+    "Dashboard";
+
+  function navigateTo(label: string) {
+    const destination = navigationRoutes[label];
+    if (destination && destination !== pathname) {
+      navigate(destination);
+    }
+    onCloseMobile();
+  }
 
   return (
     <>
@@ -100,10 +110,7 @@ export default function DashboardSidebar({
               aria-label={label}
               className={`dashboard-nav-item${label === activeNavigationItem ? " is-active" : ""}`}
               key={label}
-              onClick={() => {
-                onSelectNav(label);
-                onCloseMobile();
-              }}
+              onClick={() => navigateTo(label)}
               title={collapsed ? label : undefined}
               type="button"
             >
@@ -118,10 +125,7 @@ export default function DashboardSidebar({
             aria-label="Settings"
             aria-current={pathname === "/dashboard/settings" ? "page" : undefined}
             className={`dashboard-nav-item settings-link${pathname === "/dashboard/settings" ? " is-active" : ""}`}
-            onClick={() => {
-              onSelectNav("Settings");
-              onCloseMobile();
-            }}
+            onClick={() => navigateTo("Settings")}
             title={collapsed ? "Settings" : undefined}
             type="button"
           >
@@ -135,10 +139,7 @@ export default function DashboardSidebar({
             aria-current={pathname === "/dashboard/profile" ? "page" : undefined}
             aria-label={`${user.name}, ${user.email}`}
             className={`profile-button${pathname === "/dashboard/profile" ? " is-active" : ""}`}
-            onClick={() => {
-              onSelectNav("My Profile");
-              onCloseMobile();
-            }}
+            onClick={() => navigateTo("My Profile")}
             title={collapsed ? `${user.name} · ${user.email}` : undefined}
             type="button"
           >

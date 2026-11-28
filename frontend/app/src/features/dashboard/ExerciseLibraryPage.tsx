@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   LuDumbbell,
   LuMenu,
@@ -7,8 +7,7 @@ import {
   LuSparkles,
 } from "react-icons/lu";
 import DashboardSidebar from "./components/DashboardSidebar";
-import { dashboardMockData } from "../../data/dashboard.mock";
-import { getAuthUser } from "../auth/session";
+import { useAuthUser } from "../auth/RequireAuth";
 
 type ExerciseCategory = "Upper body" | "Lower body" | "Core" | "Mobility";
 
@@ -201,7 +200,7 @@ export default function ExerciseLibraryPage() {
   const [selectedId, setSelectedId] = useState(exercises[0].id);
   const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
   const [savedOnly, setSavedOnly] = useState(false);
-  const user = getAuthUser();
+  const user = useAuthUser();
 
   const visibleExercises = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
@@ -231,28 +230,6 @@ export default function ExerciseLibraryPage() {
     visibleExercises.find((exercise) => exercise.id === selectedId) ??
     visibleExercises[0] ??
     null;
-
-  if (!user) {
-    return <Navigate to="/" replace />;
-  }
-
-  function handleNavigation(label: string) {
-    if (label === "Dashboard") {
-      navigate("/dashboard");
-    } else if (label === "AI Coach Chat") {
-      navigate("/dashboard/chat");
-    } else if (label === "Workout Plan") {
-      navigate("/dashboard/workout-plan");
-    } else if (label === "Nutrition & Macros") {
-      navigate("/dashboard/nutrition");
-    } else if (label === "My Profile") {
-      navigate("/dashboard/profile");
-    } else if (label === "Settings") {
-      navigate("/dashboard/settings");
-    } else if (label === "Progress Analytics") {
-      navigate("/dashboard/analytics");
-    }
-  }
 
   function toggleSaved(exerciseId: string) {
     setSavedIds((current) => {
@@ -287,7 +264,6 @@ export default function ExerciseLibraryPage() {
         collapsed={sidebarCollapsed}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        onSelectNav={handleNavigation}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         user={user}
       />

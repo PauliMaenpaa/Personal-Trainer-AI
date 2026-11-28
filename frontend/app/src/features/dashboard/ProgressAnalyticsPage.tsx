@@ -1,33 +1,12 @@
 import { useState } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
 import { LuChartNoAxesCombined, LuMenu } from "react-icons/lu";
 import DashboardSidebar from "./components/DashboardSidebar";
-import { dashboardMockData } from "../../data/dashboard.mock";
-import { getAuthUser } from "../auth/session";
+import { useAuthUser } from "../auth/RequireAuth";
 
 export default function ProgressAnalyticsPage() {
-  const navigate = useNavigate();
-  const user = getAuthUser();
+  const user = useAuthUser();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  if (!user) {
-    return <Navigate to="/" replace />;
-  }
-
-  function handleNavigation(label: string) {
-    const destinations: Record<string, string> = {
-      Dashboard: "/dashboard",
-      "AI Coach Chat": "/dashboard/chat",
-      "Workout Plan": "/dashboard/workout-plan",
-      "Nutrition & Macros": "/dashboard/nutrition",
-      "Exercise Library": "/dashboard/exercise-library",
-      "My Profile": "/dashboard/profile",
-      Settings: "/dashboard/settings",
-    };
-    const destination = destinations[label];
-    if (destination) navigate(destination);
-  }
 
   return (
     <div className={`dashboard-shell${sidebarCollapsed ? " is-sidebar-collapsed" : ""}`}>
@@ -35,7 +14,6 @@ export default function ProgressAnalyticsPage() {
         collapsed={sidebarCollapsed}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        onSelectNav={handleNavigation}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         user={user}
       />

@@ -25,6 +25,10 @@ def _get_firestore_client():
     return firestore.client()
 
 
+def _documents_to_records(docs) -> list[dict]:
+    return [{"id": doc.id, **doc.to_dict()} for doc in docs]
+
+
 # --- Harjoitukset (Workouts / Logs) ---
 
 def save_workout_log(user_id: int, workout_data: dict) -> dict:
@@ -56,7 +60,7 @@ def get_user_workouts(user_id: int, limit: int = 20) -> list:
         .limit(limit)
     )
     docs = query.stream()
-    return [{"id": doc.id, **doc.to_dict()} for doc in docs]
+    return _documents_to_records(docs)
 
 
 # --- Ravinto (Nutrition) ---
@@ -89,7 +93,7 @@ def get_user_nutrition(user_id: int, limit: int = 20) -> list:
         .limit(limit)
     )
     docs = query.stream()
-    return [{"id": doc.id, **doc.to_dict()} for doc in docs]
+    return _documents_to_records(docs)
 
 
 
@@ -118,4 +122,4 @@ def get_user_workout_plans(user_id: int) -> list:
         .where("user_id", "==", user_id)
     )
     docs = query.stream()
-    return [{"id": doc.id, **doc.to_dict()} for doc in docs]
+    return _documents_to_records(docs)

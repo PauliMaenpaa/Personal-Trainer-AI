@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import {
   LuDroplet,
   LuMenu,
@@ -8,8 +8,7 @@ import {
   LuUtensils,
 } from "react-icons/lu";
 import DashboardSidebar from "./components/DashboardSidebar";
-import { dashboardMockData } from "../../data/dashboard.mock";
-import { getAuthUser } from "../auth/session";
+import { useAuthUser } from "../auth/RequireAuth";
 
 type Meal = {
   id: number;
@@ -99,29 +98,7 @@ export default function NutritionMacrosPage() {
   const [targetsDialogOpen, setTargetsDialogOpen] = useState(false);
   const [mealDraft, setMealDraft] = useState(emptyMeal);
   const [targetDraft, setTargetDraft] = useState(initialTargets);
-  const user = getAuthUser();
-
-  if (!user) {
-    return <Navigate to="/" replace />;
-  }
-
-  function handleNavigation(label: string) {
-    if (label === "Dashboard") {
-      navigate("/dashboard");
-    } else if (label === "AI Coach Chat") {
-      navigate("/dashboard/chat");
-    } else if (label === "Workout Plan") {
-      navigate("/dashboard/workout-plan");
-    } else if (label === "Exercise Library") {
-      navigate("/dashboard/exercise-library");
-    } else if (label === "My Profile") {
-      navigate("/dashboard/profile");
-    } else if (label === "Settings") {
-      navigate("/dashboard/settings");
-    } else if (label === "Progress Analytics") {
-      navigate("/dashboard/analytics");
-    }
-  }
+  const user = useAuthUser();
 
   function openTargetsDialog() {
     setTargetDraft(targets);
@@ -183,7 +160,6 @@ export default function NutritionMacrosPage() {
         collapsed={sidebarCollapsed}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        onSelectNav={handleNavigation}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         user={user}
       />

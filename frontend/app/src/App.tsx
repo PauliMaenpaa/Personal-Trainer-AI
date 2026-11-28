@@ -1,4 +1,5 @@
 import { Navigate, Route, Routes } from "react-router-dom";
+import RequireAuth from "./features/auth/RequireAuth";
 import DashboardPage from "./features/dashboard/DashboardPage";
 import AiCoachChatPage from "./features/dashboard/AiCoachChatPage";
 import WorkoutPlanPage from "./features/dashboard/WorkoutPlanPage";
@@ -13,14 +14,19 @@ export default function App() {
   return (
     <Routes>
       <Route path="/" element={<LoginPage />} />
-      <Route path="/dashboard" element={<DashboardPage />} />
-      <Route path="/dashboard/chat" element={<AiCoachChatPage />} />
-      <Route path="/dashboard/workout-plan" element={<WorkoutPlanPage />} />
-      <Route path="/dashboard/nutrition" element={<NutritionMacrosPage />} />
-      <Route path="/dashboard/exercise-library" element={<ExerciseLibraryPage />} />
-      <Route path="/dashboard/profile" element={<MyProfilePage />} />
-      <Route path="/dashboard/settings" element={<SettingsPage />} />
-      <Route path="/dashboard/analytics" element={<ProgressAnalyticsPage />} />
+      <Route element={<RequireAuth />}>
+        <Route path="/dashboard" element={<DashboardPage />} />
+        <Route path="/dashboard/chat" element={<AiCoachChatPage />} />
+        <Route path="/dashboard/workout-plan" element={<WorkoutPlanPage />} />
+        <Route path="/dashboard/nutrition" element={<NutritionMacrosPage />} />
+        <Route
+          path="/dashboard/exercise-library"
+          element={<ExerciseLibraryPage />}
+        />
+        <Route path="/dashboard/profile" element={<MyProfilePage />} />
+        <Route path="/dashboard/settings" element={<SettingsPage />} />
+        <Route path="/dashboard/analytics" element={<ProgressAnalyticsPage />} />
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

@@ -5,11 +5,11 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from "react";
-import { Navigate, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { LuCamera, LuMenu, LuSparkles } from "react-icons/lu";
 import DashboardSidebar from "./components/DashboardSidebar";
-import { dashboardMockData } from "../../data/dashboard.mock";
-import { clearAuthSession, getAuthUser } from "../auth/session";
+import { clearAuthSession } from "../auth/session";
+import { useAuthUser } from "../auth/RequireAuth";
 
 type ProfileDetails = {
   firstName: string;
@@ -25,14 +25,14 @@ type ProfileDetails = {
 export default function MyProfilePage() {
   const navigate = useNavigate();
   const photoInputRef = useRef<HTMLInputElement>(null);
-  const user = getAuthUser();
-  const nameParts = user?.name.trim().split(/\s+/) ?? [];
+  const user = useAuthUser();
+  const nameParts = user.name.trim().split(/\s+/);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profile, setProfile] = useState<ProfileDetails>({
     firstName: nameParts[0] ?? "",
     lastName: nameParts.slice(1).join(" "),
-    email: user?.email ?? "",
+    email: user.email,
     location: "Helsinki, Finland",
     age: "28 years",
     height: "178 cm",
@@ -46,24 +46,6 @@ export default function MyProfilePage() {
     if (!photoUrl) return;
     return () => URL.revokeObjectURL(photoUrl);
   }, [photoUrl]);
-
-  if (!user) {
-    return <Navigate to="/" replace />;
-  }
-
-  function handleNavigation(label: string) {
-    const destinations: Record<string, string> = {
-      Dashboard: "/dashboard",
-      "AI Coach Chat": "/dashboard/chat",
-      "Workout Plan": "/dashboard/workout-plan",
-      "Nutrition & Macros": "/dashboard/nutrition",
-      "Exercise Library": "/dashboard/exercise-library",
-      Settings: "/dashboard/settings",
-      "Progress Analytics": "/dashboard/analytics",
-    };
-    const destination = destinations[label];
-    if (destination) navigate(destination);
-  }
 
   function handleSignOut() {
     clearAuthSession();
@@ -103,7 +85,6 @@ export default function MyProfilePage() {
         collapsed={sidebarCollapsed}
         mobileOpen={mobileMenuOpen}
         onCloseMobile={() => setMobileMenuOpen(false)}
-        onSelectNav={handleNavigation}
         onToggleCollapsed={() => setSidebarCollapsed((collapsed) => !collapsed)}
         user={user}
       />
