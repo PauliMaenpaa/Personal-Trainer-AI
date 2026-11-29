@@ -15,4 +15,4 @@ frontend/dist/
 *.env
 
 # local agent instructions
-app/copilot-instructions.md
+copilot-instructions.md
