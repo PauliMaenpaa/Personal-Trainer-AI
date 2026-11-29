@@ -1,5 +1,4 @@
-import { requestJson } from "./client";
-import { getAuthToken } from "../features/auth/session";
+import { requestAuthenticatedJson } from "./authenticated";
 
 export interface CoachHistoryMessage {
   role: "user" | "assistant";
@@ -34,16 +33,10 @@ function isRecord(value: unknown): value is Record<string, unknown> {
 }
 
 async function postAiRequest(path: string, body: object): Promise<unknown> {
-  const token = getAuthToken();
-  if (!token) {
-    throw new Error("Your session has expired. Sign in again to use AI features.");
-  }
-
-  return requestJson<unknown>(path, {
+  return requestAuthenticatedJson<unknown>(path, {
     method: "POST",
-    headers: { Authorization: `Bearer ${token}` },
     body: JSON.stringify(body),
-  });
+  }, "Your session has expired. Sign in again to use AI features.");
 }
 
 export async function askAiCoach(input: {

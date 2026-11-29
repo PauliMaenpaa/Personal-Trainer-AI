@@ -6,8 +6,48 @@ from unittest.mock import Mock, patch
 from app.services.ai_service import (
     AIServiceError,
     generate_text,
+    generate_weekly_meal_plan,
     generate_workout_plan,
 )
+
+
+def sample_weekly_meal_plan():
+    meal_types = ["Breakfast", "Lunch", "Dinner", "Snack"]
+    meal_calories = [550, 600, 700, 350]
+    return {
+        "title": "Balanced training week",
+        "goal": "Support training",
+        "daily_calories": 2200,
+        "dietary_preferences": "None specified.",
+        "foods_to_avoid": "None specified.",
+        "days": [
+            {
+                "day": day,
+                "meals": [
+                    {
+                        "meal_type": meal_type,
+                        "name": f"{meal_type} bowl",
+                        "description": "A balanced meal.",
+                        "calories": calories,
+                        "protein_g": 30,
+                        "carbs_g": 55,
+                        "fat_g": 18,
+                    }
+                    for meal_type, calories in zip(meal_types, meal_calories)
+                ],
+            }
+            for day in (
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday",
+            )
+        ],
+        "instructions": "Adjust portions to your needs.",
+    }
 
 
 class AIServiceTests(unittest.TestCase):
@@ -112,6 +152,60 @@ class AIServiceTests(unittest.TestCase):
                     fitness_level="beginner",
                     days_per_week=1,
                 )
+
+    @patch("app.services.ai_service.generate_text")
+    def test_generate_weekly_meal_plan_validates_and_normalizes_output(self, generate):
+        generate.return_value = json.dumps(sample_weekly_meal_plan())
+
+        plan = generate_weekly_meal_plan(
+            goal="Support training",
+            daily_calories=2200,
+            dietary_preferences="vegetarian",
+            foods_to_avoid="peanuts",
+        )
+
+        self.assertEqual(len(plan["days"]), 7)
+        self.assertEqual(plan["days"][0]["day"], "Monday")
+        self.assertEqual(plan["daily_calories"], 2200)
+        self.assertEqual(plan["dietary_preferences"], "vegetarian")
+        self.assertEqual(plan["foods_to_avoid"], "peanuts")
+        self.assertEqual(
+            generate.call_args.kwargs["response_schema"]["type"],
+            "OBJECT",
+        )
+
+    @patch("app.services.ai_service.generate_text")
+    def test_generate_weekly_meal_plan_normalizes_meal_order_and_integer_floats(
+        self, generate
+    ):
+        plan = sample_weekly_meal_plan()
+        plan["days"][0]["meals"].reverse()
+        plan["days"][0]["meals"][0]["meal_type"] = " snack "
+        plan["days"][0]["meals"][0]["calories"] = 350.0
+        generate.return_value = json.dumps(plan)
+
+        result = generate_weekly_meal_plan(
+            goal="Support training",
+            daily_calories=2200,
+        )
+
+        self.assertEqual(
+            [meal["meal_type"] for meal in result["days"][0]["meals"]],
+            ["Breakfast", "Lunch", "Dinner", "Snack"],
+        )
+        self.assertEqual(result["days"][0]["meals"][3]["calories"], 350)
+
+    @patch("app.services.ai_service.generate_text")
+    def test_generate_weekly_meal_plan_rejects_incomplete_week(self, generate):
+        plan = sample_weekly_meal_plan()
+        plan["days"].pop()
+        generate.return_value = json.dumps(plan)
+
+        with self.assertRaises(AIServiceError):
+            generate_weekly_meal_plan(
+                goal="Support training",
+                daily_calories=2200,
+            )
 
 
 if __name__ == "__main__":

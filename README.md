@@ -12,8 +12,8 @@ Backend terminal:
 
 ```powershell
 cd backend
-python -m venv venv
-.\venv\Scripts\Activate.ps1
+if (-not (Test-Path ..\.venv\Scripts\Activate.ps1)) { python -m venv ..\.venv }
+& ..\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
 Copy-Item .env.example .env
 python -m app.main

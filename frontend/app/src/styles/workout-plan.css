@@ -11,6 +11,12 @@
   gap: 16px;
 }
 
+.workout-plan-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .workout-plan-title h1 {
   margin: 0;
   font-size: var(--font-size-page-title);
@@ -83,10 +89,52 @@
   font-size: var(--font-size-xs);
 }
 
+.workout-program-select {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.workout-program-select label {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.workout-program-select select {
+  max-width: 260px;
+  min-height: var(--control-height-compact);
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: var(--color-text-primary);
+}
+
+.workout-delete-program {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: #a33;
+  cursor: pointer;
+}
+
+.workout-delete-program:hover {
+  background: #fff5f5;
+}
+
 .training-week-days {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 7px;
+}
+
+.training-day {
+  text-align: left;
+  cursor: pointer;
 }
 
 .training-day {
@@ -97,7 +145,7 @@
   justify-content: center;
   gap: 4px;
   padding: 7px 9px;
-  border: 1px solid transparent;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-control);
   background: #f6f7f8;
 }
@@ -221,7 +269,7 @@
   display: grid;
   min-height: 25px;
   align-items: center;
-  grid-template-columns: minmax(118px, 1.6fr) minmax(70px, 0.9fr) minmax(55px, 0.65fr) minmax(48px, 0.55fr) 22px;
+  grid-template-columns: minmax(118px, 1.6fr) minmax(70px, 0.9fr) minmax(55px, 0.65fr) minmax(48px, 0.55fr) 52px 22px;
   column-gap: 7px;
   border-bottom: 1px solid #f0f1f2;
   color: #383d43;
@@ -252,6 +300,27 @@
 .plan-exercise-check-cell {
   display: flex;
   justify-content: center;
+}
+
+.plan-exercise-log-cell {
+  display: flex;
+  justify-content: center;
+}
+
+.plan-exercise-log-button {
+  min-height: 26px;
+  padding: 0 7px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #fff;
+  color: #07875d;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.plan-exercise-log-button:hover {
+  background: #f0fbf6;
 }
 
 .workout-plan-card-footer {
@@ -380,6 +449,163 @@
 
 .program-summary-card > button:hover {
   background: #f6f8f7;
+}
+
+.workout-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  padding: 28px;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.workout-empty-state h2,
+.workout-empty-state p {
+  margin: 0;
+}
+
+.workout-empty-state h2 {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+}
+
+.workout-empty-state p {
+  max-width: 520px;
+  font-size: var(--font-size-sm);
+  line-height: 1.5;
+}
+
+.workout-log-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.workout-log-card > header h2 {
+  margin: 0;
+  font-size: var(--font-size-base);
+}
+
+.workout-log-card > header p {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.workout-log-message {
+  margin: 0;
+  color: #07875d;
+  font-size: var(--font-size-sm);
+}
+
+.workout-log-message.is-error {
+  color: #a33;
+}
+
+.workout-log-form {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(80px, 1fr));
+  gap: 9px;
+}
+
+.workout-log-form label {
+  display: grid;
+  gap: 4px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.workout-log-form input {
+  min-width: 0;
+  min-height: var(--control-height-compact);
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: var(--color-text-primary);
+}
+
+.workout-log-form .workout-log-notes {
+  grid-column: span 3;
+}
+
+.workout-log-form-actions {
+  display: flex;
+  align-items: end;
+  justify-content: flex-end;
+  gap: 7px;
+  grid-column: span 2;
+}
+
+.workout-log-form-actions button,
+.workout-log-item-actions button {
+  min-height: var(--control-height-compact);
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-xs);
+  cursor: pointer;
+}
+
+.workout-log-form-actions button[type="submit"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.workout-log-form-actions button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.workout-log-list {
+  display: grid;
+}
+
+.workout-log-list > article {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 12px;
+  padding: 9px 0;
+  border-top: 1px solid #eef0f1;
+}
+
+.workout-log-list > article > div:first-child {
+  display: grid;
+  gap: 3px;
+}
+
+.workout-log-list strong {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+}
+
+.workout-log-list span,
+.workout-log-list small,
+.workout-log-list time {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.workout-log-item-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.workout-log-list > p {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
 }
 
 .readiness-card {
@@ -557,6 +783,11 @@
     gap: 10px;
   }
 
+  .workout-plan-header-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
   .workout-plan-title .mobile-menu-button {
     display: grid;
   }
@@ -587,6 +818,15 @@
 
   .workout-plan-content {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .workout-log-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .workout-log-form .workout-log-notes,
+  .workout-log-form-actions {
+    grid-column: span 2;
   }
 
   .today-workout-card {
@@ -624,6 +864,20 @@
     font-size: var(--font-size-sm);
   }
 
+  .training-week-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .workout-program-select {
+    width: 100%;
+  }
+
+  .workout-program-select select {
+    flex: 1;
+    max-width: none;
+  }
+
   .training-week-heading > span {
     font-size: var(--font-size-xs);
   }
@@ -637,7 +891,7 @@
   }
 
   .plan-exercise-row {
-    min-width: 480px;
+    min-width: 530px;
   }
 
   .workout-plan-card-footer {

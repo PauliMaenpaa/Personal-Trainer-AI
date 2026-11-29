@@ -1,18 +1,18 @@
-import { LuMenu, LuPlus } from "react-icons/lu";
+import { LuDumbbell, LuMenu } from "react-icons/lu";
 import type { AuthUser } from "../../../types/auth";
 
 interface DashboardHeaderProps {
   user: AuthUser;
   date: string;
   onMenuClick: () => void;
-  onStartWorkout: () => void;
+  onViewPrograms: () => void;
 }
 
 export default function DashboardHeader({
   user,
   date,
   onMenuClick,
-  onStartWorkout,
+  onViewPrograms,
 }: DashboardHeaderProps) {
   return (
     <header className="dashboard-page-header">
@@ -28,9 +28,9 @@ export default function DashboardHeader({
         <h1>Welcome back, {user.name.split(" ")[0]}</h1>
         <p>{date} <span aria-hidden="true">·</span> Let’s make progress today.</p>
       </div>
-      <button className="start-workout-button" onClick={onStartWorkout} type="button">
-        <LuPlus size={17} aria-hidden="true" />
-        Start Today’s Workout
+      <button className="start-workout-button" onClick={onViewPrograms} type="button">
+        <LuDumbbell size={17} aria-hidden="true" />
+        View Training Programs
       </button>
     </header>
   );

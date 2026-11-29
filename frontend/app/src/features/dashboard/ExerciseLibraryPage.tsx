@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   LuDumbbell,
@@ -7,232 +7,125 @@ import {
   LuSparkles,
 } from "react-icons/lu";
 import DashboardSidebar from "./components/DashboardSidebar";
+import {
+  createExerciseLibraryEntry,
+  deleteExerciseLibraryEntries,
+  getExerciseLibrary,
+  type ExerciseLibraryEntry,
+} from "../../api/exercises";
 import { useAuthUser } from "../auth/RequireAuth";
 
-type ExerciseCategory = "Upper body" | "Lower body" | "Core" | "Mobility";
-
-type Exercise = {
-  id: string;
-  name: string;
-  muscles: string;
-  equipment: string;
-  level: "Beginner" | "Intermediate";
-  category: ExerciseCategory;
-  setsAndReps: string;
-  target: string;
-  rest: string;
-  instructions: string[];
+const allFocusAreas = "All focus areas";
+const allLevels = "All levels";
+const emptyExerciseDraft = {
+  name: "",
+  sets: "",
+  reps: "",
+  rpe: "7",
+  focusAreas: "",
 };
-
-const exercises: Exercise[] = [
-  {
-    id: "bench-press",
-    name: "Barbell bench press",
-    muscles: "Chest · Triceps · Shoulders",
-    equipment: "Barbell",
-    level: "Intermediate",
-    category: "Upper body",
-    setsAndReps: "4 × 8–10 reps",
-    target: "60 kg",
-    rest: "90 sec rest",
-    instructions: [
-      "Set your feet firmly and keep your upper back against the bench.",
-      "Lower the bar with control toward your mid-chest.",
-      "Press up smoothly, keeping your wrists stacked over your elbows.",
-    ],
-  },
-  {
-    id: "lat-pulldown",
-    name: "Lat pulldown",
-    muscles: "Back · Biceps",
-    equipment: "Cable machine",
-    level: "Beginner",
-    category: "Upper body",
-    setsAndReps: "3 × 10–12 reps",
-    target: "45 kg",
-    rest: "90 sec rest",
-    instructions: [
-      "Sit tall with your thighs secured under the pads.",
-      "Pull the bar toward your upper chest and squeeze your shoulder blades.",
-      "Return slowly until your arms are extended without shrugging.",
-    ],
-  },
-  {
-    id: "dumbbell-press",
-    name: "Seated dumbbell press",
-    muscles: "Shoulders · Triceps",
-    equipment: "Dumbbells",
-    level: "Intermediate",
-    category: "Upper body",
-    setsAndReps: "3 × 10 reps",
-    target: "18 kg / side",
-    rest: "60 sec rest",
-    instructions: [
-      "Sit upright with your feet flat and dumbbells at shoulder height.",
-      "Brace your core and press the weights overhead.",
-      "Lower the dumbbells slowly back to shoulder level.",
-    ],
-  },
-  {
-    id: "cable-row",
-    name: "Cable row",
-    muscles: "Back · Biceps",
-    equipment: "Cable machine",
-    level: "Beginner",
-    category: "Upper body",
-    setsAndReps: "3 × 12 reps",
-    target: "40 kg",
-    rest: "60 sec rest",
-    instructions: [
-      "Sit tall with a soft bend in your knees and a neutral spine.",
-      "Pull the handle toward your waist, leading with your elbows.",
-      "Extend your arms slowly without rounding your back.",
-    ],
-  },
-  {
-    id: "bicep-curl",
-    name: "Dumbbell bicep curl",
-    muscles: "Biceps",
-    equipment: "Dumbbells",
-    level: "Beginner",
-    category: "Upper body",
-    setsAndReps: "3 × 12 reps",
-    target: "12 kg / side",
-    rest: "60 sec rest",
-    instructions: [
-      "Stand tall with your elbows close to your sides.",
-      "Curl the dumbbells without swinging your torso.",
-      "Lower under control until your arms are almost straight.",
-    ],
-  },
-  {
-    id: "barbell-squat",
-    name: "Barbell squat",
-    muscles: "Quads · Glutes · Core",
-    equipment: "Barbell",
-    level: "Intermediate",
-    category: "Lower body",
-    setsAndReps: "4 × 8 reps",
-    target: "50 kg",
-    rest: "90 sec rest",
-    instructions: [
-      "Set the bar securely across your upper back and brace your core.",
-      "Sit your hips down and back while keeping your whole foot grounded.",
-      "Drive through the floor to stand, keeping your knees aligned with your toes.",
-    ],
-  },
-  {
-    id: "romanian-deadlift",
-    name: "Romanian deadlift",
-    muscles: "Hamstrings · Glutes",
-    equipment: "Barbell",
-    level: "Intermediate",
-    category: "Lower body",
-    setsAndReps: "3 × 10 reps",
-    target: "45 kg",
-    rest: "90 sec rest",
-    instructions: [
-      "Stand tall with the bar close to your thighs and a soft bend in your knees.",
-      "Push your hips back as the bar travels down your legs.",
-      "Drive your hips forward to return upright without rounding your back.",
-    ],
-  },
-  {
-    id: "dead-bug",
-    name: "Dead bug",
-    muscles: "Core · Abdominals",
-    equipment: "Bodyweight",
-    level: "Beginner",
-    category: "Core",
-    setsAndReps: "3 × 10 / side",
-    target: "Bodyweight",
-    rest: "45 sec rest",
-    instructions: [
-      "Lie on your back with your arms raised and knees bent over your hips.",
-      "Brace your core and slowly extend opposite arm and leg.",
-      "Keep your lower back gently pressed down as you alternate sides.",
-    ],
-  },
-  {
-    id: "worlds-greatest-stretch",
-    name: "World's greatest stretch",
-    muscles: "Hips · Hamstrings · Thoracic spine",
-    equipment: "Bodyweight",
-    level: "Beginner",
-    category: "Mobility",
-    setsAndReps: "2 × 5 / side",
-    target: "Bodyweight",
-    rest: "30 sec rest",
-    instructions: [
-      "Step into a long lunge and place one hand inside your front foot.",
-      "Rotate your chest and reach the opposite arm toward the ceiling.",
-      "Move slowly through each repetition and switch sides.",
-    ],
-  },
-];
-
-const categories: Array<"All exercises" | ExerciseCategory> = [
-  "All exercises",
-  "Upper body",
-  "Lower body",
-  "Core",
-  "Mobility",
-];
-
-const equipmentOptions = [
-  "All equipment",
-  "Barbell",
-  "Cable machine",
-  "Dumbbells",
-  "Bodyweight",
-];
-
-const levelOptions = ["All levels", "Beginner", "Intermediate"] as const;
 
 export default function ExerciseLibraryPage() {
   const navigate = useNavigate();
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<(typeof categories)[number]>("All exercises");
-  const [equipment, setEquipment] = useState<(typeof equipmentOptions)[number]>("All equipment");
-  const [level, setLevel] = useState<(typeof levelOptions)[number]>("All levels");
-  const [selectedId, setSelectedId] = useState(exercises[0].id);
-  const [savedIds, setSavedIds] = useState<Set<string>>(() => new Set());
-  const [savedOnly, setSavedOnly] = useState(false);
+  const [category, setCategory] = useState(allFocusAreas);
+  const [level, setLevel] = useState(allLevels);
+  const [selectedId, setSelectedId] = useState("");
+  const [exercises, setExercises] = useState<ExerciseLibraryEntry[]>([]);
+  const [selectedIds, setSelectedIds] = useState<Set<string>>(() => new Set());
+  const [isLoading, setIsLoading] = useState(true);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isCustomFormOpen, setIsCustomFormOpen] = useState(false);
+  const [exerciseDraft, setExerciseDraft] = useState(emptyExerciseDraft);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [notice, setNotice] = useState("");
   const user = useAuthUser();
+
+  useEffect(() => {
+    let active = true;
+    getExerciseLibrary()
+      .then((entries) => {
+        if (active) setExercises(entries);
+      })
+      .catch((error: unknown) => {
+        if (active) {
+          setErrorMessage(
+            error instanceof Error
+              ? error.message
+              : "Your exercise library could not be loaded.",
+          );
+        }
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const categories = useMemo(
+    () => [
+      allFocusAreas,
+      ...new Set(exercises.flatMap((exercise) => exercise.focus_areas)),
+    ],
+    [exercises],
+  );
+  const levels = useMemo(
+    () => [
+      allLevels,
+      ...new Set(
+        exercises
+          .map((exercise) => exercise.fitness_level)
+          .filter((fitnessLevel) => fitnessLevel.trim()),
+      ),
+    ],
+    [exercises],
+  );
 
   const visibleExercises = useMemo(() => {
     const normalizedQuery = query.trim().toLowerCase();
     return exercises.filter((exercise) => {
       const matchesQuery =
         !normalizedQuery ||
-        `${exercise.name} ${exercise.muscles} ${exercise.equipment}`
+        `${exercise.name} ${exercise.focus_areas.join(" ")}`
           .toLowerCase()
           .includes(normalizedQuery);
       const matchesCategory =
-        category === "All exercises" || exercise.category === category;
-      const matchesEquipment =
-        equipment === "All equipment" || exercise.equipment === equipment;
-      const matchesLevel = level === "All levels" || exercise.level === level;
-      const matchesSaved = !savedOnly || savedIds.has(exercise.id);
-      return (
-        matchesQuery &&
-        matchesCategory &&
-        matchesEquipment &&
-        matchesLevel &&
-        matchesSaved
-      );
+        category === allFocusAreas || exercise.focus_areas.includes(category);
+      const matchesLevel =
+        level === allLevels ||
+        exercise.fitness_level.toLowerCase() === level.toLowerCase();
+      return matchesQuery && matchesCategory && matchesLevel;
     });
-  }, [category, equipment, level, query, savedIds, savedOnly]);
+  }, [category, exercises, level, query]);
 
   const selectedExercise =
     visibleExercises.find((exercise) => exercise.id === selectedId) ??
     visibleExercises[0] ??
     null;
+  const allVisibleSelected =
+    visibleExercises.length > 0 &&
+    visibleExercises.every((exercise) => selectedIds.has(exercise.id));
 
-  function toggleSaved(exerciseId: string) {
-    setSavedIds((current) => {
+  function toggleVisibleSelection() {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (allVisibleSelected) {
+        visibleExercises.forEach((exercise) => next.delete(exercise.id));
+      } else {
+        visibleExercises.forEach((exercise) => next.add(exercise.id));
+      }
+      return next;
+    });
+  }
+
+  function toggleExerciseSelection(exerciseId: string) {
+    setSelectedIds((current) => {
       const next = new Set(current);
       if (next.has(exerciseId)) {
         next.delete(exerciseId);
@@ -243,6 +136,62 @@ export default function ExerciseLibraryPage() {
     });
   }
 
+  async function saveCustomExercise(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setIsSaving(true);
+    setErrorMessage("");
+    setNotice("");
+    try {
+      const created = await createExerciseLibraryEntry({
+        name: exerciseDraft.name.trim(),
+        sets: Number(exerciseDraft.sets),
+        reps: exerciseDraft.reps.trim(),
+        rpe: Number(exerciseDraft.rpe),
+        focus_areas: exerciseDraft.focusAreas
+          .split(",")
+          .map((focus) => focus.trim())
+          .filter(Boolean),
+      });
+      setExercises((current) => [created, ...current]);
+      setSelectedId(created.id);
+      setSelectedIds((current) => new Set([...current, created.id]));
+      setExerciseDraft(emptyExerciseDraft);
+      setIsCustomFormOpen(false);
+      setNotice("Exercise added to your library.");
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error ? error.message : "The exercise could not be saved.",
+      );
+    } finally {
+      setIsSaving(false);
+    }
+  }
+
+  async function deleteSelectedExercises() {
+    if (selectedIds.size === 0) return;
+    setIsDeleting(true);
+    setErrorMessage("");
+    setNotice("");
+    try {
+      const idsToDelete = [...selectedIds];
+      await deleteExerciseLibraryEntries(idsToDelete);
+      setExercises((current) =>
+        current.filter((exercise) => !selectedIds.has(exercise.id)),
+      );
+      setSelectedIds(new Set());
+      setSelectedId("");
+      setNotice(
+        `${idsToDelete.length} exercise${idsToDelete.length === 1 ? "" : "s"} removed from your library.`,
+      );
+    } catch (error) {
+      setErrorMessage(
+        error instanceof Error ? error.message : "Selected exercises could not be deleted.",
+      );
+    } finally {
+      setIsDeleting(false);
+    }
+  }
+
   function addToWorkout() {
     if (!selectedExercise) return;
     navigate("/dashboard/workout-plan", {
@@ -250,8 +199,8 @@ export default function ExerciseLibraryPage() {
         addedExercise: {
           id: selectedExercise.id,
           name: selectedExercise.name,
-          setsAndReps: selectedExercise.setsAndReps.replace(" reps", ""),
-          target: selectedExercise.target,
+          setsAndReps: `${selectedExercise.sets} × ${selectedExercise.reps}`,
+          target: `RPE ${selectedExercise.rpe}`,
           completed: false,
         },
       },
@@ -281,17 +230,110 @@ export default function ExerciseLibraryPage() {
             </button>
             <div>
               <h1>Exercise Library</h1>
-              <p>Find the right movement for every goal.</p>
+              <p>Exercises from your AI-generated programs and your own entries.</p>
             </div>
           </div>
-          <button
-            className={`saved-exercises-button${savedOnly ? " is-active" : ""}`}
-            onClick={() => setSavedOnly((current) => !current)}
-            type="button"
-          >
-            {savedOnly ? "All exercises" : "My saved exercises"}
-          </button>
+          <div className="exercise-library-actions">
+            <button
+              className="exercise-library-add-button"
+              onClick={() => {
+                setErrorMessage("");
+                setIsCustomFormOpen((open) => !open);
+              }}
+              type="button"
+            >
+              Add your own
+            </button>
+            <button
+              className="exercise-library-delete-button"
+              disabled={selectedIds.size === 0 || isDeleting}
+              onClick={() => void deleteSelectedExercises()}
+              type="button"
+            >
+              {isDeleting
+                ? "Deleting…"
+                : `Delete selected${selectedIds.size ? ` (${selectedIds.size})` : ""}`}
+            </button>
+          </div>
         </header>
+
+        {isCustomFormOpen && (
+          <section aria-labelledby="custom-exercise-title" className="exercise-custom-form-card">
+            <h2 id="custom-exercise-title">Add your own exercise</h2>
+            <form onSubmit={saveCustomExercise}>
+              <label>
+                Name
+                <input
+                  maxLength={120}
+                  onChange={(event) =>
+                    setExerciseDraft({ ...exerciseDraft, name: event.target.value })
+                  }
+                  required
+                  value={exerciseDraft.name}
+                />
+              </label>
+              <label>
+                Sets
+                <input
+                  min={1}
+                  onChange={(event) =>
+                    setExerciseDraft({ ...exerciseDraft, sets: event.target.value })
+                  }
+                  required
+                  type="number"
+                  value={exerciseDraft.sets}
+                />
+              </label>
+              <label>
+                Reps
+                <input
+                  maxLength={40}
+                  onChange={(event) =>
+                    setExerciseDraft({ ...exerciseDraft, reps: event.target.value })
+                  }
+                  placeholder="8-10"
+                  required
+                  value={exerciseDraft.reps}
+                />
+              </label>
+              <label>
+                RPE
+                <input
+                  max={10}
+                  min={1}
+                  onChange={(event) =>
+                    setExerciseDraft({ ...exerciseDraft, rpe: event.target.value })
+                  }
+                  required
+                  type="number"
+                  value={exerciseDraft.rpe}
+                />
+              </label>
+              <label className="exercise-custom-focus">
+                Focus areas (comma-separated, optional)
+                <input
+                  onChange={(event) =>
+                    setExerciseDraft({ ...exerciseDraft, focusAreas: event.target.value })
+                  }
+                  placeholder="Upper body, strength"
+                  value={exerciseDraft.focusAreas}
+                />
+              </label>
+              <div className="exercise-custom-form-actions">
+                <button
+                  className="exercise-library-delete-button"
+                  onClick={() => setIsCustomFormOpen(false)}
+                  type="button"
+                >
+                  Cancel
+                </button>
+                <button className="exercise-library-add-button" disabled={isSaving} type="submit">
+                  {isSaving ? "Saving…" : "Save exercise"}
+                </button>
+              </div>
+            </form>
+          </section>
+        )}
 
         <section aria-label="Search and filter exercises" className="exercise-library-filters">
           <label className="exercise-search">
@@ -299,35 +341,19 @@ export default function ExerciseLibraryPage() {
             <span className="visually-hidden">Search exercises</span>
             <input
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search by exercise, muscle group or equipment..."
+              placeholder="Search by exercise or training focus..."
               value={query}
             />
           </label>
           <label className="exercise-filter-select">
-            <span className="visually-hidden">Equipment</span>
-            <select
-              onChange={(event) =>
-                setEquipment(event.target.value as (typeof equipmentOptions)[number])
-              }
-              value={equipment}
-            >
-              {equipmentOptions.map((option) => <option key={option}>{option}</option>)}
-            </select>
-          </label>
-          <label className="exercise-filter-select">
-            <span className="visually-hidden">Level</span>
-            <select
-              onChange={(event) =>
-                setLevel(event.target.value as (typeof levelOptions)[number])
-              }
-              value={level}
-            >
-              {levelOptions.map((option) => <option key={option}>{option}</option>)}
+            <span className="visually-hidden">Fitness level</span>
+            <select onChange={(event) => setLevel(event.target.value)} value={level}>
+              {levels.map((option) => <option key={option}>{option}</option>)}
             </select>
           </label>
         </section>
 
-        <nav aria-label="Exercise categories" className="exercise-category-tabs">
+        <nav aria-label="Training focus" className="exercise-category-tabs">
           {categories.map((item) => (
             <button
               aria-pressed={category === item}
@@ -341,6 +367,11 @@ export default function ExerciseLibraryPage() {
           ))}
         </nav>
 
+        {errorMessage && (
+          <p className="exercise-no-results" role="alert">{errorMessage}</p>
+        )}
+        {notice && <p className="exercise-library-notice" role="status">{notice}</p>}
+
         <div className="exercise-library-content">
           <section aria-label="Exercise library results" className="exercise-results-card">
             <header className="exercise-results-header">
@@ -350,37 +381,53 @@ export default function ExerciseLibraryPage() {
 
             <div className="exercise-results-table" role="table" aria-label="Available exercises">
               <div className="exercise-library-row exercise-library-table-heading" role="row">
+                <span aria-hidden="true" />
                 <span role="columnheader">Exercise</span>
-                <span role="columnheader">Equipment</span>
+                <span role="columnheader">Focus</span>
                 <span role="columnheader">Level</span>
                 <span aria-hidden="true" />
               </div>
               {visibleExercises.map((exercise) => (
-                <button
-                  aria-pressed={selectedExercise?.id === exercise.id}
-                  className={`exercise-library-row${selectedExercise?.id === exercise.id ? " is-selected" : ""}`}
+                <div
+                  className={`exercise-library-row exercise-library-item-row${selectedExercise?.id === exercise.id ? " is-selected" : ""}`}
                   key={exercise.id}
-                  onClick={() => setSelectedId(exercise.id)}
                   role="row"
-                  type="button"
                 >
-                  <span className="exercise-result-name" role="cell">
-                    <LuDumbbell size={14} aria-hidden="true" />
-                    <span>
-                      <strong>{exercise.name}</strong>
-                      <small>{exercise.muscles}</small>
-                    </span>
+                  <span className="exercise-select-cell" role="cell">
+                    <input
+                      aria-label={`Select ${exercise.name}`}
+                      checked={selectedIds.has(exercise.id)}
+                      onChange={() => toggleExerciseSelection(exercise.id)}
+                      type="checkbox"
+                    />
                   </span>
-                  <span role="cell">{exercise.equipment}</span>
-                  <span role="cell">{exercise.level}</span>
+                  <button
+                    aria-pressed={selectedExercise?.id === exercise.id}
+                    className="exercise-library-row-select"
+                    onClick={() => setSelectedId(exercise.id)}
+                    role="cell"
+                    type="button"
+                  >
+                    <span className="exercise-result-name">
+                      <LuDumbbell size={14} aria-hidden="true" />
+                      <span>
+                        <strong>{exercise.name}</strong>
+                        <small>{exercise.focus_areas.join(" · ") || "General"}</small>
+                      </span>
+                    </span>
+                  </button>
+                  <span role="cell">{exercise.focus_areas[0] || "General"}</span>
+                  <span role="cell">{exercise.fitness_level || "Not specified"}</span>
                   <span className="exercise-result-chevron" aria-hidden="true">›</span>
-                </button>
+                </div>
               ))}
               {visibleExercises.length === 0 && (
-                <p className="exercise-no-results">
-                  {savedOnly && savedIds.size === 0
-                    ? "You haven't saved any exercises yet."
-                    : "No exercises match these filters."}
+                <p className="exercise-no-results" role={isLoading ? "status" : undefined}>
+                  {isLoading
+                    ? "Loading your exercise library…"
+                    : exercises.length === 0
+                      ? "Your library is empty. Generate a program or add your own exercise."
+                      : "No exercises match these filters."}
                 </p>
               )}
             </div>
@@ -389,42 +436,45 @@ export default function ExerciseLibraryPage() {
               <span>
                 Showing {visibleExercises.length} of {exercises.length} exercises
               </span>
-              <span>Curated for your training</span>
+              <button
+                className="exercise-select-visible-button"
+                disabled={visibleExercises.length === 0}
+                onClick={toggleVisibleSelection}
+                type="button"
+              >
+                {allVisibleSelected ? "Clear visible selection" : "Select all"}
+              </button>
             </footer>
           </section>
 
           <aside className="exercise-detail-column">
             {selectedExercise ? (
               <section aria-label={`${selectedExercise.name} details`} className="exercise-detail-card">
-                <span className="exercise-category-badge">{selectedExercise.category}</span>
+                <span className="exercise-category-badge">
+                  {selectedExercise.source === "custom" ? "Custom" : "AI generated"}
+                </span>
                 <h2>{selectedExercise.name}</h2>
-                <p className="exercise-detail-muscles">{selectedExercise.muscles}</p>
+                <p className="exercise-detail-muscles">
+                  {selectedExercise.focus_areas.join(" · ") || "General training"}
+                </p>
 
                 <div className="exercise-workout-details">
-                  <span>In today’s workout</span>
+                  <span>Suggested prescription</span>
                   <strong>
-                    {selectedExercise.setsAndReps} · {selectedExercise.target} · {selectedExercise.rest}
+                    {selectedExercise.sets} × {selectedExercise.reps} · RPE {selectedExercise.rpe}
                   </strong>
                 </div>
 
-                <h3>How to perform</h3>
-                <ol className="exercise-instructions">
-                  {selectedExercise.instructions.map((instruction) => (
-                    <li key={instruction}>{instruction}</li>
-                  ))}
-                </ol>
+                <h3>About this exercise</h3>
+                <p className="exercise-detail-muscles">
+                  {selectedExercise.source === "custom"
+                    ? "Added by you and saved in your personal library."
+                    : "Added from an AI-generated program and saved in your personal library."}
+                </p>
 
                 <div className="exercise-detail-actions">
                   <button className="exercise-add-button" onClick={addToWorkout} type="button">
                     Add to workout
-                  </button>
-                  <button
-                    aria-pressed={savedIds.has(selectedExercise.id)}
-                    className={`exercise-save-button${savedIds.has(selectedExercise.id) ? " is-saved" : ""}`}
-                    onClick={() => toggleSaved(selectedExercise.id)}
-                    type="button"
-                  >
-                    {savedIds.has(selectedExercise.id) ? "Saved" : "Save"}
                   </button>
                 </div>
               </section>
@@ -432,7 +482,7 @@ export default function ExerciseLibraryPage() {
               <section className="exercise-detail-card exercise-empty-detail">
                 <LuSearch size={22} aria-hidden="true" />
                 <h2>No exercise selected</h2>
-                <p>Adjust your filters or search for a movement.</p>
+                <p>Generate and save a workout program to build your library.</p>
               </section>
             )}
 

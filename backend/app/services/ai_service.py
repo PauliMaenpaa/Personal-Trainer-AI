@@ -1,4 +1,5 @@
 import json
+import math
 import os
 import time
 from urllib.parse import quote
@@ -23,6 +24,31 @@ WORKOUT_SYSTEM_INSTRUCTION = (
     "when limitations describe injury or illness. Return only the requested "
     "structured workout-plan data. Include exactly the requested number of "
     "training days and use reasonable sets, reps, and RPE values."
+)
+MEAL_TYPES = ["Breakfast", "Lunch", "Dinner", "Snack"]
+WEEKDAYS = [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Thursday",
+    "Friday",
+    "Saturday",
+    "Sunday",
+]
+MEAL_PLAN_SYSTEM_INSTRUCTION = (
+    "Create a practical seven-day meal plan using familiar, accessible foods. "
+    "Respect all dietary preferences and foods to avoid, especially allergies. "
+    "Do not diagnose, treat, or prescribe for medical conditions, and do not "
+    "recommend extreme restriction, supplements, or unsafe weight-loss methods. "
+    "If the request describes a medical diet, explain that a registered dietitian "
+    "or clinician should personalize it. Return only the requested structured "
+    "meal-plan data. Return exactly seven days in the requested order. Each day "
+    "must contain exactly one Breakfast, one Lunch, one Dinner, and one Snack, "
+    "using those exact meal_type labels. Every meal must include a short name and "
+    "description, plus calories, protein_g, carbs_g, and fat_g as whole numbers "
+    "(not strings or decimals). Calories must be greater than zero; macros may be "
+    "zero. Do not add fields. Keep descriptions under 500 characters. The four "
+    "meals' calories should total within 30 percent of the requested daily target."
 )
 
 WORKOUT_PLAN_RESPONSE_SCHEMA = {
@@ -66,6 +92,85 @@ WORKOUT_PLAN_RESPONSE_SCHEMA = {
         "days_per_week",
         "limitations",
         "schedule",
+        "instructions",
+    ],
+}
+WEEKLY_MEAL_PLAN_RESPONSE_SCHEMA = {
+    "type": "OBJECT",
+    "properties": {
+        "title": {"type": "STRING"},
+        "goal": {"type": "STRING"},
+        "daily_calories": {"type": "INTEGER"},
+        "dietary_preferences": {"type": "STRING"},
+        "foods_to_avoid": {"type": "STRING"},
+        "days": {
+            "type": "ARRAY",
+            "items": {
+                "type": "OBJECT",
+                "properties": {
+                    "day": {"type": "STRING"},
+                    "meals": {
+                        "type": "ARRAY",
+                        "items": {
+                            "type": "OBJECT",
+                            "properties": {
+                                "meal_type": {
+                                    "type": "STRING",
+                                    "enum": MEAL_TYPES,
+                                    "description": (
+                                        "Use exactly one of Breakfast, Lunch, "
+                                        "Dinner, or Snack; use each once per day."
+                                    ),
+                                },
+                                "name": {
+                                    "type": "STRING",
+                                    "description": "Short meal name, at most 120 characters.",
+                                },
+                                "description": {
+                                    "type": "STRING",
+                                    "description": "Brief serving description, at most 500 characters.",
+                                },
+                                "calories": {
+                                    "type": "INTEGER",
+                                    "description": "Positive whole-number kcal for this meal.",
+                                },
+                                "protein_g": {
+                                    "type": "INTEGER",
+                                    "description": "Non-negative whole-number grams.",
+                                },
+                                "carbs_g": {
+                                    "type": "INTEGER",
+                                    "description": "Non-negative whole-number grams.",
+                                },
+                                "fat_g": {
+                                    "type": "INTEGER",
+                                    "description": "Non-negative whole-number grams.",
+                                },
+                            },
+                            "required": [
+                                "meal_type",
+                                "name",
+                                "description",
+                                "calories",
+                                "protein_g",
+                                "carbs_g",
+                                "fat_g",
+                            ],
+                        },
+                    },
+                },
+                "required": ["day", "meals"],
+            },
+        },
+        "instructions": {"type": "STRING"},
+    },
+    "required": [
+        "title",
+        "goal",
+        "daily_calories",
+        "dietary_preferences",
+        "foods_to_avoid",
+        "days",
         "instructions",
     ],
 }
@@ -266,4 +371,142 @@ def generate_workout_plan(
     plan["fitness_level"] = fitness_level
     plan["days_per_week"] = days_per_week
     plan["limitations"] = plan_request["limitations"]
+    return plan
+
+
+def generate_weekly_meal_plan(
+    goal: str,
+    daily_calories: int,
+    dietary_preferences: str = "",
+    foods_to_avoid: str = "",
+) -> dict:
+    plan_request = {
+        "goal": goal,
+        "daily_calories": daily_calories,
+        "dietary_preferences": dietary_preferences or "None specified.",
+        "foods_to_avoid": foods_to_avoid or "None specified.",
+        "meal_types_per_day": MEAL_TYPES,
+        "days": WEEKDAYS,
+    }
+    response = generate_text(
+        json.dumps(plan_request, ensure_ascii=False),
+        system_instruction=MEAL_PLAN_SYSTEM_INSTRUCTION,
+        response_schema=WEEKLY_MEAL_PLAN_RESPONSE_SCHEMA,
+        temperature=0.4,
+        max_output_tokens=8192,
+    )
+
+    try:
+        plan = json.loads(response)
+    except json.JSONDecodeError as error:
+        raise AIServiceError("Gemini returned an invalid meal plan.") from error
+
+    if (
+        not isinstance(plan, dict)
+        or not isinstance(plan.get("title"), str)
+        or not plan["title"].strip()
+        or not isinstance(plan.get("instructions"), str)
+        or not plan["instructions"].strip()
+    ):
+        raise AIServiceError("Gemini returned an invalid meal plan.")
+
+    days = plan.get("days")
+    if not isinstance(days, list) or len(days) != len(WEEKDAYS):
+        raise AIServiceError("Gemini returned a plan that does not cover seven days.")
+
+    for day_index, day in enumerate(days):
+        if not isinstance(day, dict):
+            raise AIServiceError("Gemini returned an invalid meal-plan day.")
+        meals = day.get("meals")
+        if not isinstance(meals, list) or len(meals) != len(MEAL_TYPES):
+            raise AIServiceError("Gemini returned an incomplete daily meal plan.")
+        meals_by_type = {}
+        for meal in meals:
+            if not isinstance(meal, dict):
+                raise AIServiceError(
+                    f"Gemini returned an invalid meal for {WEEKDAYS[day_index]}."
+                )
+            returned_type = meal.get("meal_type")
+            meal_type = next(
+                (
+                    expected
+                    for expected in MEAL_TYPES
+                    if isinstance(returned_type, str)
+                    and returned_type.strip().casefold() == expected.casefold()
+                ),
+                None,
+            )
+            if meal_type is None or meal_type in meals_by_type:
+                raise AIServiceError(
+                    f"Gemini must return one of each meal type for {WEEKDAYS[day_index]}."
+                )
+            meals_by_type[meal_type] = meal
+
+        if set(meals_by_type) != set(MEAL_TYPES):
+            raise AIServiceError(
+                f"Gemini must return one of each meal type for {WEEKDAYS[day_index]}."
+            )
+
+        normalized_meals = []
+        daily_total = 0
+        for meal_type in MEAL_TYPES:
+            meal = meals_by_type[meal_type]
+            name = meal.get("name")
+            description = meal.get("description")
+            if (
+                not isinstance(name, str)
+                or not name.strip()
+                or len(name.strip()) > 120
+                or not isinstance(description, str)
+                or not description.strip()
+                or len(description.strip()) > 500
+            ):
+                raise AIServiceError(
+                    f"Gemini returned an invalid {meal_type.lower()} for "
+                    f"{WEEKDAYS[day_index]}."
+                )
+
+            for field in ("calories", "protein_g", "carbs_g", "fat_g"):
+                value = meal.get(field)
+                if isinstance(value, bool) or not isinstance(value, (int, float)):
+                    raise AIServiceError(
+                        f"Gemini returned an invalid {meal_type.lower()} for "
+                        f"{WEEKDAYS[day_index]}: {field} must be a whole number."
+                    )
+                if isinstance(value, float) and (
+                    not math.isfinite(value) or not value.is_integer()
+                ):
+                    raise AIServiceError(
+                        f"Gemini returned an invalid {meal_type.lower()} for "
+                        f"{WEEKDAYS[day_index]}: {field} must be a whole number."
+                    )
+                meal[field] = int(value)
+                if meal[field] < 0:
+                    raise AIServiceError(
+                        f"Gemini returned an invalid {meal_type.lower()} for "
+                        f"{WEEKDAYS[day_index]}: {field} cannot be negative."
+                    )
+            if meal["calories"] == 0:
+                raise AIServiceError(
+                    f"Gemini returned an invalid {meal_type.lower()} for "
+                    f"{WEEKDAYS[day_index]}: calories must be greater than zero."
+                )
+
+            meal["meal_type"] = meal_type
+            meal["name"] = name.strip()
+            meal["description"] = description.strip()
+            normalized_meals.append(meal)
+            daily_total += meal["calories"]
+
+        if not 0.7 * daily_calories <= daily_total <= 1.3 * daily_calories:
+            raise AIServiceError(
+                "Gemini returned a daily calorie total outside the target range."
+            )
+        day["day"] = WEEKDAYS[day_index]
+        day["meals"] = normalized_meals
+
+    plan["goal"] = goal
+    plan["daily_calories"] = daily_calories
+    plan["dietary_preferences"] = plan_request["dietary_preferences"]
+    plan["foods_to_avoid"] = plan_request["foods_to_avoid"]
     return plan

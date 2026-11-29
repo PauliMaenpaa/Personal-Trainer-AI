@@ -14,7 +14,12 @@ def create_app(test_config=None):
         app.config.update(test_config)
 
     Path(app.config["DATABASE_PATH"]).parent.mkdir(parents=True, exist_ok=True)
-    CORS(app, resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}}, allow_headers=["Content-Type", "Authorization"], methods=["GET", "POST", "OPTIONS"])
+    CORS(
+        app,
+        resources={r"/api/*": {"origins": app.config["CORS_ORIGINS"]}},
+        allow_headers=["Content-Type", "Authorization"],
+        methods=["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    )
     db.init_app(app)
 
     from app import models
@@ -25,14 +30,18 @@ def create_app(test_config=None):
     from app.api.v1.analytics import analytics_bp
     from app.api.v1.ai import ai_bp
     from app.api.v1.auth import auth_bp
+    from app.api.v1.exercises import exercises_bp
     from app.api.v1.health import health_bp
+    from app.api.v1.meal_plans import meal_plans_bp
     from app.api.v1.tracking import tracking_bp
     from app.api.v1.users import users_bp
     from app.api.v1.workouts import workouts_bp
 
     app.register_blueprint(health_bp, url_prefix="/api")
+    app.register_blueprint(meal_plans_bp, url_prefix="/api/meal-plans")
     app.register_blueprint(ai_bp, url_prefix="/api/ai")
     app.register_blueprint(auth_bp, url_prefix="/api/auth")
+    app.register_blueprint(exercises_bp, url_prefix="/api/exercises")
     app.register_blueprint(analytics_bp, url_prefix="/api/analytics")
     app.register_blueprint(users_bp, url_prefix="/api/users")
     app.register_blueprint(tracking_bp, url_prefix="/api/tracking")

@@ -288,23 +288,6 @@
   padding: 32px 24px 0;
 }
 
-.dashboard-demo-banner {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
-  padding: 10px 14px;
-  border: 1px solid #eadfb8;
-  border-radius: var(--radius-control);
-  background: #fffaf0;
-  color: #765b17;
-  font-size: var(--font-size-base);
-}
-
-.dashboard-demo-banner strong {
-  flex: 0 0 auto;
-  font-weight: 700;
-}
-
 .dashboard-page-header {
   display: flex;
   min-height: 68px;
@@ -524,6 +507,192 @@
   background: var(--color-surface);
 }
 
+.dashboard-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.dashboard-summary-card {
+  padding: 17px 18px;
+}
+
+.dashboard-summary-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  color: #07875d;
+}
+
+.dashboard-summary-heading h2 {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.dashboard-summary-card > p {
+  margin: 13px 0 3px;
+  color: var(--color-text-primary);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.dashboard-summary-card > span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.dashboard-data-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.dashboard-data-card {
+  padding: 20px;
+}
+
+.dashboard-data-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.dashboard-data-heading h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+  font-weight: 650;
+}
+
+.dashboard-data-heading p {
+  margin: 5px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.dashboard-text-button,
+.dashboard-empty-state button,
+.dashboard-data-state button {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: var(--color-surface);
+  color: #07875d;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dashboard-text-button:hover,
+.dashboard-empty-state button:hover,
+.dashboard-data-state button:hover {
+  background: #f0fbf6;
+}
+
+.dashboard-entry-list,
+.dashboard-plan-list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dashboard-entry-item,
+.dashboard-plan-list li {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.dashboard-entry-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: #eef9f4;
+  color: #07875d;
+}
+
+.dashboard-entry-item > div,
+.dashboard-plan-list li > div {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dashboard-entry-item strong,
+.dashboard-plan-list strong {
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-entry-item span:not(.dashboard-entry-icon),
+.dashboard-plan-list li > div > span {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.dashboard-entry-item time {
+  flex: 0 0 auto;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.dashboard-plan-kind {
+  width: 78px;
+  flex: 0 0 auto;
+  color: #07875d;
+  font-size: var(--font-size-xs);
+  font-weight: 650;
+}
+
+.dashboard-empty-state {
+  display: flex;
+  min-height: 110px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+.dashboard-empty-state p,
+.dashboard-data-state p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.dashboard-data-state {
+  display: flex;
+  min-height: 110px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+}
+
 .workout-card {
   display: flex;
   width: 100%;
@@ -692,7 +861,7 @@
 }
 
 .ai-trainer-card {
-  min-height: 356px;
+  min-height: 0;
   padding: 20px;
 }
 
@@ -1084,27 +1253,14 @@
     padding: 4px 0;
   }
 
-  .kpi-grid {
+  .dashboard-summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .dashboard-content-grid,
-  .dashboard-bottom-grid {
+  .dashboard-data-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .dashboard-content-grid {
-    min-height: 0;
-  }
-
-  .ai-trainer-card,
-  .workout-card {
-    min-height: 340px;
-  }
-
-  .schedule-card {
-    min-height: 236px;
-  }
 }
 
 @media (max-width: 760px) {
@@ -1239,89 +1395,27 @@
 }
 
 @media (max-width: 520px) {
-  .kpi-grid {
+  .dashboard-summary-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 12px;
   }
 
-  .kpi-card {
-    min-height: 126px;
-  }
-
-  .dashboard-content-grid,
-  .dashboard-bottom-grid {
-    gap: 14px;
-  }
-
-  .workout-card,
-  .ai-trainer-card,
-  .activity-card,
-  .schedule-card {
+  .dashboard-data-card,
+  .ai-trainer-card {
     padding: 16px 14px;
   }
 
-  .workout-card {
-    min-height: 360px;
-  }
-
-  .exercise-row {
-    grid-template-columns: minmax(0, 1fr) 66px 76px 22px;
-    column-gap: 4px;
-    font-size: var(--font-size-xs);
-  }
-
-  .exercise-table-heading {
-    font-size: var(--font-size-xs);
-  }
-
-  .workout-card-header h2 {
-    font-size: var(--font-size-base);
-  }
-
-  .personalized-badge {
-    gap: 4px;
-    padding: 0 6px;
-    font-size: var(--font-size-xs);
-  }
-
-  .workout-card-footer {
+  .dashboard-entry-item {
     align-items: flex-start;
   }
 
-  .workout-card-footer p {
-    white-space: normal;
+  .dashboard-entry-item time {
+    max-width: 90px;
+    text-align: right;
   }
 
-  .modify-workout-button {
-    padding: 0 7px;
-    font-size: var(--font-size-xs);
-  }
-
-  .activity-header {
-    align-items: flex-start;
-  }
-
-  .activity-header h2,
-  .schedule-heading h2 {
-    font-size: var(--font-size-base);
-  }
-
-  .activity-header p {
-    font-size: var(--font-size-xs);
-  }
-
-  .date-range-label {
-    padding: 0 7px;
-    font-size: var(--font-size-xs);
-  }
-
-  .activity-chart {
-    grid-template-columns: 18px minmax(0, 1fr);
-    gap: 6px;
-  }
-
-  .activity-days {
-    gap: 3px;
+  .dashboard-plan-kind {
+    width: 68px;
   }
 
   .schedule-list li {

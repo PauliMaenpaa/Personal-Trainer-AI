@@ -28,6 +28,15 @@
   display: none;
 }
 
+.nutrition-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.nutrition-generate-plan-button,
 .nutrition-log-meal-button {
   display: inline-flex;
   min-height: var(--control-height);
@@ -44,8 +53,184 @@
   cursor: pointer;
 }
 
+.nutrition-generate-plan-button {
+  border: 1px solid #cfeade;
+  background: #eaf8f1;
+  color: #07875d;
+}
+
+.nutrition-generate-plan-button:hover {
+  background: #ddf3e8;
+}
+
 .nutrition-log-meal-button:hover {
   background: var(--color-accent-hover);
+}
+
+.weekly-meal-plan-card {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.weekly-meal-plan-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.weekly-meal-plan-header h2 {
+  margin: 0;
+  font-size: var(--font-size-base);
+  font-weight: 680;
+}
+
+.weekly-meal-plan-header p {
+  margin: 4px 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+}
+
+.weekly-meal-plan-header-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.weekly-meal-plan-header select {
+  max-width: 260px;
+  min-height: var(--control-height-compact);
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-control);
+  background: #fff;
+  color: var(--color-text-primary);
+}
+
+.weekly-meal-plan-delete {
+  display: inline-flex;
+  min-height: var(--control-height-compact);
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 10px;
+  border: 1px solid #efcaca;
+  border-radius: var(--radius-control);
+  background: #fff5f5;
+  color: #a33131;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.weekly-meal-plan-delete:hover:not(:disabled) {
+  background: #fde9e9;
+}
+
+.weekly-meal-plan-delete:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.weekly-meal-plan-days {
+  display: grid;
+  grid-auto-rows: 450px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-height: 450px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  gap: 10px;
+}
+
+.weekly-meal-plan-day {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid #edf0ef;
+  border-radius: var(--radius-control);
+  background: #fcfdfc;
+}
+
+.weekly-meal-plan-day h3 {
+  margin: 0 0 5px;
+  color: #07875d;
+  font-size: var(--font-size-sm);
+}
+
+.weekly-planned-meal {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 7px 0;
+  border-top: 1px solid #eff1f0;
+}
+
+.weekly-planned-meal > div {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+}
+
+.weekly-planned-meal > div > span {
+  color: #777d84;
+  font-size: var(--font-size-xs);
+}
+
+.weekly-planned-meal strong {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-primary);
+  font-size: var(--font-size-sm);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.weekly-planned-meal p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.weekly-planned-meal small {
+  flex: 0 0 auto;
+  color: #666d73;
+  font-size: var(--font-size-xs);
+  text-align: right;
+}
+
+.weekly-planned-meal-log-button {
+  min-height: 28px;
+  flex: 0 0 auto;
+  align-self: flex-start;
+  padding: 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  background: #fff;
+  color: #07875d;
+  font-size: var(--font-size-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.weekly-planned-meal-log-button:hover {
+  background: #f0fbf6;
+}
+
+.weekly-meal-plan-note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
 }
 
 .nutrient-card-grid {
@@ -185,7 +370,7 @@
   display: grid;
   min-height: 52px;
   align-items: center;
-  grid-template-columns: 18px minmax(110px, 1fr) 64px minmax(90px, 0.7fr);
+  grid-template-columns: 18px minmax(110px, 1fr) 64px minmax(90px, 0.7fr) 48px;
   gap: 8px;
   border-bottom: 1px solid #eef0f1;
 }
@@ -246,6 +431,30 @@
   color: #858991;
   font-size: var(--font-size-xs);
   white-space: nowrap;
+}
+
+.meal-row-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.meal-row-actions button {
+  display: grid;
+  width: 23px;
+  height: 27px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: #697078;
+  cursor: pointer;
+}
+
+.meal-row-actions button:hover {
+  background: #f0f3f2;
+  color: #07875d;
 }
 
 .nutrition-side-column {
@@ -449,6 +658,12 @@
   box-shadow: 0 18px 55px rgb(20 30 25 / 18%);
 }
 
+.meal-plan-dialog {
+  width: min(100%, 520px);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
 .nutrition-dialog h2 {
   margin: 0;
   font-size: var(--font-size-lg);
@@ -460,6 +675,11 @@
   font-size: var(--font-size-base);
 }
 
+.nutrition-dialog .nutrition-dialog-hint {
+  font-size: var(--font-size-sm);
+  line-height: 1.4;
+}
+
 .nutrition-dialog label {
   color: #484d53;
   font-size: var(--font-size-sm);
@@ -467,6 +687,7 @@
 }
 
 .nutrition-dialog > input,
+.nutrition-dialog textarea,
 .nutrition-dialog-macros input {
   width: 100%;
   min-width: 0;
@@ -477,6 +698,18 @@
   background: #fff;
   color: var(--color-text-primary);
   font-size: var(--font-size-base);
+}
+
+.nutrition-dialog textarea {
+  min-height: 64px;
+  padding: 8px 9px;
+  resize: vertical;
+}
+
+.meal-plan-disclaimer {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-xs);
 }
 
 .nutrition-dialog-macros {
@@ -555,6 +788,10 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .weekly-meal-plan-days {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .food-diary-card {
     min-height: 250px;
   }
@@ -571,14 +808,48 @@
 
 @media (max-width: 520px) {
   .nutrition-page-header {
+    flex-wrap: wrap;
     gap: 8px;
   }
 
+  .nutrition-header-actions {
+    width: 100%;
+    gap: 5px;
+  }
+
+  .nutrition-generate-plan-button,
   .nutrition-log-meal-button {
     min-height: var(--control-height-compact);
     gap: 4px;
     padding: 0 8px;
     font-size: var(--font-size-xs);
+  }
+
+  .weekly-meal-plan-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .weekly-meal-plan-header-actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .weekly-meal-plan-header select {
+    max-width: 100%;
+  }
+
+  .weekly-planned-meal {
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .weekly-planned-meal-log-button {
+    align-self: flex-start;
+  }
+
+  .weekly-planned-meal small {
+    text-align: left;
   }
 
   .nutrition-side-column {
@@ -595,7 +866,7 @@
   }
 
   .meal-row {
-    grid-template-columns: 16px minmax(85px, 1fr) 48px minmax(75px, 0.7fr);
+    grid-template-columns: 16px minmax(85px, 1fr) 48px minmax(75px, 0.7fr) 44px;
     gap: 5px;
   }
 

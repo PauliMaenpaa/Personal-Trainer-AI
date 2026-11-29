@@ -1,18 +1,11 @@
 import { useState, type FormEvent } from "react";
 import {
-  LuDroplet,
   LuSend,
   LuSparkles,
-  LuTrendingUp,
 } from "react-icons/lu";
 import { askAiCoach } from "../../../api/ai";
-import type { CoachInsight } from "../../../types/dashboard";
 
-export default function AiTrainerCard({
-  insights,
-}: {
-  insights: CoachInsight[];
-}) {
+export default function AiTrainerCard() {
   const [prompt, setPrompt] = useState("");
   const [reply, setReply] = useState("");
   const [error, setError] = useState("");
@@ -46,24 +39,9 @@ export default function AiTrainerCard({
         <LuSparkles size={20} aria-hidden="true" />
         <h2>AI Trainer Insights</h2>
       </div>
-      <p className="ai-trainer-subtitle">A smarter plan, shaped by your progress.</p>
-
-      <div className="insight-list">
-        {insights.map((insight) => {
-          const Icon = insight.icon === "progress" ? LuTrendingUp : LuDroplet;
-          return (
-            <article className="insight-item" key={insight.id}>
-              <span className="insight-icon" aria-hidden="true">
-                <Icon size={16} />
-              </span>
-              <div>
-                <h3>{insight.title}</h3>
-                <p>{insight.description}</p>
-              </div>
-            </article>
-          );
-        })}
-      </div>
+      <p className="ai-trainer-subtitle">
+        Ask a training or nutrition question. Your saved activity is not automatically included.
+      </p>
 
       {(reply || isLoading) && (
         <p className="coach-reply" aria-live="polite">
