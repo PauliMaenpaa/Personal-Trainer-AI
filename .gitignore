@@ -13,3 +13,6 @@ frontend/dist/
 # Ympäristömuuttujat / Salaisuudet (API keys)
 .env
 *.env
+
+# local agent instructions
+app/copilot-instructions.md
