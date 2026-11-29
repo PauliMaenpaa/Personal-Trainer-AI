@@ -29,23 +29,6 @@
   display: none;
 }
 
-.coach-new-conversation {
-  display: inline-flex;
-  min-height: var(--control-height);
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 14px;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-accent);
-  color: #fff;
-  font-size: var(--font-size-base);
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.coach-new-conversation:hover,
 .coach-chat-input button:not(:disabled):hover {
   background: var(--color-accent-hover);
 }
@@ -404,17 +387,6 @@
 
   .coach-chat-title p {
     font-size: var(--font-size-sm);
-  }
-
-  .coach-new-conversation {
-    min-height: var(--control-height-compact);
-    padding: 0 9px;
-    font-size: 0;
-  }
-
-  .coach-new-conversation svg {
-    width: 18px;
-    height: 18px;
   }
 
   .coach-chat-layout {

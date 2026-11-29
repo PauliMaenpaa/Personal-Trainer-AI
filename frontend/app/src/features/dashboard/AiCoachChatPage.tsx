@@ -2,7 +2,6 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
   LuMenu,
-  LuPlus,
   LuSend,
   LuSparkles,
 } from "react-icons/lu";
@@ -86,14 +85,6 @@ export default function AiCoachChatPage() {
     void sendMessage(prompt);
   }
 
-  function startNewConversation() {
-    if (isLoading) return;
-    setMessages([]);
-    setPrompt("");
-    setAiError("");
-    inputRef.current?.focus();
-  }
-
   const firstName = user.name.split(" ")[0];
 
   return (
@@ -122,15 +113,6 @@ export default function AiCoachChatPage() {
               <p>Your personal trainer, one conversation away.</p>
             </div>
           </div>
-          <button
-            className="coach-new-conversation"
-            disabled={isLoading}
-            onClick={startNewConversation}
-            type="button"
-          >
-            <LuPlus size={16} aria-hidden="true" />
-            New conversation
-          </button>
         </header>
 
         <div className="coach-chat-layout">
