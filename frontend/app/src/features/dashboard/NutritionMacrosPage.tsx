@@ -338,22 +338,21 @@ export default function NutritionMacrosPage() {
               <p>Fuel your training. Build better habits.</p>
             </div>
           </div>
-          <div className="nutrition-header-actions">
+          <div className="page-header-actions">
             <button
-              className="nutrition-generate-plan-button"
+              className="page-header-secondary-button"
+              onClick={openNewMealDialog}
+              type="button"
+            >
+              Log a meal
+            </button>
+            <button
+              className="generate-plan-button"
               onClick={openMealPlanDialog}
               type="button"
             >
               <LuSparkles size={15} aria-hidden="true" />
               Generate weekly plan
-            </button>
-            <button
-              className="nutrition-log-meal-button"
-              onClick={openNewMealDialog}
-              type="button"
-            >
-              <LuPlus size={15} aria-hidden="true" />
-              Log a meal
             </button>
           </div>
         </header>

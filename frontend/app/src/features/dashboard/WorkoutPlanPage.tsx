@@ -182,15 +182,6 @@ export default function WorkoutPlanPage() {
     setErrorMessage("");
   }
 
-  function openPreferences() {
-    setCreatingPlan(false);
-    setDraftFocus(selectedPlan?.plan.goal ?? focus);
-    setDraftSessionsPerWeek(
-      selectedPlan?.plan.days_per_week ?? sessionsPerWeek,
-    );
-    setPreferencesOpen(true);
-  }
-
   function openCreateProgram() {
     setCreatingPlan(true);
     setDraftFocus(focus);
@@ -303,20 +294,12 @@ export default function WorkoutPlanPage() {
               <p>Your saved programs and training history.</p>
             </div>
           </div>
-          {selectedPlan ? (
-            <div className="workout-plan-header-actions">
-              <button className="workout-modify-button" onClick={openPreferences} type="button">
-                Edit preferences
-              </button>
-              <button className="workout-preferences-button" onClick={openCreateProgram} type="button">
-                <LuPlus size={14} /> Generate program
-              </button>
-            </div>
-          ) : (
-            <button className="workout-preferences-button" onClick={openCreateProgram} type="button">
-              <LuPlus size={14} /> Create a program
+          <div className="workout-plan-header-actions page-header-actions">
+            <button className="workout-preferences-button generate-plan-button" onClick={openCreateProgram} type="button">
+              <LuSparkles size={15} aria-hidden="true" />
+              {selectedPlan ? "Generate weekly program" : "Create a program"}
             </button>
-          )}
+          </div>
         </header>
 
         {errorMessage && (

@@ -9,7 +9,6 @@ from app.core import config
 from app.db.session import db
 from app.models.user import User
 from app.services.firestore_service import (
-    FirestoreConfigurationError,
     FirestoreExerciseAlreadyExists,
     FirestoreRecordNotFound,
     FirestoreUnavailableError,
@@ -521,7 +520,7 @@ class ApiTests(unittest.TestCase):
 
     def test_tracking_rejects_invalid_values_without_calling_firestore(self):
         headers = self.create_auth_headers()
-        with patch("app.api.v1.tracking.save_workout_log") as save:
+        with patch("app.api.v1.tracking.save_workout_log"):
             response = self.client.post(
                 "/api/tracking/workouts",
                 headers=headers,

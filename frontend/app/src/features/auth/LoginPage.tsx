@@ -382,7 +382,7 @@ export default function LoginPage() {
                 <button
                   className="google-button"
                   onClick={() =>
-                    setMessage("Google sign-in is not connected in this demo.")
+                    setMessage("Google sign-in isn't available yet.")
                   }
                   type="button"
                 >

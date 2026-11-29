@@ -33,9 +33,9 @@ export default function SettingsPage() {
     firstName: nameParts[0] ?? "",
     lastName: nameParts.slice(1).join(" "),
     email: user.email,
-    age: "28 years",
-    height: "178 cm",
-    weight: "78 kg",
+    age: "",
+    height: "",
+    weight: "",
   });
   const [passwordFields, setPasswordFields] = useState(emptyPasswordFields);
   const [informationMessage, setInformationMessage] = useState("");
@@ -52,7 +52,7 @@ export default function SettingsPage() {
   function saveInformation(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setInformationMessage(
-      "Basic information is editable in this demo but isn't saved to the server yet.",
+      "Basic information isn't saved to the server yet; no changes were sent.",
     );
   }
 

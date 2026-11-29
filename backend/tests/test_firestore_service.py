@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 import firebase_admin
 from google.api_core.exceptions import AlreadyExists
 
-from app.services import firestore_service
+from app.services import firestore_core
 from app.services.firestore_service import (
     FirestoreConfigurationError,
     FirestoreExerciseAlreadyExists,
@@ -25,7 +25,7 @@ from app.services.firestore_service import (
 
 class FirestoreServiceTests(unittest.TestCase):
     def tearDown(self):
-        firestore_service._get_firestore_client.cache_clear()
+        firestore_core._get_firestore_client.cache_clear()
 
     def test_missing_service_account_path_has_actionable_error(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -41,7 +41,7 @@ class FirestoreServiceTests(unittest.TestCase):
                     FirestoreConfigurationError,
                     "FIREBASE_CREDENTIALS_PATH",
                 ):
-                    firestore_service._get_firestore_client()
+                    firestore_core._get_firestore_client()
 
     def test_invalid_service_account_json_has_clear_error(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -58,7 +58,7 @@ class FirestoreServiceTests(unittest.TestCase):
                     FirestoreConfigurationError,
                     "is invalid or unreadable",
                 ):
-                    firestore_service._get_firestore_client()
+                    firestore_core._get_firestore_client()
 
     def test_missing_both_credential_options_has_actionable_error(self):
         with patch.dict(
@@ -69,7 +69,7 @@ class FirestoreServiceTests(unittest.TestCase):
                 FirestoreConfigurationError,
                 "FIREBASE_CREDENTIALS_JSON or FIREBASE_CREDENTIALS_PATH",
             ):
-                firestore_service._load_firebase_credential()
+                firestore_core._load_firebase_credential()
 
     def test_invalid_inline_json_has_clear_error(self):
         with patch.dict(
@@ -83,7 +83,7 @@ class FirestoreServiceTests(unittest.TestCase):
                 FirestoreConfigurationError,
                 "FIREBASE_CREDENTIALS_JSON must contain valid JSON",
             ):
-                firestore_service._load_firebase_credential()
+                firestore_core._load_firebase_credential()
 
     def test_inline_json_is_preferred_and_escaped_newlines_are_normalized(self):
         credential_info = {
@@ -107,7 +107,7 @@ class FirestoreServiceTests(unittest.TestCase):
                 "firebase_admin.credentials.Certificate",
                 return_value=expected_credential,
             ) as certificate:
-                result = firestore_service._load_firebase_credential()
+                result = firestore_core._load_firebase_credential()
 
         self.assertIs(result, expected_credential)
         certificate.assert_called_once_with(expected_info)
@@ -133,7 +133,7 @@ class FirestoreServiceTests(unittest.TestCase):
                     "firebase_admin.credentials.Certificate",
                     return_value=expected_credential,
                 ) as certificate:
-                    result = firestore_service._load_firebase_credential()
+                    result = firestore_core._load_firebase_credential()
 
         self.assertIs(result, expected_credential)
         certificate.assert_called_once_with(credential_info)
@@ -166,8 +166,8 @@ class FirestoreServiceTests(unittest.TestCase):
                     return_value=expected_client,
                 ) as create_client,
             ):
-                first = firestore_service._get_firestore_client()
-                second = firestore_service._get_firestore_client()
+                first = firestore_core._get_firestore_client()
+                second = firestore_core._get_firestore_client()
 
         self.assertIs(first, expected_client)
         self.assertIs(second, expected_client)
@@ -185,7 +185,7 @@ class FirestoreServiceTests(unittest.TestCase):
         client.collection.return_value = collection
 
         with patch(
-            "app.services.firestore_service._get_firestore_client",
+            "app.services.firestore_core._get_firestore_client",
             return_value=client,
         ):
             with self.assertRaises(FirestoreRecordNotFound):
@@ -201,7 +201,7 @@ class FirestoreServiceTests(unittest.TestCase):
         client.collection.return_value = collection
 
         with patch(
-            "app.services.firestore_service._get_firestore_client",
+            "app.services.firestore_core._get_firestore_client",
             return_value=client,
         ):
             saved = save_user_exercise(
@@ -234,7 +234,7 @@ class FirestoreServiceTests(unittest.TestCase):
         client.collection.return_value = collection
 
         with patch(
-            "app.services.firestore_service._get_firestore_client",
+            "app.services.firestore_core._get_firestore_client",
             return_value=client,
         ):
             with self.assertRaises(FirestoreExerciseAlreadyExists):
@@ -264,7 +264,7 @@ class FirestoreServiceTests(unittest.TestCase):
         client.collection.return_value = collection
 
         with patch(
-            "app.services.firestore_service._get_firestore_client",
+            "app.services.firestore_core._get_firestore_client",
             return_value=client,
         ):
             with self.assertRaises(FirestoreRecordNotFound):
@@ -316,7 +316,7 @@ class FirestoreServiceTests(unittest.TestCase):
         }
 
         with patch(
-            "app.services.firestore_service._get_firestore_client",
+            "app.services.firestore_core._get_firestore_client",
             return_value=client,
         ):
             saved = save_workout_plan(42, plan)
@@ -360,7 +360,7 @@ class FirestoreServiceTests(unittest.TestCase):
         client.collection.return_value = collection
 
         with patch(
-            "app.services.firestore_service._get_firestore_client",
+            "app.services.firestore_core._get_firestore_client",
             return_value=client,
         ):
             saved = save_meal_plan(42, plan)
@@ -382,7 +382,7 @@ class FirestoreServiceTests(unittest.TestCase):
         client.collection.return_value = collection
 
         with patch(
-            "app.services.firestore_service._get_firestore_client",
+            "app.services.firestore_core._get_firestore_client",
             return_value=client,
         ):
             delete_meal_plan(42, "meal-plan-1")
@@ -392,7 +392,7 @@ class FirestoreServiceTests(unittest.TestCase):
         snapshot.to_dict.return_value = {"user_id": 7}
         document.delete.reset_mock()
         with patch(
-            "app.services.firestore_service._get_firestore_client",
+            "app.services.firestore_core._get_firestore_client",
             return_value=client,
         ):
             with self.assertRaises(FirestoreRecordNotFound):

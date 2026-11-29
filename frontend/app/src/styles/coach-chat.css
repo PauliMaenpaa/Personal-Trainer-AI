@@ -357,118 +357,22 @@
 }
 
 .coach-context-intro {
-  margin: 6px 0 15px;
+  margin: 6px 0 10px;
   color: var(--color-text-secondary);
   font-size: var(--font-size-sm);
+  line-height: 1.45;
 }
 
-.coach-context-card dl {
-  display: grid;
-  gap: 13px;
+.coach-context-note,
+.coach-recent-empty {
   margin: 0;
-}
-
-.coach-context-card dt {
-  margin-bottom: 4px;
-  color: #858991;
+  color: var(--color-text-secondary);
   font-size: var(--font-size-xs);
+  line-height: 1.5;
 }
 
-.coach-context-card dd {
-  margin: 0;
-  color: #25282d;
-  font-size: var(--font-size-sm);
-  line-height: 1.4;
-}
-
-.coach-context-card dd strong {
-  color: #07875d;
-}
-
-.coach-recent-card ul {
-  display: grid;
-  gap: 4px;
-  margin: 10px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.coach-recent-card button {
-  display: flex;
-  width: 100%;
-  min-height: var(--control-height);
-  align-items: flex-start;
-  gap: 8px;
-  padding: 6px 4px;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: transparent;
-  color: #777c84;
-  text-align: left;
-  cursor: pointer;
-}
-
-.coach-recent-card button:hover,
-.coach-recent-card button.is-selected {
-  background: #f5f7f6;
-}
-
-.coach-recent-card button svg {
-  flex: 0 0 auto;
-  margin-top: 1px;
-}
-
-.coach-recent-card button span {
-  display: grid;
-  gap: 3px;
-}
-
-.coach-recent-card button strong {
-  color: #32363b;
-  font-size: var(--font-size-sm);
-  font-weight: 550;
-}
-
-.coach-recent-card button small {
-  color: #07875d;
-  font-size: var(--font-size-xs);
-}
-
-.coach-progress-card {
-  position: relative;
-  overflow: hidden;
-  min-height: 94px;
-  padding: 14px 15px;
-  border-radius: var(--radius-card);
-  background: #eaf8f1;
-  color: #07875d;
-}
-
-.coach-progress-card > div {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.coach-progress-card h2 {
-  margin: 0;
-  font-size: var(--font-size-sm);
-  font-weight: 700;
-}
-
-.coach-progress-card p {
-  position: relative;
-  z-index: 1;
-  margin: 9px 0 0;
-  font-size: var(--font-size-xs);
-  line-height: 1.4;
-}
-
-.coach-progress-decoration {
-  position: absolute;
-  right: 12px;
-  bottom: 11px;
-  opacity: 0.15;
+.coach-recent-empty {
+  margin-top: 10px;
 }
 
 @media (max-width: 1000px) {
@@ -526,19 +430,11 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .coach-progress-card {
-    grid-column: 1 / -1;
-  }
 }
 
 @media (max-width: 520px) {
   .coach-chat-sidebar {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .coach-progress-card {
-    grid-column: auto;
   }
 
   .coach-chat-panel {

@@ -28,45 +28,6 @@
   display: none;
 }
 
-.nutrition-header-actions {
-  display: flex;
-  flex: 0 0 auto;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 8px;
-}
-
-.nutrition-generate-plan-button,
-.nutrition-log-meal-button {
-  display: inline-flex;
-  min-height: var(--control-height);
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-  padding: 0 15px;
-  border: 0;
-  border-radius: var(--radius-control);
-  background: var(--color-accent);
-  color: #fff;
-  font-size: var(--font-size-sm);
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.nutrition-generate-plan-button {
-  border: 1px solid #cfeade;
-  background: #eaf8f1;
-  color: #07875d;
-}
-
-.nutrition-generate-plan-button:hover {
-  background: #ddf3e8;
-}
-
-.nutrition-log-meal-button:hover {
-  background: var(--color-accent-hover);
-}
-
 .weekly-meal-plan-card {
   display: grid;
   gap: 12px;
@@ -810,19 +771,6 @@
   .nutrition-page-header {
     flex-wrap: wrap;
     gap: 8px;
-  }
-
-  .nutrition-header-actions {
-    width: 100%;
-    gap: 5px;
-  }
-
-  .nutrition-generate-plan-button,
-  .nutrition-log-meal-button {
-    min-height: var(--control-height-compact);
-    gap: 4px;
-    padding: 0 8px;
-    font-size: var(--font-size-xs);
   }
 
   .weekly-meal-plan-header {

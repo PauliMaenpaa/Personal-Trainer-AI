@@ -11,12 +11,6 @@
   gap: 16px;
 }
 
-.workout-plan-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
 .workout-plan-title h1 {
   margin: 0;
   font-size: var(--font-size-page-title);
@@ -341,27 +335,6 @@
 .workout-plan-card-footer > div {
   display: flex;
   gap: 7px;
-}
-
-.workout-modify-button {
-  min-height: var(--control-height-compact);
-  padding: 0 12px;
-  border: 1px solid #e3e6e8;
-  border-radius: var(--radius-control);
-  background: #fff;
-  color: #25282d;
-  font-size: var(--font-size-xs);
-  font-weight: 550;
-  cursor: pointer;
-}
-
-.workout-modify-button:hover {
-  background: #f6f8f7;
-}
-
-.workout-modify-button:disabled {
-  opacity: 0.65;
-  cursor: wait;
 }
 
 .workout-ai-disclosure {
@@ -783,11 +756,6 @@
     gap: 10px;
   }
 
-  .workout-plan-header-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
   .workout-plan-title .mobile-menu-button {
     display: grid;
   }
@@ -849,6 +817,7 @@
 
 @media (max-width: 520px) {
   .workout-plan-header {
+    flex-wrap: wrap;
     gap: 8px;
   }
 

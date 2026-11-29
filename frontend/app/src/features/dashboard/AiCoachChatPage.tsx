@@ -1,10 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import {
-  LuActivity,
-  LuCalendarDays,
   LuMenu,
-  LuMessageCircle,
   LuPlus,
   LuSend,
   LuSparkles,
@@ -20,24 +17,6 @@ type ChatMessage = {
   time: string;
 };
 
-const recentConversations = [
-  {
-    title: "Upper body workout approach",
-    detail: "Today · Current conversation",
-    prompt: "How should I approach today's upper body workout?",
-  },
-  {
-    title: "Protein ideas for busy days",
-    detail: "Yesterday",
-    prompt: "What should I eat to get more protein on a busy day?",
-  },
-  {
-    title: "Improving my squat form",
-    detail: "Nov 12",
-    prompt: "How can I improve my squat form?",
-  },
-];
-
 export default function AiCoachChatPage() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -46,8 +25,6 @@ export default function AiCoachChatPage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
-  const [activeConversation, setActiveConversation] = useState(-1);
-  const [pageNotice, setPageNotice] = useState("");
   const [aiError, setAiError] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const user = useAuthUser();
@@ -67,11 +44,7 @@ export default function AiCoachChatPage() {
     inputRef.current?.focus();
   }, [location.pathname, navigate, suggestedPrompt]);
 
-  async function sendMessage(
-    text: string,
-    conversationIndex = -1,
-    previousMessages: ChatMessage[] = messages,
-  ) {
+  async function sendMessage(text: string, previousMessages: ChatMessage[] = messages) {
     const trimmedText = text.trim();
     if (!trimmedText || isLoading) return;
 
@@ -91,7 +64,6 @@ export default function AiCoachChatPage() {
     ]);
     setPrompt(trimmedText);
     setAiError("");
-    setActiveConversation(conversationIndex);
     setIsLoading(true);
     try {
       const reply = await askAiCoach({ prompt: trimmedText, history });
@@ -118,17 +90,8 @@ export default function AiCoachChatPage() {
     if (isLoading) return;
     setMessages([]);
     setPrompt("");
-    setActiveConversation(-1);
     setAiError("");
     inputRef.current?.focus();
-  }
-
-  function openConversation(index: number) {
-    if (isLoading) return;
-    const conversation = recentConversations[index];
-    setMessages([]);
-    setAiError("");
-    void sendMessage(conversation.prompt, index, []);
   }
 
   const firstName = user.name.split(" ")[0];
@@ -170,19 +133,6 @@ export default function AiCoachChatPage() {
           </button>
         </header>
 
-        {pageNotice && (
-          <div className="dashboard-notice" role="status">
-            <span>{pageNotice}</span>
-            <button
-              aria-label="Dismiss message"
-              onClick={() => setPageNotice("")}
-              type="button"
-            >
-              ×
-            </button>
-          </div>
-        )}
-
         <div className="coach-chat-layout">
           <section aria-label="Conversation with PulseAI Coach" className="coach-chat-panel">
             <header className="coach-chat-panel-header">
@@ -191,7 +141,7 @@ export default function AiCoachChatPage() {
               </span>
               <div className="coach-panel-identity">
                 <h2>PulseAI Coach</h2>
-                <p>Personalized with your workouts, nutrition &amp; recovery</p>
+                <p>Ask about training, nutrition, and recovery.</p>
               </div>
               <span className="coach-availability">
                 <span aria-hidden="true" />
@@ -282,58 +232,19 @@ export default function AiCoachChatPage() {
           <aside className="coach-chat-sidebar">
             <section className="coach-context-card">
               <h2>Your coaching context</h2>
-              <p className="coach-context-intro">A plan that adapts to you.</p>
-              <dl>
-                <div>
-                  <dt>Current focus</dt>
-                  <dd>Build strength &amp; stay consistent</dd>
-                </div>
-                <div>
-                  <dt>Today’s session</dt>
-                  <dd>Upper Body Strength · 45 min</dd>
-                </div>
-                <div>
-                  <dt>Weekly workouts</dt>
-                  <dd>3 / 4 sessions completed</dd>
-                </div>
-                <div>
-                  <dt>Recovery &amp; readiness</dt>
-                  <dd><strong>88% · Optimal</strong></dd>
-                </div>
-              </dl>
+              <p className="coach-context-intro">
+                Up to 12 prior messages from this conversation are sent with each prompt.
+              </p>
+              <p className="coach-context-note">
+                Saved workouts and meals are not included in the chat context.
+              </p>
             </section>
 
             <section className="coach-recent-card">
               <h2>Recent conversations</h2>
-              <ul>
-                {recentConversations.map((conversation, index) => (
-                  <li key={conversation.title}>
-                    <button
-                      aria-current={activeConversation === index ? "true" : undefined}
-                      className={activeConversation === index ? "is-selected" : ""}
-                      disabled={isLoading}
-                      onClick={() => openConversation(index)}
-                      type="button"
-                    >
-                      <LuMessageCircle size={16} aria-hidden="true" />
-                      <span>
-                        <strong>{conversation.title}</strong>
-                        <small>{conversation.detail}</small>
-                      </span>
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </section>
-
-            <section className="coach-progress-card">
-              <div>
-                <LuActivity size={17} aria-hidden="true" />
-                <h2>Small steps. Lasting progress.</h2>
-              </div>
-              <p>One more session will complete your weekly goal.</p>
-              <p>Ask your coach to help you fit it into your schedule.</p>
-              <LuCalendarDays className="coach-progress-decoration" size={18} aria-hidden="true" />
+              <p className="coach-recent-empty">
+                Conversation history is not saved yet.
+              </p>
             </section>
           </aside>
         </div>

@@ -33,10 +33,10 @@ export default function MyProfilePage() {
     firstName: nameParts[0] ?? "",
     lastName: nameParts.slice(1).join(" "),
     email: user.email,
-    location: "Helsinki, Finland",
-    age: "28 years",
-    height: "178 cm",
-    weight: "78 kg",
+    location: "",
+    age: "",
+    height: "",
+    weight: "",
     language: "English",
   });
   const [photoUrl, setPhotoUrl] = useState("");
